@@ -16,7 +16,7 @@
 \titleformat{\section}{\centering\normalfont\Large\bfseries}{\thesection.}{.5em}{}
 % 目录列到小节（二级），条目用 8.5 pt 正文压缩，使全部 60 条压在一页内
 \setcounter{tocdepth}{2}
-\titlecontents{section}[0pt]{\bfseries\addvspace{2pt}}{{\thecontentslabel}.\enspace}{}{\titlerule*[0.5pc]{.}\contentspage}
+\titlecontents{section}[0pt]{\bfseries\addvspace{0.8pt}}{{\thecontentslabel}.\enspace}{}{\titlerule*[0.5pc]{.}\contentspage}
 % 引用改为小号上标（原来方括号与正文同字号，显得过大）
 \makeatletter
 \def\@cite#1#2{\textsuperscript{\scriptsize[#1\if@tempswa , #2\fi]}}
@@ -91,7 +91,7 @@ Sensitivity tests across the terrain guard, the probability threshold and the wa
 {\fontsize{9.5}{10.6}\selectfont\lineskiplimit=-\maxdimen\setlength{\baselineskip}{10.6pt}%
 \pdfbookmark[1]{\contentsname}{toc}%
 {\centering\raisebox{4pt}[0pt][0pt]{\fontsize{15}{18}\selectfont\bfseries\contentsname}\par}%
-\vspace{6pt}%
+\vspace{2pt}%
 \csname @starttoc\endcsname{toc}}
 \newpage
 

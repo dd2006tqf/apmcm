@@ -92,22 +92,11 @@ M6 + 50 px MMU & 0.730 & 0.844 & 0.807 & $0.000$ & 0.238 & 0.35 & 0.558 & $-0.08
 \end{tabular}}
 \end{table}
 
-No single variant wins every metric. Optical fusion leads IoU (0.798) and F1 (0.888); in the hard block M3 has the highest IoU (0.664) and M6+MMU the smallest RAE ($-0.085$). The MMU acts on area only: it takes M2's all-tile RAE from 3.4\% to 0.9\% and its hard-set bias from $+3.5\%$ to $-2.0\%$, and M2+MMU is the only row with a total RAE below 1\%.
+No variant wins every metric, and the two objectives split. Optical fusion leads IoU (0.798) and F1 (0.888); the MMU acts on area alone, taking M2's all-tile RAE from 3.4\% to 0.9\% and its hard-set bias from $+3.5\%$ to $-2.0\%$, so M2+MMU is the only row below 1\% total RAE. Calibration instead repairs the area of a weaker backbone: M6+MMU reaches $0.0\%$ total bias but loses 6.7 pp IoU and 9.0 pp hard-set IoU against M2+MMU. In the 397 hard tiles where LightGBM had $|\mathrm{RAE}_t|>0.5$, M2+MMU lifts IoU from 0.266 to 0.648 (M6: 0.562), cuts MAE$_A$ from 0.620 to 0.163\,km$^2$ and moves RAE from $+20.8\%$ to $-2.0\%$.
 
-Pixel overlap and area calibration are different objectives: M6+MMU reaches a total bias of $0.0\%$ yet loses 6.7 pp IoU and 9.0 pp hard-set IoU against M2+MMU, so calibration repairs the area of a weaker backbone, not its pixel accuracy. M2 leads MAE$_A$ (0.149\,km$^2$); its MMU removes 1.3\% of true positives and 10.3\% of false positives. The largest relative change is in the hard columns: on the 397 tiles where LightGBM had $|\mathrm{RAE}_t|>0.5$, M2+MMU lifts IoU from 0.266 to 0.648 (M6: 0.562), cuts MAE$_A$ from 0.620 to 0.163\,km$^2$ and moves RAE from $+20.8\%$ to $-2.0\%$.
+Read as a component ladder, optical fusion is the only large gain: M1$\to$M2 adds 0.249 IoU, cuts MAE$_A$ by 71\% and RAE from $+34.9\%$ to $+3.4\%$. The area term is neutral in-domain, modality dropout costs 0.056 IoU, the MC mean moves nothing beyond $\pm0.002$, and calibration trades 0.005 IoU for a bias from $+3.9\%$ to $+1.45\%$. SAR-only M1 stops at IoU 0.549 and RAE $+34.9\%$: that is the measured cost of dropping the pre-flood land state, which alone separates a dark field or a permanent pond from new inundation, and LightGBM paid none of it because its features already carried NDWI. The bias that calibration removes is concentrated: the tree stratum, $+74.87$\,km$^2$ of net error under LightGBM, contributes $-5.43$\,km$^2$ under M6 (Fig.~\ref{fig:q1_error_drivers}a).
 
-Fig.~\ref{fig:q2_ablation} isolates each step: the change of IoU, MAE$_A$ and $|\mathrm{RAE}|$ attributed to the component added there (LightGBM dashed), open dots before and filled dots after, green and red for improvement and degradation.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q2_ablation.pdf}
-  \caption{Contribution of each component, M1 to M6}
-  \label{fig:q2_ablation}
-\end{figure}
-
-Optical fusion is the decisive step: M1 to M2 raises IoU by 0.25 and cuts MAE$_A$ by 71\%. SAR-only M1 reaches IoU 0.549 and RAE $+34.9\%$, the measured cost of dropping the pre-flood land state, which alone separates a dark field or a permanent pond from new inundation; LightGBM paid no such cost because its features already contained NDWI. The area term changes little in-domain, modality dropout (a quarter of the training samples blinded) costs 0.06 IoU, and the MC mean leaves the metrics unchanged. Calibration cuts the total bias from $+4.1\%$ (M4) to $+1.45\%$: the tree stratum, $+74.87$\,km$^2$ of net error under LightGBM, contributes $-5.43$\,km$^2$ under M6, and the largest remaining nets are $+15.88$\,km$^2$ in wetland and $+15.20$\,km$^2$ in permanent water (Fig.~\ref{fig:q1_error_drivers}a).
-
-Model choice was fixed before the test metrics were read: M2+MMU sets the in-domain ceiling at IoU 0.797, and M6 carries the SAR-only transfer because it pairs the calibrated area with a per-tile conformal interval, which is what Problem~3 consumes; its intervals cover the true tile area in 87.8\% of test tiles (folds 82.7--92.6\%, flood-share terciles 85.3--92.8\%) at a mean width of 0.54\,km$^2$.
+Model choice was fixed before the test metrics were read: M2+MMU sets the in-domain ceiling at IoU 0.797, and M6 carries the SAR-only transfer because it pairs the calibrated area with a per-tile conformal interval, which is what Problem~3 consumes; its intervals cover the true tile area in 87.8\% of test tiles (folds 82.7--92.6\%) at a mean width of 0.54\,km$^2$.
 
 \subsection{Data-Based Four-Level Intensity Grading}
 
@@ -168,11 +157,11 @@ where $G(\rho;\theta)$ is the grade of \eqref{eq:area_thr}. The vector $\pi_j$ r
 
 Where the two weakest regimes meet on the logit axis, the bootstrap bands of $\theta_1$ and $\theta_3$ stay narrow while that of $\theta_2$ widens (panel A). Row-normalized confusion against the Monte Carlo grade of M6 (panel B) keeps 70\% of the general, 62\% of the relatively strong, 55\% of the strong and 83\% of the extremely strong tiles in their grade, and the errors fall almost entirely into the neighboring grade. With the deterministic M6 area the grade is correct for 86.2\% of the tiles, against 54.3\% for LightGBM, so area calibration pays off directly in the grading. The expected Monte Carlo accuracy is 67.0\%, which prices in threshold uncertainty. Within four standardized errors of a threshold the flip probability $1-\max_g\pi_{jg}$ is 0.33--0.37, and 0.22 farther away; a unit near a threshold should therefore carry $\pi_j$ with its grade\cite{deepseek2026,qwen2026,doubao2026}.
 
-Under a normal approximation of the signed tile-area error, Fig.~\ref{fig:q2_flip} makes the geometry explicit. Deep inside a grade the change probability is near zero; it peaks at one half exactly on a threshold, and the ridge widens with $\sigma$. Placing the 1000 test tiles in four bins at their mean estimated proportion and the standard deviation of their signed error gives $(1.1\%,0.026)$, $(10.2\%,0.098)$, $(32.1\%,0.141)$ and $(86.8\%,0.294)$. Two of the bins, the 5--20\% one and the highest, sit in the high-probability band of the surface -- consistent with the Monte Carlo flip rate of 0.33--0.37, even though most tiles lie far from $\theta_2$ and $\theta_3$.
-
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q2_flip_surface.pdf}
   \caption{Grade-change probability surface}
   \label{fig:q2_flip}
 \end{figure}
+
+Under a normal approximation of the signed tile-area error, Fig.~\ref{fig:q2_flip} makes the geometry explicit. Deep inside a grade the change probability is near zero; it peaks at one half exactly on a threshold, and the ridge widens with $\sigma$. Placing the 1000 test tiles in four bins at their mean estimated proportion and the standard deviation of their signed error gives $(1.1\%,0.026)$, $(10.2\%,0.098)$, $(32.1\%,0.141)$ and $(86.8\%,0.294)$. Two of the bins, the 5--20\% one and the highest, sit in the high-probability band of the surface -- consistent with the Monte Carlo flip rate of 0.33--0.37, even though most tiles lie far from $\theta_2$ and $\theta_3$.

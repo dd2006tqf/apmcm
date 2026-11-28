@@ -3,17 +3,24 @@
 
 \subsection{Official Tiles and Self-Collected Layers}
 
-\textbf{Official data (Attachment~1).} Attachment~1 holds 1000 co-registered triplets, IDs 1001--2000: one pre-flood Sentinel-2 tile (four uint8 bands, B--NIR), one post-flood GF-3 HH SAR tile (one uint8 band) and a binary label, each $256\times256$ pixels as GeoTIFF in WGS-84 at $8.333\times10^{-5}$\,degree per pixel. The tags place them between 112.69 and 116.91$^\circ$E and 28.43 and 29.30$^\circ$N, in four clusters of 512, 450, 22 and 16 tiles, consistent with the Dongting and Poyang lake basins; no event date is stated, and none is assigned. Class imbalance is strong: 18.99\% of the labeled pixels are flooded, the median tile only 3.76\% and 15 tiles none, so the README's 24.5\% mean is replaced by the 18.99\% of a full traversal.
+\textbf{Official data (Attachment~1).} Attachment~1 holds 1000 co-registered triplets, IDs 1001--2000: one pre-flood Sentinel-2 tile (four uint8 bands, B--NIR), one post-flood GF-3 HH SAR tile (one uint8 band) and a binary label, each $256\times256$ pixels as GeoTIFF in WGS-84 at $8.333\times10^{-5}$\,degree per pixel. The tags place them between 112.69 and 116.91$^\circ$E and 28.43 and 29.30$^\circ$N, in four clusters of 512, 450, 22 and 16 tiles, consistent with the Dongting and Poyang lake basins. Class imbalance is strong: 18.99\% of the labeled pixels are flooded, the median tile only 3.76\% and 15 tiles none, so the README's 24.5\% mean is replaced by the 18.99\% of a full traversal.
 
-\textbf{Self-collected data (Hengzhou).} Problems~3--5 use only public layers, listed in Table~\ref{tab:hz_data}. They are reprojected to the 10\,m UTM~49N grid of the Sentinel-1 product (nearest neighbor for classes, bilinear for continuous values) and clipped to the GADM~4.1 boundary, whose geodesic area is 3440.09\,km$^2$.
+\textbf{Self-collected data (Hengzhou).} Problems~3--5 use only public downloads, listed in Table~\ref{tab:hz_data} with their archive, date and resolution. They are reprojected to the 10\,m UTM~49N grid of the Sentinel-1 product (nearest neighbor for classes, bilinear for continuous values) and clipped to the GADM~4.1 boundary, whose geodesic area is 3440.09\,km$^2$.
 
-\textbf{Where the layers come from.} The official triplets are the competition attachment, not an external download; every Hengzhou layer in Table~\ref{tab:hz_data} is a public download, with its archive, date and resolution given there.
+Fig.~\ref{fig:data_samples} shows samples only: (a)--(c) one official triplet, (d)--(f) the Sentinel-1 VV of 16 July, WorldCover and WorldPop with roads; all analyses use native grids. Two of the six panels needed repair, which Section~\ref{sec:q3_verify} records together with its checks. Table~\ref{tab:hz_data} lists the Hengzhou layers.
 
-\begin{table}[!ht]
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.66\textwidth,keepaspectratio]{../figures/fig_data_samples.pdf}
+  \caption{Representative data samples}
+  \label{fig:data_samples}
+\end{figure}
+
+\begin{table}[H]
 \centering
 \caption{Public data used for Hengzhou}
 \label{tab:hz_data}
-\small
+\scriptsize
 \begin{tabular}{p{0.27\textwidth}p{0.2\textwidth}p{0.15\textwidth}p{0.265\textwidth}}
 \toprule
 Layer & Date & Resolution & Use \\
@@ -29,16 +36,6 @@ GADM 4.1 boundary\cite{gadm2026} & -- & vector & study area \\
 \end{tabular}
 \end{table}
 
-Fig.~\ref{fig:data_samples} shows representative samples only: panels (a)--(c) are one official triplet (optical, SAR, label), panels (d)--(f) the Sentinel-1 VV of 16 July, WorldCover and WorldPop with OSM roads, displayed on a 150\,m grid; all analyses use native grids.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_data_samples.pdf}
-  \caption{Representative data samples}
-  \label{fig:data_samples}
-\end{figure}
-
-Two of its rows needed repair, and the repair belongs to the method. Relative to their geotransform the Sentinel-1 rasters are shifted north--south by 5.4--6.2\,km, and the Sentinel-2 scene cannot be aligned by any translation; both are handled in Section~\ref{sec:q3_verify}, since they affect only Problems~3--5. Official tiles passed the same test: on the 491 tiles carrying 3--60\% optical water, the shift that best aligns SAR-dark pixels with optical water has a median of $(0,0)$ pixels and 63.3\% of them align within 2 pixels, so the triplets stay on their native grid.
 
 \subsection{What the Official Labels Actually Mark}
 

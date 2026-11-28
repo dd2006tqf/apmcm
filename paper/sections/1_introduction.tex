@@ -2,17 +2,17 @@
 
 \subsection{Background and Task}
 
-On 6 July 2026, after Typhoon Maysak set a 24-hour rainfall record of 413\,mm at Xiaoyi, the Liulan and Yunbiao reservoirs above Hengzhou overtopped and breached the same morning; the Liulan gap stabilised at 110\,m around 15:00 and the impounded water went down the Yunbiao plain. By 9 July the breach flood had killed 26 people and left 7 missing in Hengzhou, and 53,808 residents had been moved out of its path\cite{gxzf2026flood}. This paper works that event end to end, and the rescue model of Problem~5 is shaped by what the response actually had to do.
+On 6 July 2026 the Liulan and Yunbiao reservoirs above Hengzhou overtopped and breached, and by 9 July the breach flood had killed 26 people, left 7 missing and moved 53,808 residents out of its path\cite{gxzf2026flood}. This paper works that event end to end.
 
-A river flood changes the land surface within hours. Emergency managers then have to decide where water now stands that was dry before, how many people and facilities this water reaches, and how relief can still get through a road network that the same water has cut. Synthetic aperture radar (SAR) sees open water through cloud and rain because a smooth water surface reflects the radar pulse away from the sensor and appears dark. Optical imagery taken before the event shows what the land looked like: permanent rivers and ponds, cropland, trees, buildings. The task is a chain of five models built on these two sources.
+A river flood redraws the water surface within hours, and relief then depends on where new water stands, whom it reaches and which roads it cuts. SAR sees open water through cloud because a smooth surface reflects the pulse away; a pre-flood optical image supplies the land state that separates new water from old.
 
-Problem~1 asks for preprocessing and a recognizer of flood-inundated area on the official Attachment~1 (1000 triplets of pre-flood optical tile, post-flood GF-3 SAR tile and label), evaluated on independent samples with pixel accuracy, the error of newly inundated area, the relative area error and spatial overlap, plus an analysis of false positives (FP) and false negatives (FN) by land cover and of the factors behind area error. Problem~2 asks for a fused, more accurate model whose primary goal is a small area error, and for a four-level intensity grading (general, relatively strong, strong, extremely strong) with explicit area or proportion thresholds and an analysis of how area errors move the grades. Problem~3 transfers the model to that flood in Hengzhou, and asks for pre-existing water, newly inundated area, net increase, proportion and a map. Problem~4 asks for a regional assessment on self-chosen units with newly inundated area, proportion and intensity as core indicators and with the exposure of people and critical facilities. Problem~5 asks for one rescue optimization fed directly by the image and assessment results, and for a letter to the local emergency authority.
+Problem~1 asks for a recognizer of new inundation on Attachment~1 (1000 optical, SAR and label triplets), scored on independent tiles by overlap and area error, with false positives and negatives read by land cover. Problem~2 asks for a fused model whose primary goal is area, and for a four-level grading with explicit thresholds. Problem~3 asks for pre-existing water, new area, net increase, proportion and a map for the Hengzhou flood. Problem~4 asks for a regional assessment on self-chosen units, carrying people and critical facilities as exposure. Problem~5 asks for one rescue optimization fed by the raster and the assessment, and a letter to the emergency authority.
 
-Fig.~\ref{fig:scenario} fixes the scene behind these five questions. A permanent channel runs along the valley floor, a road follows the terrace above it, and the settlements stand on ground that is normally dry. During the event the floor is covered by new water, the road is cut where it dips into the flood, and a terrace settlement can be reached only by boat.
+Fig.~\ref{fig:scenario} fixes the scene these five questions share: a channel on the valley floor, a road on the terrace above, settlements on dry ground, the road cut where it dips into the flood, and a terrace settlement reachable only by boat.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_scenario.pdf}
+  \includegraphics[width=0.86\textwidth,keepaspectratio]{../figures/fig_scenario.pdf}
   \caption{Schematic flood-inundation scenario}
   \label{fig:scenario}
 \end{figure}
@@ -30,7 +30,7 @@ where $W_0$ is the water before the flood, $W_1$ the water at the observation ti
 
 Five objects travel along the chain, and Fig.~\ref{fig:roadmap} draws the hand-offs; the arrow labels are those objects, nothing else. From Problem~1 come the baseline recognizer, its FP/FN hotspots by land cover and the hard tiles. A fused model with an area-preserving threshold $\tau_A$ and the grade thresholds $\theta_g$ is what Problem~2 makes of them. Applied unchanged to Sentinel-1 imagery of Hengzhou, that model yields the raster $F$ (Problem~3). Overlaid with population, land cover, roads and facility proxies, $F$ ranks the assessment units of Problem~4; that raster then deletes flooded roads and depots in Problem~5, where the flooded population and index of Problem~4 become demand and priority of a depot-activation and allocation model.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.82\textwidth,keepaspectratio]{../figures/fig_roadmap.pdf}
   \caption{Technical route of the five-problem chain}

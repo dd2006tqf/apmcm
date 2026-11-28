@@ -20,6 +20,7 @@ All 14 planned data figures and the TikZ diagram are generated as vector PDFs in
 | fig_q4_risk_map | gen_fig_q4_risk_map.py | output/q4_units.geojson |
 | fig_q4_rank_robustness | gen_fig_q4_rank_robustness.py | q4_units.geojson rank intervals, robustness block |
 | fig_q5_route_alloc | gen_fig_q5_route_alloc.py | plan_0716, paths_0716, cut roads |
+| fig_q5_water | gen_fig_q5_water.py | water_plan/water_reopt4/water_grid, q4_units.geojson, q3 water rasters |
 | fig_q5_pareto | gen_fig_q5_pareto.py | pareto (15), knee, recourse plan, sensitivity (30) |
 
 Checks: `_utils/figure_check.sh` exit 0 (0 CRITICAL; 6 WARNINGs about colormaps used for scatter/heatmap encodings, intended). `_utils/figure_pdf_quality_check.py` OK; the remaining "complex background" items (contour labels in fig_q3_threshold_surface, the white "F" on red in the TikZ diagram) were checked visually and are readable.

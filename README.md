@@ -79,7 +79,7 @@ xelatex main.tex && xelatex main.tex && xelatex main.tex
 | 表 8（7.4 节） | `output/q4_results.json` | 393 单元 / 259 受灾、马岭镇 S=0.6432、CR 0.0079 |
 | 表 9、表 10 | `output/q5_results.json` | f1 0.5699、6 开仓点、VoI 0.0387 / 5.5405、57/164 单元不可达 |
 
-图件由 `support_materials/figure_generation/gen_fig_*.py` 直接读取 `output/*.json` 重绘，编号与论文章节一一对应（图 1 场景示意，图 2 技术路线 … 图 21 Q5 Pareto 前沿）。绘图脚本统一从仓库根目录运行。
+图件由 `support_materials/figure_generation/gen_fig_*.py` 直接读取 `output/*.json` 重绘，编号与论文章节一一对应（图 1 场景示意，图 2 技术路线 … 图 21 Q5 水运双模式，图 22 Q5 Pareto 前沿）。绘图脚本统一从仓库根目录运行。
 
 ## 6. 已知偏差（论文正文已说明）
 

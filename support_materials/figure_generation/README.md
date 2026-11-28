@@ -33,6 +33,7 @@ python support_materials/figure_generation/gen_fig_q5_cvar_dist.py
 | `gen_fig_q5_cvar_dist.py` | `figures/fig_q5_cvar.pdf` |
 | `gen_fig_q5_pareto.py` | `figures/fig_q5_pareto.pdf` |
 | `gen_fig_q5_route_alloc.py` | `figures/fig_q5_route_alloc.pdf` |
+| `gen_fig_q5_water.py` | `figures/fig_q5_water_plan.pdf`, `figures/fig_q5_water_plan.png` |
 | `gen_fig_scenario.py` | `figures/fig_scenario.pdf` |
 
 ## 备用图与探索性脚本

@@ -69,7 +69,7 @@ Of the 933.41\,km$^2$ of new inundation in the reference, LightGBM returns 1019.
 
 Fig.~\ref{fig:q1_mmu} puts the knee at 50 px: 25 px leaves $+3.7\%$ bias and 100 px buys 0.6 pp IoU at $-5.5\%$ bias. By \eqref{eq:fpfn_identity} the MMU mask carries 2.0\,km$^2$ of quantity and 438\,km$^2$ of location disagreement ($2\min(\mathrm{FP},\mathrm{FN})$); 47\% of the reference flood sits on the wrong side of the boundary, so the $-0.2\%$ of \eqref{eq:area_metrics} is the residual of two errors each over two hundred times larger.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q1_mmu.pdf}
   \caption{Minimum mapping unit sweep for Problem 1}
@@ -78,7 +78,7 @@ Fig.~\ref{fig:q1_mmu} puts the knee at 50 px: 25 px leaves $+3.7\%$ bias and 100
 
 Fig.~\ref{fig:q1_visual_cmp} shows four held-out tiles of increasing flood share, each predicted by the fold in which it was a test tile; columns 4--6 are confusion maps (true positives, FP, FN) of baseline A, LightGBM and the final model M6.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q1_visual_cmp.pdf}
   \caption{Held-out predictions on four official tiles}
@@ -87,24 +87,18 @@ Fig.~\ref{fig:q1_visual_cmp} shows four held-out tiles of increasing flood share
 
 On the near-dry tile 1446 ($\rho=1.8\%$) area becomes the hard part: baseline A reaches IoU 0.052 with a relative area error of $+18.2$, and LightGBM predicts 4.65 times the reference area (RAE$_t=+3.65$). On the medium tiles 1074 ($\rho=7.4\%$) and 1265 ($\rho=30.5\%$) LightGBM holds IoU 0.707 and 0.734 with area errors of $+27\%$ and $+15\%$, false alarms along field edges and misses inside vegetated patches; on the flooded tile 1655 ($\rho=97.3\%$) IoU is 0.959 and M6 0.980 at $+0.4\%$. Relative area error is thus driven by small reference areas, not by poor pixel classification.
 
-Fig.~\ref{fig:q1_pred_set} exports five further tiles, reference share 2\% to 94\%: at the almost dry tile 1720 baseline A labels half the tile as water while LightGBM stays at 5.2\%, and on flooded tiles both follow the outline. Upper row baseline A, lower row LightGBM.
+That becomes quantitative in the Bland--Altman plot of Fig.~\ref{fig:q1_area_agreement}, which compares estimated and reference tile areas over all 1000 tiles: baseline A over-estimates by $+1.31$\,km$^2$ per tile, with 95\% limits of $-1.76$ to $+4.38$\,km$^2$, the excess growing where the reference flood is small (panel A). LightGBM removes most of the bias ($+0.086$\,km$^2$), and its limits, $-1.42$ to $+1.60$\,km$^2$, span about 1.1 times the mean tile area of 4.91\,km$^2$.
 
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q1_pred_examples.pdf}
-  \caption{Exported tile masks of baseline A and LightGBM}
-  \label{fig:q1_pred_set}
-\end{figure}
-
-
-\begin{figure}[!ht]
+\begin{figure}[H]
+  \vspace{-8pt}
   \centering
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q1_area_agreement.pdf}
   \caption{Bland--Altman agreement of tile area}
   \label{fig:q1_area_agreement}
+  \vspace{-6pt}
 \end{figure}
 
-That becomes quantitative in the Bland--Altman plot of Fig.~\ref{fig:q1_area_agreement}, which compares estimated and reference tile areas over all 1000 tiles: baseline A over-estimates by $+1.31$\,km$^2$ per tile, with 95\% limits of $-1.76$ to $+4.38$\,km$^2$, the excess growing where the reference flood is small (panel A). LightGBM removes most of the bias ($+0.086$\,km$^2$), and its limits, $-1.42$ to $+1.60$\,km$^2$, span about 1.1 times the mean tile area of 4.91\,km$^2$. The scatter is widest at intermediate flood share, where fragmented patches meet dark fields, which is what motivates the convolutional model of Problem~2.
+The scatter is widest at intermediate flood share, where fragmented patches meet dark fields, which is what motivates the convolutional model of Problem~2.
 
 \subsection{False Positives and False Negatives by Land Cover}
 

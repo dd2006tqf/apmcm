@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "applicable": true,
+  "auditable": true,
+  "verdict": "REVIEW REQUIRED",
+  "backend": "python-matplotlib",
+  "summary": {
+    "fail": 0,
+    "warn": 1,
+    "comparisons": 1,
+    "exemptions": 0
+  },
+  "tolerances": {
+    "alignment_pt": 1.5,
+    "gutter_pt": 1.5
+  },
+  "layout": {
+    "schema_version": 1,
+    "backend": "python-matplotlib",
+    "figure": {
+      "width_pt": 518.4,
+      "height_pt": 198.0
+    },
+    "panels": [
+      {
+        "id": "a",
+        "bbox_pt": [
+          1.0368,
+          29.51618469800044,
+          256.6439287128713,
+          168.48381530199956
+        ],
+        "grid_id": "matplotlib-grid-1",
+        "row_start": 0,
+        "row_stop": 1,
+        "col_start": 0,
+        "col_stop": 1
+      },
+      {
+        "id": "b",
+        "bbox_pt": [
+          261.7560712871287,
+          29.51618469800044,
+          517.3632,
+          168.48381530199956
+        ],
+        "grid_id": "matplotlib-grid-1",
+        "row_start": 0,
+        "row_stop": 1,
+        "col_start": 1,
+        "col_stop": 2
+      }
+    ],
+    "row_groups": [
+      {
+        "id": "inferred-row-1",
+        "panels": [
+          "a",
+          "b"
+        ]
+      }
+    ],
+    "column_groups": [],
+    "boundary_groups": [],
+    "exemptions": []
+  },
+  "findings": [
+    {
+      "severity": "WARN",
+      "kind": "panel-label-not-auditable",
+      "group": "inferred-row-1",
+      "panels": [
+        "a",
+        "b"
+      ],
+      "message": "Comparable panels are missing detectable top-left panel-label anchors"
+    }
+  ]
+}

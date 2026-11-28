@@ -33,14 +33,14 @@ Response & R1 access time (min) & flood-cut network time from the flooded-popula
 
 Terrain enters through the REM guard inside $F$. Built-up land is taken from WorldCover because OSM holds only 609 building footprints. Hospitals and shelters are represented by the facility proxies of Assumption~5 (town and city nodes plus schools), because OSM lists only five service points. A road edge is impassable if any of its sample points, taken every 20\,m, lies within 20\,m of $F$. Unreachable units get twice the largest finite access time, 165.6\,min. Over the whole city the overlay finds 13,954 flooded people, 1.88\,km$^2$ of flooded built-up land, 13.60\,km$^2$ of flooded cropland, 8 of 22 facility proxies within 500\,m of new inundation, and 117.4 of 2542.3\,km of roads cut. 75 affected units have no road path to an unflooded facility.
 
-At 1\,km the two fields separate rather than co-vary (Fig.~\ref{fig:q4_grid1km}). Across the 1010 cells that carry new inundation the rank correlation of water area with resident population is $\rho_S=0.36$; the ten cells with the largest area hold 8.2\% of the flooded population, and the ten that hold the most people carry 4.9\% of the new water. A cell can be nearly dry and still shelter several hundred people; exposure is not a rescaling of the flood map, and the exposure criterion carries its own population and facility indicators instead of weighting area alone. Panels (A) and (B) of Fig.~\ref{fig:q4_grid1km} map the two fields and panel (C) their joint distribution, with the ten largest areas and the ten most populated cells ringed.
-
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q4_grid1km.pdf}
   \caption{A 1\,km exposure layer over the mapped new inundation}
   \label{fig:q4_grid1km}
 \end{figure}
+
+At 1\,km the two fields separate rather than co-vary (Fig.~\ref{fig:q4_grid1km}). Across the 1010 cells that carry new inundation the rank correlation of water area with resident population is $\rho_S=0.36$; the ten cells with the largest area hold 8.2\% of the flooded population, and the ten that hold the most people carry 4.9\% of the new water. A cell can be nearly dry and still shelter several hundred people; exposure is not a rescaling of the flood map, and the exposure criterion carries its own population and facility indicators instead of weighting area alone. Panels (A) and (B) of Fig.~\ref{fig:q4_grid1km} map the two fields and panel (C) their joint distribution, with the ten largest areas and the ten most populated cells ringed.
 
 \subsection{Combined Weights and the TOPSIS Index}
 

@@ -117,7 +117,9 @@ The map is not a refinement of the answer; it is what makes the answer feasible.
 
 \subsection{A Second Mode: Water}\label{sec:q5_water}
 
-Section~\ref{sec:q5_plan} stops at the road network. Its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m. Distance, however, is not navigability. Grouping the water mask into connected bodies, only 21 of the 57 stand on a body of at least 0.1\,km$^2$; the other 36, carrying 2686 people, touch nothing but ponds and ditches narrower than a craft. We therefore add the water mode for the navigable 21 and leave the ponds to the air drop the letter asks for.
+On the day itself the response was already waterborne: Guangxi put 88 boats on the water, with 186 fire engines and one rescue helicopter alongside\cite{gxzf2026rescue}. The model of Section~\ref{sec:q5_plan}, however, saw only roads. This section gives it the mode the event actually used, and asks how much that mode buys.
+
+Its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m. Distance, however, is not navigability. Grouping the water mask into connected bodies, only 21 of the 57 stand on a body of at least 0.1\,km$^2$; the other 36, carrying 2686 people, touch nothing but ponds and ditches narrower than a craft. We therefore add the water mode for the navigable 21 and leave the ponds to the air drop the letter asks for.
 
 The mode enters the same MILP rather than being asserted afterwards. Shipments $s_{kj}$ may leave depot $k$ by water for those units, drawing on the same depot tonnage and bounded by their own fleet minutes, while every road arc keeps its 120\,min condition. Water distance is the straight line from depot to unit times a 1.2 detour at 15\,km\,h$^{-1}$ plus 30\,min loading per trip; the craft carries 2\,t on an 8\,h shift over three days. Payload and speed are equipment specifications, and every depot we open lies within 250\,m of water, so loading at the depot is a physical option rather than a modelling convenience.
 

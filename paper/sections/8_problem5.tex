@@ -66,7 +66,7 @@ The lexicographic solve opens six depots; Fig.~\ref{fig:q5_route_alloc} maps the
   \label{fig:q5_route_alloc}
 \end{figure}
 
-Taoxu and Yunbiao supply 89\% of the tonnage into the central and eastern flood belt; Shitang and the Gaocun school serve north and west; Zhenlong and Liujing cover small remote demands. More than half the weighted demand stays unmet although 360\,t of capacity is almost 2.5 times the total demand and the fleet uses 1497 of 86,400 vehicle-minutes: capacity and trucks are not the bottleneck, reachability is. Water cuts off the 57 units with no admissible depot, and no allocation over the road network reaches them. The optimum equals their weighted demand to six decimals (0.569927 against $f_1^*=0.569928$), every reachable unit is served in full, and no shipment on this network can lower $f_1$. That is why the letter asks for boats and helicopters for these units.
+Taoxu and Yunbiao supply 89\% of the tonnage into the central and eastern flood belt; Shitang and the Gaocun school serve north and west; Zhenlong and Liujing cover small remote demands. More than half the weighted demand stays unmet although 360\,t of capacity is almost 2.5 times the total demand and the fleet uses 1497 of 86,400 vehicle-minutes: capacity and trucks are not the bottleneck, reachability is. Water cuts off the 57 units with no admissible depot, and no allocation over the road network reaches them. The optimum equals their weighted demand to six decimals (0.569927 against $f_1^*=0.569928$), every reachable unit is served in full, and no shipment on this network can lower $f_1$. That is why the letter asks for boats and helicopters: the 57 units lie within 320\,m of open water, median 0\,m, and lifting their 6632 people by water takes 129.7\,t, which together with the 76.8\,t the road plan already moves stays inside the 360\,t of depot capacity.
 
 \begin{table}[H]
 \centering
@@ -138,16 +138,7 @@ Two solves measure the update. On the 4 July inputs the plan opens six different
 \end{equation}
 Re-planning with the 16 July image lowers the weighted unmet share by 3.9 points, or delivers 5.54\,min faster at equal coverage; read as two stages, 4 July first and 16 July the recourse. The tail sits in the depot set: the two open sets share half their members (Jaccard 0.50), demand changes by $-3.57$\,t, and 677 pairs are lost while 625 are gained. That is what the next satellite pass is worth.
 
-Inputs can also move under a frozen plan---six depots fixed, shipments re-optimized---across 600 scenarios that perturb demand and the network: Fig.~\ref{fig:q5_cvar} plots every scenario, Table~\ref{tab:q5_cvar} its family statistics.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.86\textwidth,keepaspectratio]{../figures/fig_q5_cvar.pdf}
-  \caption{Frozen-plan coverage under 600 scenarios}
-  \label{fig:q5_cvar}
-\end{figure}
-
-Each dot is one scenario: demand noise of 20\% collapses the cloud onto the point estimate, since geometry binds, while network noise shifts it and stretches the tail to the stress case at 0.670.
+Inputs can also move under a frozen plan---six depots fixed, shipments re-optimized---across 600 scenarios that perturb demand and the network; Table~\ref{tab:q5_cvar} reports the family statistics.
 
 \begin{table}[H]
 \centering

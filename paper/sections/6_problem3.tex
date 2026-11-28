@@ -133,6 +133,20 @@ The balance explains the negative net increase: SAR sees 79.4\,km$^2$ on 27 June
 
 The cascade of \eqref{eq:F_hz} steps from 154.43\,km$^2$ raw to 26.90\,km$^2$ final on 16 July, removing 82.6\% (83.3\% on 4 July), mostly permanent water scored at 0.285 mean probability and excluded by $W_0$. What holds the Hengzhou estimate is the physics guards---drainage, terrain, multi-date change---evidence independent of the network.
 
+\subsection{Peak Scenario}
+\label{sec:q3_peak}
+
+Neither pass samples the peak: 4 July precedes it, 16 July is ten days after. The red warning of 7 July put the Yu River reach 1.8\,m above the 54.2\,m warning stage, a peak of 56.0\,m. The DEM puts the channel surface at 43.50\,m, so the peak is a 12.5\,m uplift; swept over the boundary it gives a monotone stage--area curve, $118.7$\,km$^2$ of new inundation at 56.0\,m and $[107.4,130.0]$ for $\pm0.5$\,m. Fig.~\ref{fig:q3_peak_stage} draws that curve against the warning stage and the 16 July observation. The Liulan breach adds a second source: a 110\,m breach under a 2.5\,m head passes 739\,m$^3$\,s$^{-1}$, a 5.0\,m normal depth gives $17.6$\,km$^2$ in the Yunbiao zone, and the 40\,Mm$^3$ release spreads to 2.3\,m over that area. The two sources overlap on 11.1\,km$^2$, so the composite peak is $125.3$\,km$^2$, 4.66 times the 16 July observation. That observation is a composite flood, 62\% of it north of northing 2520\,km, so it calibrates nothing here and serves only as a lower bound. The zone grades this peak implies follow in Section~\ref{sec:q4}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.44\textwidth,keepaspectratio]{../figures/fig_q3_peak_stage_nature.pdf}
+  \caption{Stage--area curve for the Yu River at Hengzhou}
+  \label{fig:q3_peak_stage}
+\end{figure}
+
+\FloatBarrier
+
 \subsection{Transfer Checks and Sensitivity}
 
 Without labels, credibility comes from consistency. The unguarded model mask and the physics change mask $\{\Delta VV\le-3\}\cap D_d\setminus W_0$ overlap at IoU 0.207 with area ratio 2.60: the model sees more candidate water than radar change alone. The VV histogram is bimodal on 16 July (Ashman $D=3.53$) and weakly on 4 July ($D=1.92$); the two new-inundation sets agree at Jaccard 0.391, partial across ten days. The $W_0$ variants order correctly: the union contains the SAR-only $W_0$, so removing it can only shrink $F$, and $A_{new}$ with SAR-only is larger (30.47\,km$^2$). Closing $W_0^{\mathrm{union}}\supseteq W_0^{\mathrm{sar+wc}}\supseteq W_0^{\mathrm{sar}}$ at $26.90<27.29<30.47$\,km$^2$, the 1.4\% step coming from dropped OSM vectors; grade, zone ranking (Spearman 0.996) and the six open depots are identical for both permanent-water variants.
@@ -152,14 +166,4 @@ Treating the tile errors of \eqref{eq:conformal} as independent, as in Problem~2
 
 A target-domain intercept can be priced against physics: new water is dark, low and outside $W_0$ ($\Delta VV\le-6$\,dB, $\mathrm{REM}\le5$\,m, $W_0$ false, 527\,790 pixels), upland bright and high ($\mathrm{REM}\ge30$\,m, $\Delta VV\ge+2$\,dB, 1\,855\,718). The transferred field averages 0.245 and 0.040 on the two anchors, conservative where the physics is certain. Restoring the 22\% prevalence needs $b=+1.19$, which alone moves the raw mask from 154.45 to 415.89\,km$^2$ (2.7$\times$): $\tau_A$ already acts as an intercept, lowering the field so the mask matches the source calibration, and a second intercept read off physics undoes that correction. The two cannot be stacked; we keep $\tau_A$, verifiable on labels, and record $b=+1.19$ as the residual. With 0.285 assigned to permanent water, the flood is recovered from the guards, not from a field deliberately low after two transfers.
 
-\subsection{Peak Scenario}
-\label{sec:q3_peak}
 
-Neither flood-time pass samples the peak: 4 July precedes it and 16 July is ten days after. The Nanning Hydrological Center red warning of 7 July 12:21 put the Yu River reach through Hengzhou 1.8\,m above the 54.2\,m warning stage, a peak of 56.0\,m. The DEM flattens the channel surface at 43.50\,m, so the peak is a 12.5\,m uplift; swept over the boundary it gives a monotone stage--area curve (Fig.~\ref{fig:q3_peak_stage}) and $118.7$\,km$^2$ of new inundation, $[107.4,130.0]$ for $\pm0.5$\,m of stage. The Liulan breach adds a second source: a 110\,m breach under a 2.5\,m head passes 739\,m$^3$\,s$^{-1}$, a 5.0\,m normal depth gives $17.6$\,km$^2$ in the Yunbiao zone, and the 40\,Mm$^3$ release spreads to 2.3\,m over that area. The two sources overlap on 11.1\,km$^2$, so the composite peak is $125.3$\,km$^2$, 4.66 times the 16 July observation. That observation is a composite flood, 62\% of it north of northing 2520\,km, so it calibrates nothing here and serves only as a lower bound.
-
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.82\textwidth,keepaspectratio]{../figures/fig_q3_peak_stage_nature.pdf}
-  \caption{Stage--area curve for the Yu River at Hengzhou. The curve is the DEM flooded fraction above the 43.50\,m channel surface. The dashed line is the 54.2\,m warning stage, the dotted line the 16 July observation, and the band the $\pm0.5$\,m interval around the 56.0\,m peak.}
-  \label{fig:q3_peak_stage}
-\end{figure}

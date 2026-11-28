@@ -144,7 +144,7 @@ f_2=\frac{\sum_{(i,j)\in\mathcal A}w_jt_{ij}x_{ij}+\sum_{(k,j)\in\mathcal W}w_j\
 \end{equation}
 and \(f_1\) is unchanged. The water extension adds 51 continuous shipments and the balance, capacity and fleet rows; the same lexicographic HiGHS solve returns optimal with zero gap.
 
-The two-mode lexicographic solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2749 of 2880 minutes, 95.5\% of their budget. The water mode changes the depot set: Luancheng and Hengzhou High School replace Taoxu and Yunbiao, because only the former sit on a connected body a craft can enter; Hengzhou High School runs at its 60\,t cap.
+The two-mode lexicographic solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2749 of 2880 minutes, 95.5\% of their budget. The rise from 13.05 to 38.92\,min is a composition effect, not a slowdown: the two-mode plan serves 3,650 more people, and 38.4\,t of that tonnage moves at 40--145\,min on water; \(f_2\) is a tonnage-weighted average over the larger served set. The water mode changes the depot set: Luancheng and Hengzhou High School replace Taoxu and Yunbiao, because only the former sit on a connected body a craft can enter; Hengzhou High School runs at its 60\,t cap.
 
 \begin{table}[H]
 \centering
@@ -169,7 +169,7 @@ Total & 76.78 & 38.37 & 115.15 & 360 \\
 
 Two craft already cover every connected unit. A third or fourth with the same depots adds no coverage and leaves \(f_2\) at 38.92\,min, because \(f_2\) weights tonnage and carries no queueing term. Re-optimizing with four opens Hengzhou and Pinglang instead and reaches 10,970, but \(f_2\) rises to 54.37\,min: the extra craft buy four people at 15.5\,min of average time. We therefore keep two craft. Fleet size is not the lever; connectivity is.
 
-The residual is stated rather than hidden. Of the 2,982 people outside the two-mode plan, 2,978 sit on the 40 pond or isolated units; they are exactly what the letter asks to be served by helicopter drop or high-clearance vehicle. The ladder is 7,316 by road, 10,966 by road and two boats, and 2,982 that need a third mode entirely.
+The residual is stated rather than hidden. Of the 2,982 people outside the two-mode plan, 2,978 sit on the 40 pond or isolated units; they are exactly what the letter asks to be served by helicopter drop or high-clearance vehicle. The ladder is 7,316 by road, 10,966 by road and two boats, and 2,982 that need a third mode entirely. The mask gives surface extent, not depth or channel maintenance; the 0.1\,km$^2$ and connected-body rules are screening conditions, not a hydrographic survey, and a launch still needs a field check of depth and access.
 
 \subsection{Trade-off, Value of Information and Sensitivity}
 

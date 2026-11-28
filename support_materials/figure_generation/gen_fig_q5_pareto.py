@@ -90,7 +90,7 @@ ax.scatter(f1, f2, color=BLUE, s=22, edgecolor="#3D3D3D", lw=0.4, zorder=3,
            label=r"Pareto point ($\varepsilon$-constraint)")
 ax.scatter(rec["f1"], rec["f2"], marker="*", s=132, color=RED,
            edgecolor="white", lw=0.55, zorder=5,
-           label=f"Recommended, {rec['served_pop']:.0f} served")
+           label=f"Road-only plan, {rec['served_pop']:.0f} served")
 ax.scatter(f1[kn], f2[kn], marker="D", s=40, facecolor="none",
            edgecolor=INK, lw=1.1, zorder=5,
            label=f"Knee, {sp[kn]:.0f} served")

@@ -119,26 +119,70 @@ The map is not a refinement of the answer; it is what makes the answer feasible.
 
 On the day itself the response was already waterborne: Guangxi put 88 boats on the water, with 186 fire engines and one rescue helicopter alongside\cite{gxzf2026rescue}. The model of Section~\ref{sec:q5_plan}, however, saw only roads. This section gives it the mode the event actually used, and asks how much that mode buys.
 
-Its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m. Distance, however, is not navigability. Grouping the water mask into connected bodies, only 21 of the 57 stand on a body of at least 0.1\,km$^2$; the other 36, carrying 2686 people, touch nothing but ponds and ditches narrower than a craft. We therefore add the water mode for the navigable 21 and leave the ponds to the air drop the letter asks for.
+Its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m. Distance, however, is not navigability. Grouping \(W_0\cup F\) into connected bodies, 21 of the 57 stand on a body of at least 0.1\,km$^2$; 17 of those share a body with a candidate depot, while the other four, carrying 292 people, sit on isolated bodies no depot can reach. The remaining 36 units, carrying 2686 people, touch only ponds and ditches narrower than a craft. The water mode therefore has 17 reachable units (3654 people, 38.4\,t) and 40 residual units (2978 people, 31.3\,t); six candidates can load a 2\,t craft, giving 51 feasible depot--unit pairs.
 
-The mode enters the same MILP rather than being asserted afterwards. Shipments $s_{kj}$ may leave depot $k$ by water for those units, drawing on the same depot tonnage and bounded by their own fleet minutes, while every road arc keeps its 120\,min condition. Water distance is the straight line from depot to unit times a 1.2 detour at 15\,km\,h$^{-1}$ plus 30\,min loading per trip; the craft carries 2\,t on an 8\,h shift over three days. Payload and speed are equipment specifications, and every depot we open lies within 250\,m of water, so loading at the depot is a physical option rather than a modelling convenience.
+The mode enters the same MILP rather than being asserted afterwards. Shipments \(s_{kj}\) may leave depot \(k\) by water for unit \(j\), draw on the same depot tonnage \(C_i\eta_i\), and are bounded by a separate fleet-minute budget:
+\begin{equation}
+\sum_{i:(i,j)\in\mathcal A}x_{ij}+\sum_{k:(k,j)\in\mathcal W}s_{kj}+u_j=d_j,\qquad
+\sum_{j}x_{ij}+\sum_{j}s_{kj}\le C_i\eta_i,
+\label{eq:water_balance}
+\end{equation}
+\begin{equation}
+\sum_{(k,j)\in\mathcal W}\frac{2\tau_{kj}s_{kj}}{Q_b}\le 60N_bT_bH,
+\label{eq:water_fleet}
+\end{equation}
+where \(\mathcal W\) is the set of pairs on the same connected body. Water time is the straight-line distance within that body with a 1.2 detour at \(v_b=15\)\,km\,h$^{-1}$ plus \(\tau_b=30\)\,min loading, and a 2\,t craft works an 8\,h shift over three days:
+\begin{equation}
+\tau_{kj}=\frac{1.2\,\lVert x_k-x_j\rVert}{v_b}+\tau_b,\qquad
+s_{kj}=0\ \ \text{unless}\ \ \kappa(k)=\kappa(j)\ \text{and}\ \min\{A_k,A_j\}\ge0.1\ \mathrm{km}^2,
+\label{eq:water_time}
+\end{equation}
+with \(\kappa\) the connected-component label of \(W_0\cup F\) and \(A\) the body area. The objective extends \eqref{eq:q5_obj} by the water term,
+\begin{equation}
+f_2=\frac{\sum_{(i,j)\in\mathcal A}w_jt_{ij}x_{ij}+\sum_{(k,j)\in\mathcal W}w_j\tau_{kj}s_{kj}}{\sum_jw_jd_j},
+\label{eq:water_obj}
+\end{equation}
+and \(f_1\) is unchanged. The water extension adds 51 continuous shipments and the balance, capacity and fleet rows; the same lexicographic HiGHS solve returns optimal with zero gap.
 
-Two craft serve all 21 units, lifting coverage from 52.4 to 80.8 per cent with 93.7 per cent of their minutes used. A third or fourth adds nothing to coverage and buys back time only, from 38.20 to 34.55\,min, because $f_2$ weights tonnage and carries no queueing term. The price of those 3946 people is therefore time: with two craft the fleet average rises from 13.05 to 38.20\,min, and a fourth craft holds it at 34.55.
+The two-mode lexicographic solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2749 of 2880 minutes, 95.5\% of their budget. The water mode changes the depot set: Luancheng and Hengzhou High School replace Taoxu and Yunbiao, because only the former sit on a connected body a craft can enter; Hengzhou High School runs at its 60\,t cap.
 
-The residual is stated rather than hidden. The 2686 people on ponds are reachable by neither mode, and they are exactly what the letter asks to be served by helicopter drop or high-clearance vehicle. The three figures form a ladder, not a gap: 7316 by road, 11262 with two boats, and 2686 that need a third mode entirely.
+\begin{table}[H]
+\centering
+\caption{Two-mode plan for 16 July: road and boat shipments}
+\label{tab:q5_water}
+{\small\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\dimexpr\linewidth-4.6pt\relax}{l*{4}{>{\centering\arraybackslash}X}}
+\toprule
+Depot & Road (t) & Boat (t) & Total (t) & Capacity (t) \\
+\midrule
+Luancheng & 22.14 & 24.60 & 46.74 & 60 \\
+Liujing & 0.13 & 0 & 0.13 & 60 \\
+Shitang & 5.65 & 0 & 5.65 & 60 \\
+Zhenlong & 0.66 & 0 & 0.66 & 60 \\
+Gaocun school & 1.97 & 0 & 1.97 & 60 \\
+Hengzhou High School & 46.23 & 13.77 & 60.00 & 60 \\
+\midrule
+Total & 76.78 & 38.37 & 115.15 & 360 \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Two craft already cover every connected unit. A third or fourth with the same depots adds no coverage and leaves \(f_2\) at 38.92\,min, because \(f_2\) weights tonnage and carries no queueing term. Re-optimizing with four opens Hengzhou and Pinglang instead and reaches 10,970, but \(f_2\) rises to 54.37\,min: the extra craft buy four people at 15.5\,min of average time. We therefore keep two craft. Fleet size is not the lever; connectivity is.
+
+The residual is stated rather than hidden. Of the 2,982 people outside the two-mode plan, 2,978 sit on the 40 pond or isolated units; they are exactly what the letter asks to be served by helicopter drop or high-clearance vehicle. The ladder is 7,316 by road, 10,966 by road and two boats, and 2,982 that need a third mode entirely.
 
 \subsection{Trade-off, Value of Information and Sensitivity}
 
-Two questions remain: is the plan a reasonable coverage--speed compromise, and does a later satellite pass change it? Fig.~\ref{fig:q5_pareto} answers both with the $\varepsilon$-constraint front and 30 one-at-a-time exact re-solves.
+Two questions remain: is the plan a reasonable coverage--speed compromise, and does a later satellite pass change it? Fig.~\ref{fig:q5_pareto} answers both on the road-only model, which remains the fallback when no craft are available; the two-mode plan of Section~\ref{sec:q5_water} is a coverage add-on and is not part of this front. The front uses the $\varepsilon$-constraint sweep and 30 one-at-a-time exact re-solves.
 
 \begin{figure}[!ht]
   \centering
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q5_pareto.pdf}
-  \caption{Pareto front and sensitivity of $f_1^*$}
+  \caption{Pareto front and sensitivity of $f_1^*$ (road-only model)}
   \label{fig:q5_pareto}
 \end{figure}
 
-Panel (A) runs from the recommended plan $(0.570,13.05\ \mathrm{min})$, 7316 people served, to $(1,0)$ with nothing delivered. Its knee lies at $k=3$ ($f_1=0.662$, $f_2=4.79$\,min, 5195 served): 9 points more unmet need buys a 63\% cut in delivery time. As the problem stresses urgent need, we keep the coverage-first plan and report the knee as the alternative when speed matters, for instance for medical supplies.
+Panel (A) runs from the road-only plan $(0.570,13.05\ \mathrm{min})$, 7316 people served, to $(1,0)$ with nothing delivered. Its knee lies at $k=3$ ($f_1=0.662$, $f_2=4.79$\,min, 5195 served): 9 points more unmet need buys a 63\% cut in delivery time. As the problem stresses urgent need, we keep the coverage-first plan and report the knee as the alternative when speed matters, for instance for medical supplies.
 
 Two solves measure the update. On the 4 July inputs the plan opens six different depots and reaches $f_1=0.477$; keeping those depots but re-optimizing shipments against the 16 July cut network gives $f_1=0.609$, $f_2=12.43$\,min and 6775 served. The value of information is
 \begin{equation}

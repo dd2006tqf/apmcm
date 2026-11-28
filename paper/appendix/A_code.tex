@@ -330,3 +330,43 @@ def solve(inp, stage="lex", eps=None, fix_eta=None, time_limit=300):
                 eta=[int(round(eta[i].value() or 0)) for i in range(nI)],
                 gap=0.0)
 \end{lstlisting}
+
+\subsection{Problem 5: water extension}
+
+The water mode adds a second shipment set \(s_{kj}\) on the same depots.  The
+helper \texttt{water\_inputs} labels the connected bodies of \(W_0\cup F\) and
+keeps only pairs whose depot and unit share a body of at least
+\texttt{MIN\_NAV\_KM2}; \texttt{solve\_water} then adds the balance, capacity and
+boat-fleet rows and the water term in \(f_2\).
+
+\begin{lstlisting}[language=Python]
+def water_inputs(inp):
+    water = (read(q3_w0) > 0) | (read(q3_newflood_0716) > 0)
+    lab, _ = label(water, structure=np.ones((3, 3), int))
+    sizes = np.bincount(lab.ravel()); sizes[0] = 0
+    dep_nav = (dep_km2 >= C.MIN_NAV_KM2) & (dep_water_m <= C.DEPOT_WATER_MAX_M)
+    boat_pairs = [(i, j) for j in bj0 for i in range(len(cand))
+                  if dep_nav[i] and unit_comp[j] == dep_comp[i]
+                  and unit_km2[j] >= C.MIN_NAV_KM2]
+    return dict(boat_pairs=boat_pairs, T=T,
+                bj=sorted({j for (_, j) in boat_pairs}),
+                pond=[j for j in bj0 if j not in {j for (_, j) in boat_pairs}])
+
+def solve_water(inp, n_boat=C.N_BOAT):
+    wi = water_inputs(inp)
+    ...
+    s = {(i, j): pulp.LpVariable(f"s_{i}_{j}", lowBound=0)
+         for (i, j) in wi["boat_pairs"]}
+    ...
+    for j in range(nJ):                       # road + boat + unmet = demand
+        m += pulp.lpSum(f_by_j[j]) + pulp.lpSum(s_by_j[j]) + u[j] == d[j]
+    for i in range(nI):                       # shared depot capacity
+        m += pulp.lpSum(f_by_i[i]) + pulp.lpSum(s_by_i[i]) <= cap[i] * eta[i]
+    m += pulp.lpSum(2 * wi["T"][(i, j)] * s[(i, j)] / C.Q_BOAT_T
+                    for (i, j) in wi["boat_pairs"]) \
+        <= 60 * n_boat * C.BOAT_SHIFT_H * p["H"]
+    f2 = (pulp.lpSum(w[j] * tt[i, j] * f[(i, j)] for (i, j) in A) +
+          pulp.lpSum(w[j] * wi["T"][(i, j)] * s[(i, j)]
+                     for (i, j) in wi["boat_pairs"])) / Wd
+    ...
+\end{lstlisting}

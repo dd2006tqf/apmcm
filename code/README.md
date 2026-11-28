@@ -24,10 +24,10 @@ layers, Q3–Q5 only). The two datasets are never mixed.
 | `problem3.py` | Sentinel-1 co-registration, Sentinel-2 alignment check, Hengzhou transfer, W0/F/W1, areas, guards, transfer checks, sensitivity grid | 30 min |
 | `network.py` | flood-cut OSM road graph and Dijkstra | – |
 | `problem4.py` | units, overlay indicators, entropy–CRITIC–AHP–TOPSIS, robustness | 10 min |
-| `problem5.py` | location–allocation MILP (HiGHS, CBC selectable), Pareto front, value of information, 30 sensitivity solves | 10 min |
-| `q5_audit.py` | independent constraint audit of all saved Q5 plans | 2 min |
+| `problem5.py` | location–allocation MILP (HiGHS, CBC selectable), Pareto front, value of information, 30 sensitivity solves; two-mode water extension with connected-body constraints | 10 min + 4 min |
+| `q5_audit.py` | independent constraint audit of road and two-mode Q5 plans (C10–C17) | 3 min |
 | `summarize.py` | writes `figures/all_results.json`, `figures/sensitivity_results.json` | – |
 
-Results are written to (结果输出 / generated files): `output/` (results JSON, masks, GeoTIFFs, model checkpoints `output/q2_models/M4_fold*.pt`), `figures/problem_*_results.json`.
+Results are written to (结果输出 / generated files): `output/` (results JSON, masks, GeoTIFFs, model checkpoints `output/q2_models/M4_fold*.pt`, plus `output/q5_water_results.json` for the two-mode water plan), `figures/problem_*_results.json`.
 Large regenerable caches go to `_tmp/cache/`. Seeds: 2026 (+fold index). If the WorldCover download fails, Q1 uses
 the optical index-rule land cover (recorded as `landcover_source`).

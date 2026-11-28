@@ -10,8 +10,8 @@ paper/                论文 LaTeX 源码与成品
   sections/           1_introduction … 10_evaluation, Z_ai_disclosure
   appendix/A_code.tex 软件清单 + 五问核心代码（附录 A）
   references.bib      文献元数据（17 条）
-  references.tex      成文参考文献（27 条，APMCM 格式：[J]/[C]/[CP/OL]/[EB/OL] + 卷期页/URL + 访问日期）
-  main.pdf            论文成品（47 页）
+  references.tex      成文参考文献（29 条，APMCM 格式：[J]/[C]/[CP/OL]/[EB/OL] + 卷期页/URL + 访问日期）
+  main.pdf            论文成品（50 页）
   Aapmcm26300025ai.pdf 按赛事第 7 条要求单独提交的 AI 使用说明（2 页）
   ai_usage_detail.tex 该说明的源码
   apmcmthesis.cls/.cfg 官方模板
@@ -66,7 +66,7 @@ xelatex main.tex && xelatex main.tex && xelatex main.tex
 
 参考文献已改为 `references.tex` 里的手工条目（不再走 BibTeX，无需 `bibtex main`）；`main.bbl` 不再参与编译。
 
-环境：TeX Live / MiKTeX（XeLaTeX + ctex + 模板自带 `apmcmthesis.cls`）。结果为 47 页（正文 36 页）、0 错误、0 未定义引用。单独说明：`xelatex ai_usage_detail.tex` 两遍，产物即 `Aapmcm26300025ai.pdf`。
+环境：TeX Live / MiKTeX（XeLaTeX + ctex + 模板自带 `apmcmthesis.cls`）。结果为 50 页（正文 38 页）、0 错误、0 未定义引用。单独说明：`xelatex ai_usage_detail.tex` 两遍，产物即 `Aapmcm26300025ai.pdf`。
 
 ## 5. 论文数字与结果文件的对应
 
@@ -79,7 +79,7 @@ xelatex main.tex && xelatex main.tex && xelatex main.tex
 | 表 8（7.4 节） | `output/q4_results.json` | 393 单元 / 259 受灾、马岭镇 S=0.6432、CR 0.0079 |
 | 表 9、表 10 | `output/q5_results.json` | f1 0.5699、6 开仓点、VoI 0.0387 / 5.5405、57/164 单元不可达 |
 
-图件由 `support_materials/figure_generation/gen_fig_*.py` 直接读取 `output/*.json` 重绘，编号与论文章节一一对应（图 1 场景示意，图 2 技术路线 … 图 25 CVaR 分布）。绘图脚本统一从仓库根目录运行。
+图件由 `support_materials/figure_generation/gen_fig_*.py` 直接读取 `output/*.json` 重绘，编号与论文章节一一对应（图 1 场景示意，图 2 技术路线 … 图 21 Q5 Pareto 前沿）。绘图脚本统一从仓库根目录运行。
 
 ## 6. 已知偏差（论文正文已说明）
 

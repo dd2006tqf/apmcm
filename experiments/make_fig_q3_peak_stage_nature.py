@@ -43,7 +43,7 @@ OBS = 26.90
 
 NAVY, RED, GREY = "#1f3f66", "#b01818", "#8a8a8a"
 
-fig, ax = plt.subplots(figsize=(3.50, 2.55))
+fig, ax = plt.subplots(figsize=(3.92, 2.08))
 ax.plot(stage, area, lw=1.3, color=NAVY, solid_capstyle="round", zorder=3)
 ax.fill_betweenx([0, 140], PEAK - 0.5, PEAK + 0.5, color=RED, alpha=0.10, lw=0, zorder=1)
 ax.axvline(WARN, ls=(0, (2, 2)), lw=0.7, color=GREY, zorder=2)

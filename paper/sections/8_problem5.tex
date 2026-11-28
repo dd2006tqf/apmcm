@@ -55,7 +55,7 @@ Demand is balanced between deliveries and unmet need, so no shortfall hides. Ton
 
 \textbf{Model class and solution method.} The model is a mixed-integer linear program with 20 free binary variables, 1353 continuous variables (1189 shipments, 164 unmet demands) and 1375 structural constraints (164 balances, 20 capacities, 1189 linking bounds, one depot limit, one fleet budget). With 20 binaries exact branch-and-bound is cheap, and we use the HiGHS solver~\cite{huangfu2018highs} at zero relative gap. The plan is lexicographic, coverage before speed: stage 1 computes $f_1^*=\min f_1$ subject to \eqref{eq:q5_cons}, stage 2 minimizes $f_2$ subject to \eqref{eq:q5_cons} and $f_1\le f_1^*+10^{-6}$. The trade-off is traced by the $\varepsilon$-constraint method, $\min f_2$ subject to $f_1\le\varepsilon_k$ with $\varepsilon_k=f_1^*+\frac{k}{14}(1-f_1^*)$ for $k=0,\dots,14$, the knee being the front point farthest from the chord between its end points on normalized axes. Every solve returned status optimal with zero gap.
 
-\subsection{Recommended Relief Plan for 16 July}
+\subsection{Recommended Relief Plan for 16 July}\label{sec:q5_plan}
 
 The lexicographic solve opens six depots; Fig.~\ref{fig:q5_route_alloc} maps them and Table~\ref{tab:q5_plan} lists their shipments.
 
@@ -66,7 +66,7 @@ The lexicographic solve opens six depots; Fig.~\ref{fig:q5_route_alloc} maps the
   \label{fig:q5_route_alloc}
 \end{figure}
 
-Taoxu and Yunbiao supply 89\% of the tonnage into the central and eastern flood belt; Shitang and the Gaocun school serve north and west; Zhenlong and Liujing cover small remote demands. More than half the weighted demand stays unmet although 360\,t of capacity is almost 2.5 times the total demand and the fleet uses 1497 of 86,400 vehicle-minutes: capacity and trucks are not the bottleneck, reachability is. Water cuts off the 57 units with no admissible depot, and no allocation over the road network reaches them. The optimum equals their weighted demand to six decimals (0.569927 against $f_1^*=0.569928$), every reachable unit is served in full, and no shipment on this network can lower $f_1$. That is why the letter asks for boats and helicopters: the 57 units lie within 320\,m of open water, median 0\,m, and lifting their 6632 people by water takes 129.7\,t, which together with the 76.8\,t the road plan already moves stays inside the 360\,t of depot capacity.
+Taoxu and Yunbiao supply 89\% of the tonnage into the central and eastern flood belt; Shitang and the Gaocun school serve north and west; Zhenlong and Liujing cover small remote demands. More than half the weighted demand stays unmet although 360\,t of capacity is almost 2.5 times the total demand and the fleet uses 1497 of 86,400 vehicle-minutes: capacity and trucks are not the bottleneck, reachability is. Water cuts off the 57 units with no admissible depot, and no allocation over the road network reaches them. The optimum equals their weighted demand to six decimals (0.569927 against $f_1^*=0.569928$), every reachable unit is served in full, and no shipment on the road network can lower $f_1$. So the road network delivers 7316 of the 13,948; what it cannot deliver is the 57 units cut off from every depot, and every one of them lies within 320\,m of open water. Serving them by boat is the subject of Section~\ref{sec:q5_water}.
 
 \begin{table}[H]
 \centering
@@ -91,7 +91,7 @@ Total & & 360 & 76.82 \\
 
 The plan reaches $f_1^*=0.570$ and $f_2=13.05$\,min. It ships 76.82 of the 146.46\,t demanded and serves 7316 of the 13,948 people in the demand units.
 
-\textbf{Three commodities.} Relief moves water and medical kits as well as food. On the same network and depots, water at 3\,L\,person$^{-1}$\,day$^{-1}$ and a kit per 50 people per day over three days give 125.5\,t of water, 146.5\,t of food and 0.84\,t of kits, 272.8\,t against 360\,t of capacity. Service stays at 7316, the 52.4\% geographic ceiling, but delivery time rises to 19.3\,min as the fleet hauls 1.87 times the tonnage. Cut to 98.2\,t, a third of demand, the weights separate what one tonnage cannot: kits reach 50.7\% of their demand against 36.4\% for water and 35.5\% for food, where an even split would have left the clinics as short as the kitchens.
+\textbf{Three commodities.} Relief moves water and medical kits as well as food. On the same network and depots, water at 3\,L\,person$^{-1}$\,day$^{-1}$ and a kit per 50 people per day over three days give 125.5\,t of water, 146.5\,t of food and 0.84\,t of kits, 272.8\,t against 360\,t of capacity. On the roads, service stays at 7316, the 52.4\% ceiling the network imposes, but delivery time rises to 19.3\,min as the fleet hauls 1.87 times the tonnage. Cut to 98.2\,t, a third of demand, the weights separate what one tonnage cannot: kits reach 50.7\% of their demand against 36.4\% for water and 35.5\% for food, where an even split would have left the clinics as short as the kitchens.
 
 Table~\ref{tab:q5_nomap} prices the flood map itself. Withheld, the same objective reports a near-perfect plan, $f_1=0.001$ and 13,924 served; replayed on the network the water actually cut, that plan serves 6,997 at $f_1=0.592$, 318 fewer than the plan that saw the map, and takes 20.52\,min against 13.05.
 
@@ -114,6 +114,18 @@ Proportional to depot capacity & 0.570 & 19.55 & 7316 \\
 \end{table}
 
 The map is not a refinement of the answer; it is what makes the answer feasible. A greedy nearest-depot rule gives up 0.3 points of coverage for 3.6\,min of speed, and splitting tonnage in proportion to depot capacity reproduces the optimal coverage exactly while taking 6.5\,min longer.
+
+\subsection{A Second Mode: Water}\label{sec:q5_water}
+
+Section~\ref{sec:q5_plan} stops at the road network, and its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m, so a boat reaches what a truck cannot. We add that mode to the same MILP rather than assert it afterwards. Shipments $s_{kj}$ may leave depot $k$ by water for the cut-off units, drawing on the same depot tonnage and bounded by their own fleet minutes, while every road arc keeps its 120\,min condition.
+
+Water distance is the straight line from depot to unit times a 1.2 detour, at 15\,km\,h$^{-1}$ river speed plus 30\,min loading per trip; the craft carries 2\,t on an 8\,h shift over the same three days. Payload and speed are equipment specifications; the fleet size is not assumed but scanned, since that is the number a relief office has to procure.
+
+With the road fleet unchanged, two craft lift coverage from 52.4 to 87.1 per cent and use their 2880 minutes in full. Four craft reach all 13,948 people with 95.8 per cent of their minutes used, and six or more change nothing, because $f_2$ weights tonnage and carries no queueing term, so spare craft cannot shorten a single trip. The price of covering everyone is time: $f_2$ rises from 13.05 to 57.57\,min, 4.4 times, as a boat travels at roughly a fifth of a truck's effective speed.
+
+The threshold is robust to the speculative parameters. At 2\,t per craft, four boats cover all 13,948 at any river speed between 10 and 20\,km\,h$^{-1}$; at 3\,t they also cover all at 10\,km\,h$^{-1}$. Only the 1\,t craft fall short, at 87 to 91 per cent.
+
+The two results are therefore layered, not competing. The 0.570 of Section~\ref{sec:q5_plan} is what six depots and 40 trucks deliver on the roads that remain; the zero here is what four boats add to that fleet. The letter reports both, because the first is the capability on hand and the second is the capability four craft would buy.
 
 \subsection{Trade-off, Value of Information and Sensitivity}
 
@@ -163,6 +175,6 @@ Cutting each of the 625 pairs that reopened after 4 July with probability 0.5 mo
 
 Panel (B) shows the response to assumed resources: $f_1^*$ falls from 0.5728 at $K=3$ to 0.5699 at $K=8$, and delivery time from about 22 to 9.32\,min; capacity, fleet size and the relief norm move $f_1^*$ by at most 0.0003, the time limit only at 60\,min (0.5768), and a speed factor of 0.6 gives 0.5705. Only the road buffer moves it further (0.564 without, 0.650 at 50\,m, as more roads are cut). Schools alone as facility proxies open four depots, $f_1^*=0.611$, $f_2=21.08$\,min. The plan is robust to the logistics parameters we had to assume and sensitive to the flood extent on the roads, which the remote-sensing chain measures.
 
-Equity is checked by adding a floor $\sum_i x_{ij}\ge q\,d_j$ on every unit with an admissible pair and scanning $q$ from 0 to 1 in steps of 0.2. At the base budget, six depots and 360\,t against 146.46\,t of demand, nothing moves: $f_1=0.570$, $f_2=13.05$, the reachable unmet share stays zero at every $q$, and the same six depots open. The 57 units carrying the whole shortfall have no admissible pair, a geographic gap no allocation rule closes. The floor binds only when the budget is cut: at $K=3$ the base plan leaves 0.29\% of reachable demand unmet ($f_1=0.573$, $f_2=22.24$, 7237 served) and $q=0.2$ is infeasible. Sites, not tonnage, limit the floor: 360\,t covers 146.46\,t with slack, but three depots cannot span the 120-minute catchment.
+Equity is checked by adding a floor $\sum_i x_{ij}\ge q\,d_j$ on every unit with an admissible pair and scanning $q$ from 0 to 1 in steps of 0.2. At the base budget, six depots and 360\,t against 146.46\,t of demand, nothing moves: $f_1=0.570$, $f_2=13.05$, the reachable unmet share stays zero at every $q$, and the same six depots open. The 57 units carrying the whole shortfall have no admissible pair, a gap no road allocation rule closes. The floor binds only when the budget is cut: at $K=3$ the base plan leaves 0.29\% of reachable demand unmet ($f_1=0.573$, $f_2=22.24$, 7237 served) and $q=0.2$ is infeasible. Sites, not tonnage, limit the floor: 360\,t covers 146.46\,t with slack, but three depots cannot span the 120-minute catchment.
 
 All 19 saved plans (recommended, 4 July, recourse, knee and the 15 front points) were rechecked from raw inputs with freshly computed shortest paths: demand balances close to within $10^{-6}$\,t, no depot exceeds capacity or ships while closed, no plan opens more than six depots, every shipment stays within 120\,min and avoids $F$, no open depot lies within 100\,m of new inundation, and recomputed demands equal the Problem~4 values\cite{deepseek2026,qwen2026,doubao2026}.

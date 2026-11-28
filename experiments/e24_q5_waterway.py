@@ -23,6 +23,7 @@ from problem4 import facility_proxies
 OUT = C.ROOT / "results" / "e24_q5_waterway.json"
 NB, QB, SHIFT = 12, 2.0, 8.0
 NBOAT_GRID = [2, 4, 6, 8, 10, 12]
+MIN_POND = 0.1          # km2 of connected water a craft needs (audit e25)
 DETOUR, SPEED_KMH, LOAD_MIN = 1.2, 15.0, 30.0
 
 with rasterio.open(C.OUT / "q3_newflood_0716.tif") as d:
@@ -36,8 +37,36 @@ d, w, P = dem["d"].values, dem["w"].values, dem["P"].values
 Wd = float((w * d).sum())
 A = [(i, j) for i in range(nI) for j in range(nJ) if tt[i, j] <= p0["t_max"]]
 reach = np.array([bool((tt[:, j] <= p0["t_max"]).any()) for j in range(nJ)])
-BJ = [j for j in range(nJ) if not reach[j]]
-print(f"[e24] units {nJ}, road-served {int(reach.sum())}, boat-only {len(BJ)}, boat demand {d[BJ].sum():.1f} t", flush=True)
+BJ0 = [j for j in range(nJ) if not reach[j]]
+
+# a boat needs a navigable water body, not a puddle: keep only units whose nearest water
+# belongs to a component of at least MIN_POND km2 (audit e25)
+from scipy.ndimage import label, distance_transform_edt
+with rasterio.open(C.OUT / "q3_w0.tif") as dw0:
+    w0 = dw0.read(1) > 0
+with rasterio.open(C.OUT / "q3_newflood_0716.tif") as df:
+    fl = df.read(1) > 0
+water = w0 | fl
+lab, _ = label(water, structure=np.ones((3, 3), int))
+sizes = np.bincount(lab.ravel())
+dwat = distance_transform_edt(~water, sampling=(10.0, 10.0))
+colw = np.clip(((dem.cx.values - 272000.0) / 10.0).astype(int), 0, water.shape[1] - 1)
+roww = np.clip(((2561000.0 - dem.cy.values) / 10.0).astype(int), 0, water.shape[0] - 1)
+BJ, boat_ok = [], []
+for j in BJ0:
+    r0, c0 = roww[j], colw[j]
+    if water[r0, c0]:
+        cid = int(lab[r0, c0])
+    else:
+        r1, c1 = np.unravel_index(np.argmin(dwat[max(0, r0 - 40):r0 + 41, max(0, c0 - 40):c0 + 41]),
+                                  dwat[max(0, r0 - 40):r0 + 41, max(0, c0 - 40):c0 + 41].shape)
+        cid = int(lab[max(0, r0 - 40) + r1, max(0, c0 - 40) + c1])
+    a = sizes[cid] * 100.0 / 1e6
+    boat_ok.append(a >= MIN_POND)
+    if a >= MIN_POND:
+        BJ.append(j)
+print(f"[e24] units {nJ}, road-served {int(reach.sum())}, boat-only {len(BJ0)} "
+      f"({d[BJ0].sum():.1f} t), navigable {len(BJ)} ({d[BJ].sum():.1f} t), pond-bound {len(BJ0)-len(BJ)}", flush=True)
 
 dist = np.array([[np.hypot(cand.x[i] - dem.cx[j], cand.y[i] - dem.cy[j]) for j in BJ] for i in range(nI)])
 T = dist * DETOUR / (SPEED_KMH * 1000 / 60) + LOAD_MIN

@@ -117,15 +117,13 @@ The map is not a refinement of the answer; it is what makes the answer feasible.
 
 \subsection{A Second Mode: Water}\label{sec:q5_water}
 
-Section~\ref{sec:q5_plan} stops at the road network, and its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m, so a boat reaches what a truck cannot. We add that mode to the same MILP rather than assert it afterwards. Shipments $s_{kj}$ may leave depot $k$ by water for the cut-off units, drawing on the same depot tonnage and bounded by their own fleet minutes, while every road arc keeps its 120\,min condition.
+Section~\ref{sec:q5_plan} stops at the road network. Its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m. Distance, however, is not navigability. Grouping the water mask into connected bodies, only 21 of the 57 stand on a body of at least 0.1\,km$^2$; the other 36, carrying 2686 people, touch nothing but ponds and ditches narrower than a craft. We therefore add the water mode for the navigable 21 and leave the ponds to the air drop the letter asks for.
 
-Water distance is the straight line from depot to unit times a 1.2 detour, at 15\,km\,h$^{-1}$ river speed plus 30\,min loading per trip; the craft carries 2\,t on an 8\,h shift over the same three days. Payload and speed are equipment specifications; the fleet size is not assumed but scanned, since that is the number a relief office has to procure.
+The mode enters the same MILP rather than being asserted afterwards. Shipments $s_{kj}$ may leave depot $k$ by water for those units, drawing on the same depot tonnage and bounded by their own fleet minutes, while every road arc keeps its 120\,min condition. Water distance is the straight line from depot to unit times a 1.2 detour at 15\,km\,h$^{-1}$ plus 30\,min loading per trip; the craft carries 2\,t on an 8\,h shift over three days. Payload and speed are equipment specifications, and every depot we open lies within 250\,m of water, so loading at the depot is a physical option rather than a modelling convenience.
 
-With the road fleet unchanged, two craft lift coverage from 52.4 to 87.1 per cent and use their 2880 minutes in full. Four craft reach all 13,948 people with 95.8 per cent of their minutes used, and six or more change nothing, because $f_2$ weights tonnage and carries no queueing term, so spare craft cannot shorten a single trip. The price of covering everyone is time: $f_2$ rises from 13.05 to 57.57\,min, 4.4 times, as a boat travels at roughly a fifth of a truck's effective speed.
+Two craft serve all 21 units, lifting coverage from 52.4 to 80.8 per cent with 93.7 per cent of their minutes used. A third or fourth adds nothing to coverage and cuts $f_2$ only from 38.20 to 34.55\,min, because $f_2$ weights tonnage and carries no queueing term. The price of those 3946 people is time: the fleet average rises from 13.05 to 34.55\,min.
 
-The threshold is robust to the speculative parameters. At 2\,t per craft, four boats cover all 13,948 at any river speed between 10 and 20\,km\,h$^{-1}$; at 3\,t they also cover all at 10\,km\,h$^{-1}$. Only the 1\,t craft fall short, at 87 to 91 per cent.
-
-The two results are therefore layered, not competing. The 0.570 of Section~\ref{sec:q5_plan} is what six depots and 40 trucks deliver on the roads that remain; the zero here is what four boats add to that fleet. The letter reports both, because the first is the capability on hand and the second is the capability four craft would buy.
+The residual is stated rather than hidden. The 2686 people on ponds are reachable by neither mode, and they are exactly what the letter asks to be served by helicopter drop or high-clearance vehicle. The three figures form a ladder, not a gap: 7316 by road, 11262 with two boats, and 2686 that need a third mode entirely.
 
 \subsection{Trade-off, Value of Information and Sensitivity}
 

@@ -19,7 +19,7 @@ OSM roads are snapped at 1\,m into a directed graph (one-way tags respected) wit
 \mathcal A=\{(i,j):\ t_{ij}\le T_{max}\},\qquad T_{max}=120\ \mathrm{min}.
 \label{eq:admissible}
 \end{equation}
-This gives 1189 admissible pairs. For 57 demand units no candidate is admissible: the flood has cut every road path to them within two hours. In this way the image result enters the optimization twice, through the deleted roads and depots and through $d_j$ and $w_j$.
+This gives 1189 admissible pairs. For 57 demand units no candidate is admissible: the flood has cut every road path to them within two hours. The 75 units that Problem~4 leaves without a dry route include these 57; the rest carry no flooded people or still sit inside a depot's 120-minute budget. In this way the image result enters the optimization twice, through the deleted roads and depots and through $d_j$ and $w_j$.
 
 \subsection{A Bi-objective Location--Allocation MILP}
 
@@ -171,7 +171,7 @@ Stress, every reopened pair cut & 0.670 & -- & 5846 & -- \\
 \end{tabular}
 \end{table}
 
-Cutting each of the 625 pairs that reopened after 4 July with probability 0.5 moves the mean to $f_1=0.604$, with a 5\% quantile of 6345 served; over all 600 scenarios $\mathrm{CVaR}_{95}=0.651$, so in 95\% of futures the plan loses at most eight points of coverage and in 63\% stays below 0.60. With every reopened pair cut, 5846 are served at $f_1=0.670$, 20\% fewer, and the plan never becomes infeasible.
+Cutting each of the 625 pairs that reopened after 4 July with probability 0.5 moves the mean to $f_1=0.604$, with a 5\% quantile of 6345 served; over all 600 scenarios $\mathrm{CVaR}_{95}=0.651$, so in 95\% of futures the plan loses at most eight points of coverage and in 63\% stays below 0.60. The 0.5 is measured rather than assumed: the two passes share half their depots (Jaccard 0.50) and 34.3\% of their admissible pairs, so half sits at the upper end of what the imagery itself supports. With every reopened pair cut, 5846 are served at $f_1=0.670$, 20\% fewer, and the plan never becomes infeasible.
 
 Panel (B) shows the response to assumed resources: $f_1^*$ falls from 0.5728 at $K=3$ to 0.5699 at $K=8$, and delivery time from about 22 to 9.32\,min; capacity, fleet size and the relief norm move $f_1^*$ by at most 0.0003, the time limit only at 60\,min (0.5768), and a speed factor of 0.6 gives 0.5705. Only the road buffer moves it further (0.564 without, 0.650 at 50\,m, as more roads are cut). Schools alone as facility proxies open four depots, $f_1^*=0.611$, $f_2=21.08$\,min. The plan is robust to the logistics parameters we had to assume and sensitive to the flood extent on the roads, which the remote-sensing chain measures.
 

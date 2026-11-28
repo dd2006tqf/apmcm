@@ -31,7 +31,7 @@ Area moves with terrain and thresholds, 1.57--79.52\,km$^2$ over the grid; decis
 
 \subsection{Strengths and Innovations}
 
-Every number is held out: validation is spatially blocked, calibration folds are kept separate, and leave-one-cluster-out leaves IoU 0.508. One raster $F$ supplies hazard, cut network, demand and priority, and the MILP closes with zero gap. The mask is cut at the calibrated area \eqref{eq:tauA}, not at 0.5 or the F1 optimum, with a conformal interval on every tile; grades are probability vectors \eqref{eq:grade_mc}; and a second satellite pass is worth 3.9 points of unmet share.
+Every number is held out: validation is spatially blocked, calibration folds are kept separate, and leave-one-cluster-out leaves IoU 0.508. One raster $F$ supplies hazard, cut network, demand and priority, and the MILP closes with zero gap. The mask is cut at the calibrated area \eqref{eq:tauA}, not at 0.5 or the F1 optimum, with a conformal interval on every tile; grades are probability vectors \eqref{eq:grade_mc}; and a second satellite pass is worth 3.9 points of unmet share. The peak rebuild carries Problem~3 past the two passes ($125.3$\,km$^2$, 4.66 times the observation), and the water mode is what turns 52.4 per cent road coverage into 80.8.
 
 \subsection{Conclusions}
 

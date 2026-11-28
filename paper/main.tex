@@ -74,7 +74,7 @@ Probabilistic Intensity Grading and Flood-Cut Relief Allocation in Hengzhou\par}
 
 The recognizer of Problem~1 learns the one distinction that matters, new water against water that was already there. A \textbf{LightGBM} classifier runs on rank-normalized, Lee-filtered SAR features, and spatially blocked five-fold validation gives IoU \textbf{0.618} at \textbf{$-0.2\%$} area error under a 50 px mapping unit. The error sits on bare ground, which adds a net 6.54\,km$^2$, against $+9.2\%$ raw and $+134\%$ for split-Otsu.
 
-Problem~2's \textbf{dual-branch gated SAR--optical U-Net} lifts in-domain IoU to \textbf{0.797} at $+0.9\%$ area error and more than doubles hard-tile IoU to 0.648; a calibrated variant holds $+1.45\%$ without optical input. Its logit flood share is cut by a \textbf{Gaussian mixture} at 5.9\%, 53.0\% and 96.9\%, and \textbf{Monte Carlo} grading places 86.2\% of units in the right class against 54.3\% for LightGBM.
+Problem~2's \textbf{dual-branch gated SAR--optical U-Net} lifts in-domain IoU to \textbf{0.797} at $+0.9\%$ area error and more than doubles hard-tile IoU to 0.648; a calibrated variant holds $+1.45\%$ without optical input. Its calibrated variant is graded by a \textbf{Gaussian mixture} on the logit flood share, with cuts at 5.9\%, 53.0\% and 96.9\%, and \textbf{Monte Carlo} grading places 86.2\% of units in the right class against 54.3\% for LightGBM.
 
 Problem~3 freezes the model and co-registers three Sentinel-1 passes after a 5.4--6.2\,km correction. The guards fix new inundation at \textbf{26.90\,km$^2$} on 16 July, 0.78\% of the city and a grade of general. Neither pass reaches the peak, so a DEM stage--area curve and the 56.0\,m red-warning stage rebuild it: 118.7\,km$^2$ on the floodplain the two reservoirs feed plus 6.6\,km$^2$ at the Liulan breach, a composite \textbf{125.3\,km$^2$}, or 4.66 times what the satellite saw.
 
@@ -82,7 +82,7 @@ Problem~4 scores 393 Voronoi catchments of 370 villages, 16 towns and the city n
 
 Problem~5 solves a \textbf{location--allocation MILP} on the flood-cut network: six depots of 360\,t cover 146.46\,t of demand and reach \textbf{7316} of 13,948 people by road. The other 6632 are cut off within 320\,m of water, but only 21 stand on bodies a craft can enter; \textbf{two} 2\,t boats lift coverage to \textbf{80.8\%}, and the last \textbf{2686} sit on ponds no boat reaches. The province moved 88 boats that day, so the question is how many were enough, not whether boats work. Across 600 scenarios CVaR$_{95}$ is 0.651.
 
-Sensitivity tests on the terrain guard, the probability threshold and the water definition leave the observed grade, the unit ranking and the isolation finding unchanged\cite{deepseek2026,qwen2026,doubao2026}.
+Sensitivity tests on the terrain guard, the probability threshold and the water definition leave the observed grade and the unit ranking unchanged, and the plan feasible\cite{deepseek2026,qwen2026,doubao2026}.
 
 \keywords{newly inundated area; SAR--optical gated fusion; area-preserving calibration; Gaussian-mixture intensity grading; location--allocation MILP}
 \end{abstract}

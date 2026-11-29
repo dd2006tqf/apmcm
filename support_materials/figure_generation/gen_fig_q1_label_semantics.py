@@ -40,7 +40,7 @@ names = ['Label 1 (reference $F$)', 'Label 0, pre-flood water', 'Label 0, pre-fl
 cols = [C['blue_main'], C['teal'], C['neutral_mid']]
 fig = plt.figure(figsize=(6.4, 3.0), layout='constrained')
 set_paper_placement(fig, width_fraction=0.95)
-gs = fig.add_gridspec(1, 2)
+gs = fig.add_gridspec(1, 2, width_ratios=[1, 1], wspace=0.10)
 for k, (edges, hist, xlabel, letter) in enumerate([
         (e_ndwi, h_ndwi, 'Pre-flood NDWI', 'a'),
         (e_sar, h_sar, 'Post-flood SAR, rank-normalized $\\tilde z$', 'b')]):
@@ -64,6 +64,14 @@ for k, (edges, hist, xlabel, letter) in enumerate([
     ax.set_xlabel(xlabel)
     if k == 0:
         ax.set_ylabel('Pixel group (scaled density)')
-    panel(ax, letter)
-shared_legend(fig, fig.axes, where='top', ncol=3)
+    ax.set_title(f'({letter.upper()}) ' + ('Pre-flood NDWI' if k == 0 else 'Post-flood SAR'),
+                 loc='center', fontweight='bold', pad=3)
+handles, labels = [], []
+for axx in fig.axes:
+    for h, lab in zip(*axx.get_legend_handles_labels()):
+        if lab not in labels:
+            handles.append(h)
+            labels.append(lab)
+fig.legend(handles, labels, loc='lower center', bbox_to_anchor=(0.5, -0.10),
+           ncol=3, frameon=False, handlelength=2.2, columnspacing=1.2)
 finish(fig, 'fig_q1_label_semantics')

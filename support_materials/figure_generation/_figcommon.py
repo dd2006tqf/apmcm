@@ -53,5 +53,18 @@ def panel(ax, letter):
     ax.set_title(lab, loc='left', fontweight='bold', pad=3)
 
 
+def panel_title(ax, letter, text, pad=3, fontsize=8.5):
+    """Panel letter plus a one-line semantic title, centred above the axes."""
+    lab = '(%s) %s' % (str(letter).strip('()').upper(), text)
+    ax.set_title(lab, loc='center', fontweight='bold', fontsize=fontsize, pad=pad)
+
+
+def panel_below(ax, letter, x=0.0, y=-0.20):
+    """Panel label below the axes, clear of the tick and axis labels."""
+    lab = '(%s)' % str(letter).strip('()').upper()
+    ax.text(x, y, lab, transform=ax.transAxes, ha='left', va='top',
+            fontsize=9, fontweight='bold')
+
+
 def finish(fig, name):
     save_fig(fig, os.path.join(FIG_DIR, name + '.pdf'))

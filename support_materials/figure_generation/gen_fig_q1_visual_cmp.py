@@ -56,7 +56,8 @@ def scores(pred, y, valid):
 
 
 cmap_cm = ListedColormap([C['neutral_light'], C['blue_main'], C['red_strong'], C['gold'], '#FFFFFF'])
-cols = [['Post-flood', 'SAR'], ['Pre-flood', 'optical'], ['Reference', '$F$'], ['A', 'split-Otsu'], ['M0', 'LightGBM'], ['M6', 'fused (ours)']]
+cols = [['(A) Post-flood', 'SAR'], ['(B) Pre-flood', 'optical'], ['(C) Reference', '$F$'],
+        ['(D) split-Otsu'], ['(E) LightGBM'], ['(F) Fused (M6)']]
 
 fig = plt.figure(figsize=(6.4, 6.2), layout='constrained')
 set_paper_placement(fig, width_fraction=0.98)
@@ -91,7 +92,7 @@ for r, tid in enumerate(tiles):
             ax.set_xlabel(f'IoU {iou:.2f}\nRAE {rae:+.2f}', labelpad=2,
                           fontweight='bold' if c == 5 else 'normal')
         if r == 0:
-            ax.set_title(chr(10).join(cols[c]), fontsize=plt.rcParams['axes.labelsize'],
+            ax.set_title(chr(10).join(cols[c]), fontsize=7.4,
                          fontweight='bold' if c == 5 else 'normal', pad=3)
 lax = fig.add_subplot(gs[-1, :])
 lax.set_axis_off()

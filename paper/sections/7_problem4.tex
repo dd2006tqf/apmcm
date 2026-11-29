@@ -68,22 +68,20 @@ so $S_j=1$ at the worst value of every indicator. Four disaster levels (I most s
 
 \subsection{Spatial Pattern of Disaster Severity}
 
-Levels hold 3 units in Level~I, 28 in Level~II, 96 in Level~III and 132 in Level~IV. Whether severity follows the flood alone, or exposure reorders it, is visible in Fig.~\ref{fig:q4_risk_map}, a bivariate map crossing hazard ($H_1$) with exposure ($E_1$), each split at the tertiles of the affected units.
+Levels hold 3 units in Level~I, 28 in Level~II, 96 in Level~III and 132 in Level~IV. Fig.~\ref{fig:q4_risk_map} crosses hazard ($H_1$) with exposure ($E_1$), each split at the tertiles of the affected units.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q4_risk_map.pdf}
+  \includegraphics[width=0.84\textwidth,keepaspectratio]{../figures/fig_q4_risk_map.pdf}
   \caption{Hazard--exposure map of the 393 units}
   \label{fig:q4_risk_map}
 \end{figure}
 
-One belt carries the disaster: between northings 2520 and 2535\,km lie 16.78 of the 26.90\,km$^2$ of new inundation and 8298 of the 13,954 flooded people, with the Luancheng, Shitang, Maling and Yunbiao zones; south of northing 2505\,km, 56 units share 1.15\,km$^2$ and 237 people. Three catchments stand out: Maling town ($S=0.643$; 1.46\,km$^2$; 836 people; an exposed facility; no road access to an unflooded one), Wangzhai in the Shitang zone ($0.579$; 118 people; 9.2\% of its area newly wet), and Xinxing in Luancheng ($0.515$; 13.2\%).
+One belt carries the disaster: between northings 2520 and 2535\,km lie 16.78 of the 26.90\,km$^2$ of new inundation and 8298 of the 13,954 flooded people, with the Luancheng, Shitang, Maling and Yunbiao zones; south of northing 2505\,km, 56 units share 1.15\,km$^2$ and 237 people. Three catchments stand out: Maling ($S=0.643$; 1.46\,km$^2$; 836 people; an exposed facility; no road access to an unflooded one), Wangzhai in Shitang ($0.579$; 118 people; 9.2\% newly wet), and Xinxing in Luancheng ($0.515$; 13.2\%).
 
-At zone level Shitang ranks first ($S=0.787$; 4.91\,km$^2$, 1189 people), then Maling (0.760; 2.96\,km$^2$, 2305 people) and Luancheng (0.740; 3.58\,km$^2$, 2144 people), all with flood shares of only 1.1--2.4\%. These are zone-level shares, not the city-level thresholds of Table~\ref{tab:grade_thr}: on a 243\,km$^2$ zone the same share means a tenth of the absolute area it does over the 3440\,km$^2$ city, and the four levels come from the Jenks breaks of $S_j$, not from the intensity table. Where the flood meets people and cut roads drives the ranking, not large flooded areas.
+At zone level Shitang ranks first ($S=0.787$; 4.91\,km$^2$, 1189 people), then Maling (0.760; 2.96\,km$^2$, 2305) and Luancheng (0.740; 3.58\,km$^2$, 2144), all with shares of only 1.1--2.4\%. These are zone shares, not the city thresholds of Table~\ref{tab:grade_thr}: on a 243\,km$^2$ zone the same share is a tenth of the absolute area it is over the 3440\,km$^2$ city, and the four levels are Jenks breaks of $S_j$. Flood--people--road intersection, not flooded area, drives the ranking.
 
-On the peak accounting of Section~\ref{sec:q3_peak} the shares leave that floor: Nayang reaches 32.6\%, Hengzhou 28.1\%, Baihe 13.9\%, Maling 9.5\% and Yunbiao 8.5\%, and every one crosses $\theta_1=5.9\%$ from the ``general'' that 16 July shares of 0.6--2.5\% gave them. The measured grades stay the reported result because they are measured; the peak grades are the contingency a relief plan should be sized for, not a substitute for observation.
-
-A stricter test grades on the other dimension: replacing the share $\rho_j$ with the absolute area $A_{new,j}$ -- a four-component Gaussian mixture on $\log_{10}A_{new,j}$ with boundaries 4.83, 9.32 and 21.39\,km$^2$ -- lifts 16 of the 259 affected units by one level, lowers none, and touches 433.4\,km$^2$ of the city. Spearman between the two gradings is 0.973; grading on area alone drops it to 0.749. What gets rewritten are the large-but-thin units a share-only rule understates, so the level assignment is stable to which dimension of the hazard is graded.
+On the peak accounting of Section~\ref{sec:q3_peak} the shares rise: Nayang 32.6\%, Hengzhou 28.1\%, Baihe 13.9\%, Maling 9.5\% and Yunbiao 8.5\%, every one above $\theta_1=5.9\%$. The measured grades remain the reported result; the peak grades size the contingency, not replace observation. A stricter test replaces the share with absolute area $A_{new,j}$: a four-component Gaussian mixture on $\log_{10}A_{new,j}$ with boundaries 4.83, 9.32 and 21.39\,km$^2$ lifts 16 of the 259 affected units by one level, lowers none, and touches 433.4\,km$^2$ of the city. Spearman between the two gradings is 0.973 (0.749 for area alone), so the levels are stable to which dimension of hazard is graded.
 
 \subsection{Robustness of the Ranking}
 
@@ -91,9 +89,9 @@ A ranking used for relief must not depend on a particular weight vector. We draw
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q4_rank_robustness.pdf}
+  \includegraphics[width=0.84\textwidth,keepaspectratio]{../figures/fig_q4_rank_robustness.pdf}
   \caption{Robustness of the unit ranking}
   \label{fig:q4_rank_robustness}
 \end{figure}
 
-Weight perturbation leaves the ranking essentially unchanged: median Spearman against the baseline is 0.987, its 5\% quantile 0.934, and the 5--95\% rank intervals of the top units in panel (A) are narrow\cite{doubao2026,deepseek2026,qwen2026}. Ranking by hazard alone gives 0.792 and keeps 8 of the top 10; exposure and response reorder about a fifth of the ranking, which is why they are there. Input data matter more than weights. With the 4 July flood the correlation falls to 0.662, while the SAR-only $W_0$ and the 30\,m guard leave it at 0.932 and 0.889 (Table~\ref{tab:sens_chain}). The ranking is a statement about the 16 July observation, and the letter turns that into a recommendation to recompute it after each pass.
+Weight perturbation leaves the ranking essentially unchanged: median Spearman against the baseline is 0.987, its 5\% quantile 0.934, and the 5--95\% rank intervals of the top units in panel (A) are narrow. Ranking by hazard alone gives 0.792 and keeps 8 of the top 10; exposure and response reorder about a fifth of the ranking, which is why they are there. Input data matter more than weights. With the 4 July flood the correlation falls to 0.662, while the SAR-only $W_0$ and the 30\,m guard leave it at 0.932 and 0.889 (Table~\ref{tab:sens_chain}). The ranking is a statement about the 16 July observation, and the letter turns that into a recommendation to recompute it after each pass.

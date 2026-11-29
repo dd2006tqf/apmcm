@@ -9,7 +9,7 @@
 \centering
 \caption{Public data used for Hengzhou}
 \label{tab:hz_data}
-\scriptsize
+\small
 \begin{tabular}{p{0.27\textwidth}p{0.2\textwidth}p{0.15\textwidth}p{0.265\textwidth}}
 \toprule
 Layer & Date & Resolution & Use \\
@@ -25,9 +25,7 @@ GADM 4.1 boundary\cite{gadm2026} & -- & vector & study area \\
 \end{tabular}
 \end{table}
 
-\newpage
-
-\textbf{Self-collected data (Hengzhou).} Problems~3--5 use only public downloads, listed in Table~\ref{tab:hz_data} on the previous page with their archive, date and resolution. They are reprojected to the 10\,m UTM~49N grid of the Sentinel-1 product (nearest neighbor for classes, bilinear for continuous values) and clipped to the GADM~4.1 boundary, whose geodesic area is 3440.09\,km$^2$.
+\textbf{Self-collected data (Hengzhou).} Problems~3--5 use only public downloads, listed in Table~\ref{tab:hz_data} with their archive, date and resolution. They are reprojected to the 10\,m UTM~49N grid of the Sentinel-1 product (nearest neighbor for classes, bilinear for continuous values) and clipped to the GADM~4.1 boundary, whose geodesic area is 3440.09\,km$^2$.
 
 \begin{figure}[H]
   \centering
@@ -107,4 +105,4 @@ C_u=\frac{1}{\sqrt L}.
 \end{equation}
 The equivalent number of looks $L$ is estimated per tile as the median of $\bar z^2/\mathrm{Var}(z)$ over the 10\% most homogeneous $7\times7$ windows; its median over the official tiles is 31.0. The filter smooths homogeneous areas ($k_p\to0$) and keeps edges ($k_p\to1$), which matters for narrow flooded channels. Because \eqref{eq:rank_norm} uses only the tile itself, no information crosses the validation folds.
 
-\textbf{Optical indices and features.} The validity mask is $m_p=\mathbb 1[\max(B,G,R,N)>0]$; 60 official tiles have more than 5\% invalid optical pixels\cite{doubao2026,deepseek2026,qwen2026}. From the bands we compute $\mathrm{NDWI}=(G-N)/(G+N+\epsilon)$, $\mathrm{NDVI}=(N-R)/(N+R+\epsilon)$ and the brightness $(B+G+R+N)/1020$. The pixel classifier of Problem~1 uses 19 features: $z$, $\tilde z$, local mean and standard deviation of $\tilde z$ on $3\times3$, $7\times7$ and $15\times15$ windows, the $7\times7$ minimum of $\tilde z$, the three indices and the $7\times7$ mean NDWI, the four scaled bands, $m_p$, and the interaction $\tilde z(1-\mathrm{NDWI}^+)$, which encodes ``dark now and not water before''.
+\textbf{Optical indices and features.} The validity mask is $m_p=\mathbb 1[\max(B,G,R,N)>0]$; 60 official tiles have more than 5\% invalid optical pixels. From the bands we compute $\mathrm{NDWI}=(G-N)/(G+N+\epsilon)$, $\mathrm{NDVI}=(N-R)/(N+R+\epsilon)$ and the brightness $(B+G+R+N)/1020$. The pixel classifier of Problem~1 uses 19 features: $z$, $\tilde z$, local mean and standard deviation of $\tilde z$ on $3\times3$, $7\times7$ and $15\times15$ windows, the $7\times7$ minimum of $\tilde z$, the three indices and the $7\times7$ mean NDWI, the four scaled bands, $m_p$, and the interaction $\tilde z(1-\mathrm{NDWI}^+)$, which encodes ``dark now and not water before''.

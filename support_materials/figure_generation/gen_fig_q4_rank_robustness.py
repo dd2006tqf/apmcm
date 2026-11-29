@@ -15,8 +15,8 @@ alt = rob['alternative_inputs']
 fig = plt.figure(figsize=(6.6, 4.4), layout='constrained')
 set_paper_placement(fig, width_fraction=0.98)
 fig.get_layout_engine().set(rect=(0.03, 0, 0.97, 1))
-gs = fig.add_gridspec(2, 2, width_ratios=[1, 1], height_ratios=[0.08, 1])
-ax = fig.add_subplot(gs[1, 0])
+gs = fig.add_gridspec(2, 2, width_ratios=[1, 1], height_ratios=[1, 0.08], wspace=0.10)
+ax = fig.add_subplot(gs[0, 0])
 y = np.arange(len(top))
 lvl_col = {1: C['red_strong'], 2: C['gold'], 3: C['teal'], 4: C['blue_secondary']}
 ax.hlines(y, top['rank_lo'], top['rank_hi'], color=C['neutral_mid'], lw=2.4, alpha=0.6,
@@ -34,12 +34,12 @@ ax.set_xscale('log')
 ax.set_xlim(max(top['rank_hi']) * 1.15, 0.8)
 ax.set_xticks([1, 2, 5, 10, 20, 50], ['1', '2', '5', '10', '20', '50'])
 ax.xaxis.set_minor_locator(plt.NullLocator())
-panel(ax, 'a')
-lax = fig.add_subplot(gs[0, :]); lax.set_axis_off()
+ax.set_title('(A) Rank and interval', loc='center', fontweight='bold', pad=2)
+lax = fig.add_subplot(gs[1, :]); lax.set_axis_off()
 lax.legend(*ax.get_legend_handles_labels(), loc='center', ncol=6, frameon=False, handlelength=1.0,
            columnspacing=0.9)
 
-ax2 = fig.add_subplot(gs[1, 1])
+ax2 = fig.add_subplot(gs[0, 1])
 cases = [('Dirichlet, median', rob['spearman_median'], None),
          ('Dirichlet, 5% quantile', rob['spearman_p05'], None),
          ('Hazard criteria only', rob['hazard_only_spearman'], rob['hazard_only_top10_overlap']),
@@ -59,5 +59,5 @@ ax2.yaxis.set_minor_locator(plt.NullLocator())
 ax2.set_xlim(0.5, 1.04)
 ax2.set_ylim(-0.6, len(cases) - 0.2)
 ax2.set_xlabel('Spearman $\\rho_s$ vs. baseline')
-panel(ax2, 'b')
+ax2.set_title('(B) Spearman agreement', loc='center', fontweight='bold', pad=2)
 finish(fig, 'fig_q4_rank_robustness')

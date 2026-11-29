@@ -14,8 +14,9 @@ import geopandas as gpd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PUB = os.path.join(ROOT, "user_data", "a题数据汇总", "公开数据")
-OFF = os.path.join(ROOT, "user_data", "a题数据汇总", "Problem A Dataset 1", "Dataset")
-OFF2 = os.path.join(ROOT, "user_data", "a题数据汇总", "Problem A Dataset 2", "Dataset")
+BASE = os.environ.get("FLOOD_DATA_DIR", os.path.join(ROOT, "user_data", "a题数据汇总"))
+OFF = os.path.join(BASE, "Problem A Dataset 1", "Dataset")
+OFF2 = os.path.join(BASE, "Problem A Dataset 2", "Dataset")
 FIG = os.path.join(ROOT, "figures")
 
 mpl.rcParams.update({
@@ -47,10 +48,9 @@ def stretch(a, lo=2, hi=98):
     return np.clip((a - p1) / max(p2 - p1, 1e-9), 0, 1)
 
 
-def panel_label(ax, letter):
-    ax.text(0.02, 0.98, letter, transform=ax.transAxes, ha="left", va="top",
-            fontsize=9, fontweight="bold", color="white",
-            bbox=dict(boxstyle="round,pad=0.15", fc="black", ec="none", alpha=0.55))
+def panel_title(ax, letter, text, pad=3, fontsize=7.8):
+    ax.set_title(f"({letter}) {text}", loc="left", fontweight="bold",
+                 fontsize=fontsize, pad=pad)
 
 
 # ---------------------------------------------------------------- official triplet
@@ -106,26 +106,26 @@ gs = fig.add_gridspec(2, 3, left=0.015, right=0.985, bottom=0.04, top=0.915,
 
 ax = fig.add_subplot(gs[0, 0])
 ax.imshow(rgb, aspect="auto")
-ax.set_title("Pre-flood optical RGB", fontsize=8, pad=3)
-panel_label(ax, "a")
+panel_title(ax, "A", "Pre-flood optical RGB")
+
 
 ax = fig.add_subplot(gs[0, 1])
 ax.imshow(sar, cmap="gray", vmin=0, vmax=255, aspect="auto")
-ax.set_title("Post-flood SAR HH", fontsize=8, pad=3)
-panel_label(ax, "b")
+panel_title(ax, "B", "Post-flood SAR HH")
+
 
 ax = fig.add_subplot(gs[0, 2])
 ax.imshow(lab, cmap=ListedColormap(["#F4F4F4", RED]), vmin=0, vmax=1, aspect="auto")
-ax.set_title("New-inundation label", fontsize=8, pad=3)
-panel_label(ax, "c")
+panel_title(ax, "C", "New-inundation label")
+
 
 ext = [xmin, xmax, ymin, ymax]
 
 ax = fig.add_subplot(gs[1, 0])
 im = ax.imshow(s1, extent=ext, cmap="gray", vmin=-20, vmax=5, origin="upper")
 bb.boundary.plot(ax=ax, color="black", linewidth=0.6)
-ax.set_title("Sentinel-1 VV, 16 Jul 2026", fontsize=8, pad=3)
-panel_label(ax, "d")
+panel_title(ax, "D", "Sentinel-1 VV, 16 Jul 2026")
+
 
 ax = fig.add_subplot(gs[1, 1])
 wc_colors = ["#F4F4F4", "#006400", "#8B8B00", "#7CFC00", "#FFD700", "#B22222",
@@ -136,15 +136,15 @@ wc_norm = BoundaryNorm(wc_bins, ncolors=len(wc_colors))
 im = ax.imshow(wc, extent=ext, cmap=wc_cmap, norm=wc_norm, origin="upper",
                interpolation="nearest")
 bb.boundary.plot(ax=ax, color="black", linewidth=0.6)
-ax.set_title("ESA WorldCover 2021", fontsize=8, pad=3)
-panel_label(ax, "e")
+panel_title(ax, "E", "ESA WorldCover 2021")
+
 
 ax = fig.add_subplot(gs[1, 2])
 im = ax.imshow(pop, extent=ext, cmap="YlOrRd", norm=LogNorm(vmin=1, vmax=100), origin="upper")
 roads.plot(ax=ax, color="black", linewidth=0.25, alpha=0.75)
 bb.boundary.plot(ax=ax, color="black", linewidth=0.6)
-ax.set_title("WorldPop 2020 + OSM roads", fontsize=8, pad=3)
-panel_label(ax, "f")
+panel_title(ax, "F", "WorldPop 2020 + OSM roads")
+
 
 for ax in fig.axes:
     ax.set_xticks([])

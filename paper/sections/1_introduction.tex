@@ -2,7 +2,7 @@
 
 \subsection{Background and Task}
 
-On 6 July 2026 the Liulan and Yunbiao reservoirs above Hengzhou overtopped and breached, and by 9 July the breach flood had killed 26 people, left 7 missing and moved 53,808 residents out of its path\cite{gxzf2026flood,gxzf2026rescue}. This paper works that event end to end.
+On 6 July 2026 the Liulan and Yunbiao reservoirs above Hengzhou overtopped and breached, and by 9 July the breach flood had killed 26 people, left 7 missing and moved 53,808 residents out of its path\cite{gxzf2026flood,gxzf2026rescue}. This paper works that event end to end.\footnote{AI assistance (see the Report on Use of AI): English drafting and language polishing of Sections 1--8 and 10 with DeepSeek \cite{deepseek2026}, Qwen \cite{qwen2026} and Doubao \cite{doubao2026}; code debugging of the five-question scripts with DeepSeek \cite{deepseek2026} and Qwen \cite{qwen2026}; figure and layout checks with Qwen \cite{qwen2026} (excluding the two panels of Fig.~1, generated with Doubao \cite{doubao2026}); formatting of the 26 data references with Qwen \cite{qwen2026}. The abstract and the Section~9 letter were not AI-polished. All technical content, results and conclusions were determined and verified by the team.}
 
 A river flood redraws the water surface within hours, and relief then depends on where new water stands, whom it reaches and which roads it cuts. SAR sees open water through cloud because a smooth surface reflects the pulse away; a pre-flood optical image supplies the land state that separates new water from old.
 
@@ -13,7 +13,7 @@ Fig.~\ref{fig:scenario} fixes the scene these five questions share: a channel on
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth,keepaspectratio]{../figures/fig_scenario.pdf}
-  \caption{Schematic flood-inundation scenario (not to scale; AI-assisted panels \cite{doubao2026})}
+  \caption{Schematic flood-inundation scenario (not to scale)}
   \label{fig:scenario}
 \end{figure}
 
@@ -32,6 +32,7 @@ Five objects travel along the chain, and Fig.~\ref{fig:roadmap} draws the hand-o
 
 \begin{figure}[H]
   \centering
+  \figheading{Five-Problem Solution Roadmap}
   \includegraphics[width=0.82\textwidth,keepaspectratio]{../figures/fig_roadmap.pdf}
   \caption{Technical route of the five-problem chain}
   \label{fig:roadmap}
@@ -43,4 +44,4 @@ Where the two data worlds meet is also drawn in Fig.~\ref{fig:roadmap}. Official
 
 SAR flood mapping still rests on thresholding: Martinis et al.~\cite{martinis2009splitbased} split bimodal blocks before Otsu, and operational Sentinel-1 chains add change detection against a reference scene~\cite{twele2016sentinel1}. U-Net segmentation trained on labeled chips~\cite{ronneberger2015unet,bonafilia2020sen1floods11} improves pixel accuracy but is scored by IoU, not by the area a disaster report quotes; terrain descriptors such as HAND~\cite{nobre2011hand} only remove implausible water on slopes, and relief logistics is posed separately as facility location and allocation~\cite{balcik2008facility}.
 
-Each choice below closes one of these gaps\cite{doubao2026,deepseek2026,qwen2026}. The official labels encode new inundation, so the recognizer learns $F$ directly while Problem~3 still enforces $F\cap W_0=\emptyset$ with an independent $W_0$. Calibration targets the area, not the pixel: an isotonic map with an area-preserving threshold matches the expected area, and split-conformal intervals bound every tile. Grades follow a Gaussian mixture on the logit flood share, so a grade is a probability vector, not a label alone. The same raster enters the relief model twice, through the cut road graph and through unit demand and priority, so a second pass is worth the change in the optimal unmet share.
+Each choice below closes one of these gaps. The official labels encode new inundation, so the recognizer learns $F$ directly while Problem~3 still enforces $F\cap W_0=\emptyset$ with an independent $W_0$. Calibration targets the area, not the pixel: an isotonic map with an area-preserving threshold matches the expected area, and split-conformal intervals bound every tile. Grades follow a Gaussian mixture on the logit flood share, so a grade is a probability vector, not a label alone. The same raster enters the relief model twice, through the cut road graph and through unit demand and priority, so a second pass is worth the change in the optimal unmet share.

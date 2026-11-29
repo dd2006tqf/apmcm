@@ -30,8 +30,8 @@ cm1 = plt.get_cmap("Blues").copy(); cm1.set_under("#f0f0f0")
 cm2 = plt.get_cmap("OrRd").copy(); cm2.set_under("#f0f0f0")
 
 fig = plt.figure(figsize=(6.30, 2.52))
-gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1.05], wspace=0.20,
-                      left=0.075, right=0.985, bottom=0.30, top=0.91)
+gs = fig.add_gridspec(1, 3, width_ratios=[1, 1, 1], wspace=0.20,
+                      left=0.075, right=0.985, bottom=0.30, top=0.86)
 
 ax1 = fig.add_subplot(gs[0, 0])
 im1 = ax1.imshow(np.where(np.isnan(A), np.nan, np.maximum(A, 1e-9)),
@@ -43,7 +43,7 @@ ax1.set_ylabel("Northing (km)", labelpad=1.2)
 ax1.set_xticks([280, 300, 320]); ax1.set_yticks([2490, 2510, 2530, 2550])
 ax1.tick_params(length=2, pad=1.2, labelsize=6)
 ax1.set_xlim(x0, x1); ax1.set_ylim(y0, y1); ax1.set_autoscale_on(False)
-ax1.text(-0.14, 1.00, "(A)", transform=ax1.transAxes, fontsize=9, fontweight="bold", va="bottom")
+ax1.set_title("(A) New water", loc="center", fontweight="bold", fontsize=8.5, pad=3)
 ax1.add_patch(Rectangle((x0 + 1.5, y0 + 3.5), 10, 1.3, facecolor="white", edgecolor="0.25", lw=0.5, zorder=5))
 ax1.text(x0 + 12.5, y0 + 4.15, "10 km", ha="left", va="center", fontsize=5.5, zorder=6)
 
@@ -57,7 +57,7 @@ ax2.set_ylabel("Northing (km)", labelpad=1.2, color="white")
 ax2.set_xticks([280, 300, 320]); ax2.set_yticks([])
 ax2.tick_params(length=2, pad=1.2, labelsize=6)
 ax2.set_xlim(x0, x1); ax2.set_ylim(y0, y1); ax2.set_autoscale_on(False)
-ax2.text(-0.14, 1.00, "(B)", transform=ax2.transAxes, fontsize=9, fontweight="bold", va="bottom")
+ax2.set_title("(B) Flooded population", loc="center", fontweight="bold", fontsize=8.5, pad=3)
 
 ax3 = fig.add_subplot(gs[0, 2])
 m = np.isfinite(A) & (A > 0) & np.isfinite(P) & (P > 0)
@@ -71,7 +71,7 @@ ax3.set_xscale("log"); ax3.set_yscale("log")
 ax3.set_xlim(0.004, 0.5); ax3.set_ylim(0.8, 700)
 ax3.set_xlabel("New water (km$^2$ / cell)", labelpad=1.2)
 ax3.set_ylabel("People / cell", labelpad=1.2)
-ax3.text(-0.19, 1.00, "(C)", transform=ax3.transAxes, fontsize=9, fontweight="bold", va="bottom")
+ax3.set_title("(C) Joint distribution", loc="center", fontweight="bold", fontsize=8.5, pad=3)
 ax3.text(0.97, 0.06, r"$\rho_S = 0.36$", transform=ax3.transAxes, fontsize=7, ha="right")
 ax3.tick_params(length=2, pad=1.2, labelsize=6)
 

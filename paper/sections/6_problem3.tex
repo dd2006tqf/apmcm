@@ -7,7 +7,7 @@ Hengzhou City lies on the Yu River in southern Guangxi. The study area is its GA
 
 Rainy-season cloud rules out optics during the event, leaving radar as the observer. Sentinel-1 passes over Hengzhou exist on 27 June, 4 July and 16 July 2026; none falls on 6 July, so 27 June is the pre-flood baseline and 4 July (two days before the reference date) and 16 July (ten days after) serve as flood-time observations (Assumption~3). Products are terrain-corrected VV/VH backscatter in dB on a 10\,m grid at about 20\,m effective resolution; the latest cloud-free optical scene is Sentinel-2 of 31 May 2026.
 
-\subsection{Verification of the Self-Collected Imagery}
+\subsection{Imagery Verification and Pre-flood Water}
 \label{sec:q3_verify}
 
 Before any model is applied, the Hengzhou layers have to be geometrically consistent with each other. We test this against a permanent-water reference $\mathcal W^{ref}=\{\mathrm{WC}=80\}\cap\mathrm{OSM}_{water}$, the pixels that both WorldCover and OSM map as water. Two independent sources agree there, so true water must appear dark in SAR. For each date we search the integer shift that maximizes the dark share on this reference,
@@ -19,16 +19,14 @@ and correct the raster as $VV^{corr}(r,c)=VV(r+\Delta r,c+\Delta c)$.
 
 At the delivered geotransform only 3.4\%, 4.4\% and 4.9\% of the reference water is SAR-dark on the three dates, which open water cannot be. Shifts of 5.4--6.2\,km north--south raise the dark share to 34.6\%, 35.6\% and 37.8\%. The three dates are also displaced against each other by up to 0.8\,km, without which the change guard would compare different ground. Problems 3, 4 and 5 all use the co-registered SAR. The optical scene fails the same test, 2.6\% of the reference water with $\mathrm{NDWI}>0$ at zero shift, at most 4.1\% under any translation, 35\% valid pixels; optics are absent everywhere in Hengzhou ($m_p=0$), the case M6 modality dropout was trained for, and the optical term drops out of $W_0$. The official triplets pass it: on the 491 tiles carrying 3--60\% optical water the best shift has median $(0,0)$ pixels and 63.3\% align within 2, so they stay on their native grid.
 
-\subsection{Pre-flood Water and the Physics Detector}
-
-A physics water detector $D_d$ on date $d$ uses the split-based Otsu rule \eqref{eq:ashman} on Lee-filtered VV in dB. On calibrated Sentinel-1 the literal rule with 64-pixel sub-blocks accepted land-cover contrasts as bimodal and labeled 52\% of the city as water at $-6.9$\,dB, the same failure as baseline A on the official tiles. We therefore use 128-pixel sub-blocks and accept a sub-block only if its dark class has a mean of at most $-15$\,dB, a physical condition for open water. The pooled thresholds are $-12.23$, $-12.02$ and $-12.80$\,dB for the three dates, from 245, 245 and 272 accepted sub-blocks. Pre-flood water is the union of independent sources (Assumption~4),
+\textbf{Pre-flood water.} A physics water detector $D_d$ on date $d$ uses the split-based Otsu rule \eqref{eq:ashman} on Lee-filtered VV in dB. On calibrated Sentinel-1 the literal rule with 64-pixel sub-blocks accepted land-cover contrasts as bimodal and labeled 52\% of the city as water at $-6.9$\,dB, the same failure as baseline A on the official tiles. We therefore use 128-pixel sub-blocks and accept a sub-block only if its dark class has a mean of at most $-15$\,dB, a physical condition for open water. The pooled thresholds are $-12.23$, $-12.02$ and $-12.80$\,dB for the three dates, from 245, 245 and 272 accepted sub-blocks. Pre-flood water is the union of independent sources (Assumption~4),
 \begin{equation}
 W_0=D_{0627}\ \cup\ \{\mathrm{WC}=80\}\ \cup\ \mathrm{OSM}_{water},
 \label{eq:W0}
 \end{equation}
 with an area of 292.57\,km$^2$, of which 182.8\,km$^2$ come from the pre-flood SAR.
 
-\subsection{Transfer of the Problem 2 Model}
+\subsection{Model Transfer and Physical Guards}
 
 Model weights do not change: the five fold models M6 of Problem~2 form an ensemble, each with two MC-dropout passes, ten passes per pixel. Checkpoint hashes equal those of Problem~2. What is mapped is the input representation, with the per-tile rank normalization of \eqref{eq:rank_norm} and the Lee filter of \eqref{eq:lee} on $256\times256$ tiles at 10\,m. Whether dB or linear amplitude $10^{VV/20}$ better resembles the GF-3 training input (Assumption~2) is settled by the two-sample Kolmogorov--Smirnov distance between the normalized Hengzhou land pixels and the official non-flood, non-water pixels,
 \begin{equation}
@@ -37,9 +35,7 @@ T^\star=\arg\min_{T\in\{\mathrm{dB},\,\mathrm{amp}\}}\ \sup_x\Big|\hat F^{HZ}_{T
 \end{equation}
 which is 0.106 for dB and 0.241 for amplitude, and dB is used. Refitting the isotonic map and the area-preserving threshold by \eqref{eq:isotonic}--\eqref{eq:tauA} on the pooled calibration predictions of the five members gives $\tau_A=0.557$.
 
-\subsection{Physical Guards and the Final Sets}
-
-A transferred model sees a new sensor, a new polarization (VV instead of HH) and no optics; its raw mask needs physical filtering. Three guards encode what flood water must satisfy. Water cannot stand far above the drainage network, which we measure by the relative elevation above the nearest mapped drainage, a Euclidean variant of the height above nearest drainage~\cite{nobre2011hand}:
+\textbf{Physical guards.} A transferred model sees a new sensor, a new polarization (VV instead of HH) and no optics; its raw mask needs physical filtering. Three guards encode what flood water must satisfy. Water cannot stand far above the drainage network, which we measure by the relative elevation above the nearest mapped drainage, a Euclidean variant of the height above nearest drainage~\cite{nobre2011hand}:
 \begin{equation}
 \mathrm{REM}_p=\max\big(0,\ z^{DEM}_p-z^{DEM}_{n(p)}\big),\qquad n(p)=\arg\min_{q\in\mathcal D}\lVert \boldsymbol x_p-\boldsymbol x_q\rVert,
 \label{eq:rem}
@@ -71,30 +67,31 @@ Table~\ref{tab:q3_results} gives the numbers the five questions require.
 \centering
 \caption{Newly inundated area by pass}
 \label{tab:q3_results}
-\begin{tabular}{lccccc}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
 \toprule
 Date & $A_{new}$ (km$^2$) & $A_{net}$ (km$^2$) & $\rho$ & Grade & $\pi$ (G / RS / S / ES) \\
 \midrule
 4 July 2026 & 24.53 & $-54.70$ & 0.713\% & general & 0.74 / 0.25 / 0.010 / 0 \\
 16 July 2026 & 26.90 & $-52.53$ & 0.782\% & general & 0.72 / 0.26 / 0.016 / 0 \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
 The newly inundated area is 24.53\,km$^2$ on 4 July and 26.90\,km$^2$ on 16 July, i.e. 0.71\% and 0.78\% of the city. All of it lies in the floodplain zone, where the proportion is 1.29\% on 16 July. By the thresholds of Table~\ref{tab:grade_thr} the city-level flood is ``general'' on both dates, with probability 0.72 on 16 July; the relatively-strong probability of 0.26 comes from bootstrap draws of $\theta_1$, whose lower 90\% bound of 0.75\% lies just below $\rho$. On 16 July the new flood covers 13.60\,km$^2$ of former cropland, 9.45\,km$^2$ of tree cover, 1.88\,km$^2$ of built-up land, 1.53\,km$^2$ of grassland and 0.43\,km$^2$ of bare land. The spatial distribution is shown in Fig.~\ref{fig:q3_newflood_map}.
 
-The 27 June pass is the reference: $W_0$ is defined on it and $F$ is empty by construction, which leaves the two rows of Table~\ref{tab:q3_results} as the only comparable observations. Neither row observes the peak. 4 July precedes it, 16 July follows it by ten days, and that gap is exactly the interval in which the flood rose and fell. $A_{new}$ is a lower bound on the peak inundation; what the pair brackets is the receding limb and the residual water, the peak itself falling between the passes.
-
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q3_newflood_map.pdf}
+  \includegraphics[width=0.84\textwidth,keepaspectratio]{../figures/fig_q3_newflood_map.pdf}
   \caption{Newly inundated area on 16 July 2026}
   \label{fig:q3_newflood_map}
 \end{figure}
 
 On 100\,m cells (panel A of Fig.~\ref{fig:q3_newflood_map}) the new inundation follows the Yu River and its tributaries as narrow bands along the valley floors, and the receded water lies on the same corridors. The $6\times6$\,km window with the largest new area is shown at the full 10\,m resolution in panel (B), where flooded fields touch the road network. Those road cuts feed Problem~5. One artifact needs a word: the horizontal band near northing 2555\,km, an edge left by the 27 June co-registration shift where pre-flood SAR is invalid, inflates $W_0$ and $R$ by about 3.4\,km$^2$ each. It carries no new inundation; $A_{new}$, $\rho$ and everything downstream are unaffected, while $A_{net}$ is about 3.4\,km$^2$ too negative.
 
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q3_terrain.pdf}
   \caption{New inundation on the DEM}
@@ -102,6 +99,8 @@ On 100\,m cells (panel A of Fig.~\ref{fig:q3_newflood_map}) the new inundation f
 \end{figure}
 
 Fig.~\ref{fig:q3_terrain} places those masks on the terrain. The 40$\times$32\,km window is the one with the densest new inundation. It contains 6.4\,km$^2$ of $F$ and 54.5\,km$^2$ of $W_0$, about a quarter and a fifth of the city totals. Every new pixel lies below 200\,m (median 58\,m) and follows the valley floor, whereas the eastern ridge rises to 710\,m and stays dry: the flood is a corridor phenomenon, not a sheet.
+
+The 27 June pass is the reference: $W_0$ is defined on it and $F$ is empty by construction, which leaves the two rows of Table~\ref{tab:q3_results} as the only comparable observations. Neither row observes the peak. 4 July precedes it, 16 July follows it by ten days, and that gap is exactly the interval in which the flood rose and fell. $A_{new}$ is a lower bound on the peak inundation; what the pair brackets is the receding limb and the residual water, the peak itself falling between the passes.
 
 Table~\ref{tab:q3_budget} answers why the net increase is negative while new inundation is positive.
 
@@ -140,6 +139,7 @@ Neither pass samples the peak: 4 July precedes it, 16 July follows by ten days. 
 
 \begin{figure}[H]
   \centering
+  \figheading{Stage--Area Response}
   \includegraphics[width=0.70\textwidth,keepaspectratio]{../figures/fig_q3_peak_stage_nature.pdf}
   \caption{Stage--area curve for the Yu River at Hengzhou}
   \label{fig:q3_peak_stage}
@@ -155,12 +155,12 @@ Neither $h^*$, $\delta$ nor the probability threshold is fixed by Hengzhou data.
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q3_threshold_surface.pdf}
+  \includegraphics[width=0.84\textwidth,keepaspectratio]{../figures/fig_q3_threshold_surface.pdf}
   \caption{Sensitivity of the Hengzhou new area}
   \label{fig:q3_threshold_surface}
 \end{figure}
 
-Panel (A) rises with $h^*$ and falls with $\Delta\tau$: $A_{new}$ spans 1.57--79.52\,km$^2$, while the grade stays ``general'' everywhere (largest $\rho=2.3\%$ against $\theta_1=5.9\%$). Treating the tile errors of \eqref{eq:conformal} as independent gives $[13.48,40.33]$\,km$^2$ on 16 July, a band that contains the scenario values of the main settings\cite{doubao2026,deepseek2026,qwen2026}.
+Panel (A) rises with $h^*$ and falls with $\Delta\tau$: $A_{new}$ spans 1.57--79.52\,km$^2$, while the grade stays ``general'' everywhere (largest $\rho=2.3\%$ against $\theta_1=5.9\%$). Treating the tile errors of \eqref{eq:conformal} as independent gives $[13.48,40.33]$\,km$^2$ on 16 July, a band that contains the scenario values of the main settings.
 
 A physics-priced target intercept would need $b=+1.19$ and inflate the raw mask from 154.45 to 415.89\,km$^2$; $\tau_A$ already acts as an intercept, so the two cannot be stacked. We keep $\tau_A$ and record $b$ as residual; permanent water is scored at 0.285 and removed by $W_0$.
 

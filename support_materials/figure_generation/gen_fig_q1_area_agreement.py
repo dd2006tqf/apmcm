@@ -13,7 +13,7 @@ fig = plt.figure(figsize=(6.4, 3.5), layout='constrained')
 set_paper_placement(fig, width_fraction=0.95)
 gs = fig.add_gridspec(2, 3, width_ratios=[1, 1, 0.05], height_ratios=[1, 0.26])
 axes = []
-for k, (key, name) in enumerate([('A', 'A: split-Otsu $-$ NDWI'), ('B', 'B: LightGBM (M0)')]):
+for k, (key, name) in enumerate([('A', 'split-Otsu $-$ NDWI'), ('B', 'LightGBM (M0)')]):
     m = q1['models'][key]
     ref = np.asarray(m['A_ref_t']); hat = np.asarray(m['A_hat_t'])
     pa = m['pooled_area']
@@ -32,8 +32,7 @@ for k, (key, name) in enumerate([('A', 'A: split-Otsu $-$ NDWI'), ('B', 'B: Ligh
     ax.set_xlabel('Mean area (km$^2$/tile)')
     if k == 0:
         ax.set_ylabel('Estimate $-$ reference (km$^2$/tile)')
-    ax.set_title(name, pad=4, fontsize=9)
-    panel(ax, 'ab'[k])
+    panel_title(ax, 'AB'[k], name, pad=4, fontsize=9)
     lax = fig.add_subplot(gs[1, k]); lax.set_axis_off()
     lax.legend(*ax.get_legend_handles_labels(), loc='center', ncol=1, frameon=False)
 axes[0].set_ylim(-5.2, 5.2)

@@ -35,6 +35,11 @@
 \setlength{\floatsep}{8pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{4pt}
 \setlength{\belowcaptionskip}{0pt}
+% 每张图上方的小标题；与图下方 “Figure n.” 总题注并存
+\newcommand{\figheading}[1]{%
+  {\centering\small\bfseries #1\par}%
+  \vspace{3pt}\centering
+}
 
 % === TikZ ===
 \usepackage{tikz}
@@ -103,9 +108,9 @@ The contribution is the chain: each stage's error sets the next stage's target, 
 \newpage
 
 % === Body-only compact layout (appendix keeps the official layout) ===
-\newgeometry{top=20mm,bottom=20mm,left=24mm,right=24mm,headheight=12pt,headsep=4mm,footskip=24pt}
+\newgeometry{top=18mm,bottom=18mm,left=26mm,right=26mm,headheight=12pt,headsep=4mm,footskip=24pt}
 \setlength{\headwidth}{\textwidth}
-\linespread{1.25}\selectfont
+\linespread{1.2}\selectfont
 
 % === Body ===
 \pagestyle{mainmatterstyle}
@@ -124,7 +129,8 @@ The contribution is the chain: each stage's error sets the next stage's target, 
 
 % === References ===
 % References start on a fresh page (section XI); entries are hand-written in
-% references.tex so that every item carries the APMCM type code and full fields
+% references.tex using only the three APMCM formats: book [M], journal [J],
+% and online resources without a type code.
 \clearpage
 \input{references}
 

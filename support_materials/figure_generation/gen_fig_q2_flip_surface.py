@@ -121,16 +121,19 @@ render(-58, 46, ta, True)
 render(124, 42, tb, False)
 trim(ta); trim(tb)
 
-fig = plt.figure(figsize=(7.3, 2.9))
+fig = plt.figure(figsize=(7.3, 3.0))
+titles = ['Oblique view', 'Reverse view']
+top = 0.92
 for k, p in enumerate([ta, tb]):
     im = plt.imread(p)
     wfrac = 0.425
-    hfrac = wfrac * 7.3 * im.shape[0] / im.shape[1] / 2.9
-    bottom = 0.96 - hfrac
+    hfrac = wfrac * 7.3 * im.shape[0] / im.shape[1] / 3.0
+    bottom = top - hfrac
     ax = fig.add_axes([0.008 + 0.44 * k, bottom, wfrac, hfrac])
     ax.imshow(im); ax.axis('off')
-    ax.text(0.02, 0.99, f'({chr(65 + k)})', transform=ax.transAxes,
-            fontsize=10, fontweight='bold', va='top')
+    fig.text(0.008 + 0.44 * k + wfrac / 2, 0.935,
+             f'({chr(65 + k)}) {titles[k]}', ha='center', va='bottom',
+             fontsize=9, fontweight='bold')
 
 cax = fig.add_axes([0.895, 0.24, 0.011, 0.64])
 cb = fig.colorbar(ScalarMappable(norm=norm, cmap=cmap), cax=cax)

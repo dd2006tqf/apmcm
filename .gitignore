@@ -21,6 +21,10 @@ CLAUDE.md
 support_materials_200mb/
 support_materials_200mb.zip
 
+# 4b) 2 GB 完整提交包（上传/评审用，不进 Git；GitHub 单文件上限亦不允许）
+support_materials_2gb/
+support_materials_2gb.zip
+
 # LaTeX 编译中间件（保留 main.pdf 与 AI工具使用详情.pdf）
 *.aux
 *.log

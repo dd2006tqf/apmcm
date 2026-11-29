@@ -51,33 +51,36 @@ x0, y0 = T.c / 1000, T.f / 1000
 ext_a = [x0, x0 + W * T.a / 1000, y0 + H * T.e / 1000, y0]
 ext_b = [x0 + c0 * T.a / 1000, x0 + (c0 + k) * T.a / 1000, y0 + (r0 + k) * T.e / 1000, y0 + r0 * T.e / 1000]
 
-fig = plt.figure(figsize=(6.6, 3.9), layout='constrained')
+fig = plt.figure(figsize=(6.6, 3.9))
 set_paper_placement(fig, width_fraction=0.98)
-gs = fig.add_gridspec(2, 2, width_ratios=[1.45, 1], height_ratios=[1, 0.09])
-ax = fig.add_subplot(gs[0, 0])
+h_frac = 0.60
+w_a = 0.42
+ax = fig.add_axes([0.05, 0.20, w_a, h_frac])
+ax2 = fig.add_axes([0.53, 0.20, w_a, h_frac])
 ax.imshow(np.ma.masked_equal(cls_a, 0), cmap=cmap, vmin=-0.5, vmax=3.5, extent=ext_a,
           interpolation='nearest', rasterized=True)
 bnd.boundary.scale(1e-3, 1e-3, origin=(0, 0)).plot(ax=ax, color=C['neutral_black'], lw=0.8, zorder=5)
 bb = bnd.total_bounds / 1000
-ax.set_xlim(bb[0] - 1, bb[2] + 1); ax.set_ylim(bb[1] - 1, bb[3] + 1)
+ax.set_xlim(ext_a[0], ext_a[1]); ax.set_ylim(ext_a[2], ext_a[3])
 ax.add_patch(Rectangle((ext_b[0], ext_b[2]), k * T.a / 1000, k * abs(T.e) / 1000, fill=False,
                        ec=C['neutral_black'], lw=1.2))
-ax.set_aspect('equal')
+ax.set_aspect('auto')
 ax.set_xlabel('Easting, UTM 49N (km)'); ax.set_ylabel('Northing (km)')
-panel(ax, 'a')
-ax2 = fig.add_subplot(gs[0, 1])
+panel_title(ax, 'A', 'Whole city, 100 m cells', pad=4)
 ax2.imshow(np.ma.masked_equal(cls_b, 0), cmap=cmap, vmin=-0.5, vmax=3.5, extent=ext_b,
            interpolation='nearest', rasterized=True)
+ax2.set_xlim(ext_b[0], ext_b[1]); ax2.set_ylim(ext_b[2], ext_b[3])
 rr = roads.cx[ext_b[0] * 1000:ext_b[1] * 1000, ext_b[2] * 1000:ext_b[3] * 1000]
 rr[~rr['cut'].astype(bool)].geometry.scale(1e-3, 1e-3, origin=(0, 0)).plot(ax=ax2, color=C['neutral_mid'], lw=0.6, zorder=5)
 rr[rr['cut'].astype(bool)].geometry.scale(1e-3, 1e-3, origin=(0, 0)).plot(ax=ax2, color=C['neutral_black'], lw=1.4, zorder=6)
-ax2.set_xlim(ext_b[0], ext_b[1]); ax2.set_ylim(ext_b[2], ext_b[3])
-ax2.set_aspect('equal')
+ax2.set_aspect('auto')
 ax2.set_xlabel('Easting (km)')
-ax2.set_title(f'Zoom: $A_{{new}}$ = {zoom_km2:.2f} km$^2$', loc='right', pad=3, fontsize=10)
-panel(ax2, 'b')
+ax2.text(0.98, 0.98, f"$A_{{new}}$ = {zoom_km2:.2f} km$^2$", transform=ax2.transAxes,
+         ha='right', va='top', fontsize=8,
+         bbox=dict(facecolor='white', edgecolor='none', alpha=0.85, pad=1.5))
+panel_title(ax2, 'B', 'Six-kilometre zoom, 10 m', pad=4)
 from matplotlib.lines import Line2D
-lax = fig.add_subplot(gs[1, :]); lax.set_axis_off()
+lax = fig.add_axes([0.02, 0.01, 0.96, 0.10]); lax.set_axis_off()
 lax.legend(handles=[Patch(facecolor=C['red_strong'], label=f"New inundation $F$ ({D['A_new']:.1f} km$^2$)"),
                     Patch(facecolor=C['blue_secondary'], label=f"Pre-flood water $W_0$ ({D['A_W0']:.1f} km$^2$)"),
                     Patch(facecolor=C['gold'], label=f"Receded ({D['A_R']:.1f} km$^2$)"),

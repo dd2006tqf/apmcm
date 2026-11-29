@@ -2,7 +2,7 @@
 
 \subsection{Model Assumptions}
 
-The following simplifications are needed because the data do not fix them\cite{doubao2026,deepseek2026,qwen2026}. Each assumed parameter is varied in the sensitivity analyses of the problem where it is used.
+The following simplifications are needed because the data do not fix them. Each assumed parameter is varied in the sensitivity analyses of the problem where it is used.
 
 (1) Tiles of the official dataset inside one block of $5\times5$ tile positions (about $10.4\times11.9$\,km) are spatially dependent, while different blocks are exchangeable. Floods and land cover are autocorrelated over kilometers; random tile or pixel splits would leak information. What makes held-out metrics and conformal intervals meaningful is block-level independence.
 
@@ -20,12 +20,12 @@ The following simplifications are needed because the data do not fix them\cite{d
 
 The table collects the symbols that are used across several chapters. Symbols needed only locally are defined where they appear.
 
-\newpage
-
 \begingroup
 \small
-\renewcommand{\arraystretch}{0.92}
-\begin{longtable}{p{0.18\textwidth}p{0.60\textwidth}p{0.10\textwidth}}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\begin{longtable}{p{0.16\textwidth}p{0.56\textwidth}p{0.08\textwidth}}
 \toprule
 Symbol & Meaning & Unit \\
 \midrule
@@ -42,14 +42,25 @@ $W_0$, $W_1$, $F$, $R$ & pre-flood water, flood-time water, newly inundated set 
 $A_{new}$, $A_{net}$, $A_{reg}$, $\rho$ & newly inundated area, net increase, region or unit area, proportion $A_{new}/A_{reg}$ & km$^2$, -- \\
 $A_t$, $\hat A_t$, $e_t$ & reference and estimated new area of tile $t$, and $e_t=\hat A_t-A_t$ & km$^2$ \\
 RAE, MAE$_A$ & relative total area error; mean absolute tile area error & --, km$^2$ \\
+$\mathcal T^{test}_k,\mathcal T^{cal}_k,\mathcal T^{train}_k$ & outer-fold test, calibration and training tile sets & -- \\
+$\mathcal L$, $\lambda_A$ & area-consistent training loss; area-loss weight & -- \\
+$\mathcal V$, $\mathcal B$ & valid pixel set; training batch & -- \\
 $\bar p_p$, $q(\cdot)$, $\tau_A$ & MC mean probability; isotonic calibration map; area-preserving threshold & -- \\
 $\sigma'_t$, $\mathcal I_t$, $\pi_{jg}$ & stabilized MC spread; conformal interval; grade probability & km$^2$, -- \\
+$G(\rho)$, $\mathcal R$ & grade map and pool of standardized area residuals & -- \\
+$M$, $A_j$ & Monte Carlo draws and estimated new area of unit $j$ & --, km$^2$ \\
 $\theta_1,\theta_2,\theta_3$ & proportion thresholds of the four intensity grades & -- \\
 $\mathrm{REM}_p$, $h^*$, $\Delta VV$, $\delta$ & relative elevation above nearest drainage and its guard; VV change and change margin & m, dB \\
 $X_{jk}$, $w_k$, $S_j$ & indicator, indicator weight, TOPSIS disaster index & mixed, -- \\
 $P_j$, $d_j$ & flooded population and relief demand of unit $j$ & persons, t \\
+$K$, $C_i$ & maximum number of open depots; capacity of depot $i$ & --, t \\
+$T_{\max}$, $w_j$ & one-way delivery limit; priority weight of unit $j$ & min, -- \\
+$Q_v$, $N_v$, $T_s$ & truck capacity; fleet size; shift length & t, --, h \\
+$\Omega$, $\alpha$ & criterion weights; game-theoretic combination coefficients & -- \\
 $\eta_i$, $x_{ij}$, $u_j$ & depot opening; relief shipment; unmet demand & --, t, t \\
 $t_{ij}$, $\mathcal A$, $f_1$, $f_2$ & travel time; admissible pairs; weighted unmet share; weighted delivery time & min, --, --, min \\
+$\mathcal W$, $s_{kj}$ & water-mode admissible pairs; boat shipment from depot $k$ to unit $j$ & --, t \\
+$Q_b$, $\tau_{kj}$, $\kappa$ & boat capacity; water access time; connected water-body label & t, min, -- \\
 \end{longtable}
 \endgroup
 \addtocounter{table}{-1}% 符号表不占用表号，保证后续表从 1 连续编号

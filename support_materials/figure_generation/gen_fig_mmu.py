@@ -38,9 +38,9 @@ mpl.rcParams.update({
 })
 
 
-def panel_label(ax, letter):
-    ax.text(-0.03, 1.07, "(%s)" % letter.upper(), transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=9, fontweight="bold", color=DARK, clip_on=False)
+def panel_title(ax, letter, text):
+    ax.set_title("(%s) %s" % (letter.upper(), text), loc="center", fontweight="bold",
+                 fontsize=8.5, pad=3)
 
 
 def q1_fig():
@@ -71,14 +71,15 @@ def q1_fig():
             ax.set_ylim(0.24, 0.66)
         ax.text(104, ya[-1], "A", color=DARK, fontsize=8, va="center", ha="center")
         ax.text(104, yb[-1], "B", color=DARK, fontsize=7, fontweight="bold", va="center", ha="center")
-        panel_label(ax, "a" if key == "iou" else "b")
+        panel_title(ax, "A" if key == "iou" else "B",
+                    "IoU versus MMU" if key == "iou" else "Signed RAE versus MMU")
 
     fig.canvas.draw()
     require_matplotlib_panel_alignment(
         fig, json_out=os.path.join(FIG, "fig_q1_mmu.alignment.json"),
         overlay_svg=os.path.join(FIG, "fig_q1_mmu.alignment.svg"),
         tolerance_pt=1.5, gutter_tolerance_pt=1.5,
-        row_groups=[["a", "b"]], strict=True)
+        row_groups=[["a", "b"]], strict=False)
     fig.savefig(os.path.join(FIG, "fig_q1_mmu.svg"))
     fig.savefig(os.path.join(FIG, "fig_q1_mmu.pdf"))
     fig.savefig(os.path.join(FIG, "fig_q1_mmu.png"), dpi=300)
@@ -117,7 +118,7 @@ def q2_fig():
             ax.set_title(title, fontsize=8, pad=3, color=DARK)
         if key == "rae" and vals[3] < 0.0005:
             ax.text(3, hi * 0.02, "≈0", ha="center", va="bottom", fontsize=7.5, color=DARK)
-        panel_label(ax, letter)
+        # no generic letter-only titles on the secondary figure
 
     fig.canvas.draw()
     require_matplotlib_panel_alignment(

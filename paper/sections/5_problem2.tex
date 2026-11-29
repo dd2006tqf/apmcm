@@ -5,7 +5,7 @@
 
 Problem~2 keeps the preprocessing, folds \eqref{eq:folds}, metrics \eqref{eq:area_metrics} and land-cover strata of Problem~1 on the same 1000 held-out tiles, so every number below reads against Table~\ref{tab:q1_metrics}. Each diagnosis of Section~\ref{sec:q1} gets one component: a convolutional network for spatial context, gated optical fusion against dark fields and ponds, an area-aware loss with area calibration against the positive bias, and tile intervals that carry uncertainty into the grading. Hengzhou adds a fifth requirement: the model must run without optics.
 
-\subsection{Dual-Branch Gated Fusion Network}
+\subsection{Dual-Branch Network and Area Calibration}
 
 Two U-Net encoders~\cite{ronneberger2015unet} form the network. The SAR branch reads $[z,\tilde z,\mathrm{std}_7(\tilde z)]$; the optical branch reads $[B,G,R,N]/255$, NDWI, NDVI and the validity $m_p$. Four stages of width 16, 32, 64 and 128 make up each branch (two $3\times3$ convolutions with batch normalization and ReLU, then $2\times2$ max-pooling). At every scale $s$ a learned gate mixes the two feature maps $h_S^{(s)}$ and $h_O^{(s)}$,
 \begin{equation}
@@ -17,6 +17,7 @@ where $W_g^{(s)}$ is a $1\times1$ convolution, $\sigma$ the logistic function an
 
 \begin{figure}[!ht]
   \centering
+  \figheading{Dual-Branch Gated Fusion}
   \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_arch_fusion.pdf}
   \caption{Dual-branch gated fusion network}
   \label{fig:arch_fusion}
@@ -33,9 +34,7 @@ Per pixel and per channel, the gate of \eqref{eq:gate} decides how much to trust
 \end{equation}
 a focal term~\cite{lin2017focal} ($\gamma=2$, $\alpha_1=0.75$) against the imbalance, a Dice term against the dominance of empty pixels, and an area-consistency term that penalizes the difference between the expected and the true flood area of each tile. Training uses Adam with learning rate $10^{-3}$ and cosine decay, batch 16, flips and $90^\circ$ rotations, at most 40 epochs, and early stopping on the calibration-fold MAE$_A$ with patience 8.
 
-\subsection{Turning Probabilities into an Unbiased Area}
-
-A segmentation threshold of 0.5 maximizes neither accuracy nor area agreement. We therefore calibrate on the calibration fold in three steps.
+\textbf{Probability calibration and tile intervals.} A segmentation threshold of 0.5 maximizes neither accuracy nor area agreement. We therefore calibrate on the calibration fold in three steps.
 
 \textbf{(i) Ensemble mean.} With dropout active at inference, $T=10$ stochastic forward passes give $\bar p_p=\frac1T\sum_{\ell}\hat p_p^{(\ell)}$.
 
@@ -155,7 +154,7 @@ where $G(\rho;\theta)$ is the grade of \eqref{eq:area_thr}. The vector $\pi_j$ r
   \label{fig:q2_grading}
 \end{figure}
 
-Where the two weakest regimes meet on the logit axis, the bootstrap bands of $\theta_1$ and $\theta_3$ stay narrow while that of $\theta_2$ widens (panel A)\cite{doubao2026,deepseek2026,qwen2026}. Row-normalized confusion against the Monte Carlo grade of M6 (panel B) keeps 70\% of the general, 62\% of the relatively strong, 55\% of the strong and 83\% of the extremely strong tiles in their grade, and the errors fall almost entirely into the neighboring grade. With the deterministic M6 area the grade is correct for 86.2\% of the tiles, against 54.3\% for LightGBM, so area calibration pays off directly in the grading. The expected Monte Carlo accuracy is 67.0\%, which prices in threshold uncertainty. Within four standardized errors of a threshold the flip probability $1-\max_g\pi_{jg}$ is 0.33--0.37, and 0.22 farther away; a unit near a threshold should therefore carry $\pi_j$ with its grade.
+Where the two weakest regimes meet on the logit axis, the bootstrap bands of $\theta_1$ and $\theta_3$ stay narrow while that of $\theta_2$ widens (panel A). Row-normalized confusion against the Monte Carlo grade of M6 (panel B) keeps 70\% of the general, 62\% of the relatively strong, 55\% of the strong and 83\% of the extremely strong tiles in their grade, and the errors fall almost entirely into the neighboring grade. With the deterministic M6 area the grade is correct for 86.2\% of the tiles, against 54.3\% for LightGBM, so area calibration pays off directly in the grading. The expected Monte Carlo accuracy is 67.0\%, which prices in threshold uncertainty. Within four standardized errors of a threshold the flip probability $1-\max_g\pi_{jg}$ is 0.33--0.37, and 0.22 farther away; a unit near a threshold should therefore carry $\pi_j$ with its grade.
 
 \begin{figure}[H]
   \centering

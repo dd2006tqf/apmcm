@@ -154,15 +154,18 @@ render_view(125, 38, tmp_b, show_z=False)
 trim_white(tmp_a); trim_white(tmp_b)
 
 fig = plt.figure(figsize=(7.3, 2.7))
+titles = ['Oblique view', 'Reverse view']
+top = 0.92
 for k, p in enumerate([tmp_a, tmp_b]):
     im = plt.imread(p)
     wfrac = 0.485
     hfrac = wfrac * 7.3 * im.shape[0] / im.shape[1] / 2.7
-    bottom = 0.955 - hfrac
+    bottom = top - hfrac
     ax = fig.add_axes([0.008 + 0.497 * k, bottom, wfrac, hfrac])
     ax.imshow(im); ax.axis('off')
-    ax.text(0.02, 0.99, f'({chr(65 + k)})', transform=ax.transAxes,
-            fontsize=10, fontweight='bold', va='top')
+    fig.text(0.008 + 0.497 * k + wfrac / 2, 0.935,
+             f'({chr(65 + k)}) {titles[k]}', ha='center', va='bottom',
+             fontsize=9, fontweight='bold')
 
 handles = [Patch(facecolor=BLUE, label=f'Pre-flood water $W_0$ ({W0_km2:.1f} km$^2$)'),
            Patch(facecolor=RED, label=f'New inundation $F$ ({F_km2:.1f} km$^2$)'),

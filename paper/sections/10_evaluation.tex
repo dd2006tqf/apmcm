@@ -9,7 +9,8 @@ Assumed parameters are varied one at a time; Table~\ref{tab:sens_chain} gives th
 \centering
 \caption{Assumed parameters along the chain}
 \label{tab:sens_chain}
-\small
+\footnotesize
+\renewcommand{\arraystretch}{0.86}
 \begin{tabular}{p{0.24\textwidth}p{0.17\textwidth}p{0.5\textwidth}}
 \toprule
 Parameter (problem) & Range tested & Effect \\
@@ -18,6 +19,7 @@ REM guard $h^*$ (Q3) & 5\,m to none & $A_{new}$ 17.04--40.31\,km$^2$; grade unch
 Threshold shift $\Delta\tau$ (Q3) & $-0.2$ to $+0.2$ & $A_{new}$ 1.57--79.52\,km$^2$ over the grid; grade unchanged \\
 Change margin $\delta$ (Q3) & 0--4.5\,dB & $A_{new}$ 32.40--23.59\,km$^2$ \\
 $W_0$ definition (Q3) & union / SAR$+$WC / SAR only & $A_{new}$ 26.90 / 27.29 / 30.47\,km$^2$; Q4 Spearman 0.996 (WC) / 0.932 (SAR only) \\
+$W_0$ static-only (Q3) & permanent water only (143.4\,km$^2$) & $A_{new}\approx88$\,km$^2$; $A_{net}$ sign moves \\
 SAR scale (Q3) & dB / amplitude & 26.90 / 49.39\,km$^2$; dB chosen by KS distance 0.106 vs 0.241 \\
 Indicator weights (Q4) & Dirichlet ($M{=}2000$) & median Spearman 0.987, 5\% quantile 0.934 \\
 Depot limit $K$ (Q5) & 3--8 & $f_1^*$ 0.5728--0.5699; $f_2$ about 22 to 9.32\,min \\
@@ -35,4 +37,4 @@ Validation is spatially blocked, calibration folds are separate, and leave-one-c
 
 \subsection{Conclusions}
 
-One chain runs from images to relief\cite{doubao2026,deepseek2026,qwen2026}. LightGBM reaches IoU 0.618 at $-0.2\%$ and the gated U-Net 0.797 at $+0.9\%$ (0.730 at $+1.45\%$ after transfer); grades split at 5.9\%, 53.0\% and 96.9\%. In Hengzhou 16 July gives 26.90\,km$^2$ new (0.78\%, grade ``general'') and a net $-52.53$\,km$^2$. Shitang, Maling and Luancheng rank highest; the MILP opens six depots and serves 7316 of 13,948, the rest being cut off from every road depot, and two boats lift coverage to 78.6\% while 2978 people need air drop. Across 600 scenarios CVaR$_{95}$ is 0.651 and the plan stays feasible.
+One chain runs from images to relief. LightGBM reaches IoU 0.618 at $-0.2\%$ and the U-Net 0.797 at $+0.9\%$; grades split at 5.9/53.0/96.9\%. Hengzhou 16 July gives 26.90\,km$^2$ new (0.78\%, ``general''); Shitang, Maling and Luancheng lead, six depots serve 7316 of 13,948, two boats raise coverage to 78.6\%, and 2978 need air drop; CVaR$_{95}$ is 0.651.

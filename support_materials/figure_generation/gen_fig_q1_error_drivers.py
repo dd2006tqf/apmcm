@@ -79,7 +79,7 @@ order = np.argsort(np.abs(S).mean(0))[::-1][:8]
 
 fig = plt.figure(figsize=(7.2, 4.45), layout="constrained")
 fig.get_layout_engine().set(rect=(0.005, 0.005, 0.99, 0.99))
-gs = fig.add_gridspec(2, 3, width_ratios=[1.0, 1.18, 0.035], height_ratios=[1, 0.12])
+gs = fig.add_gridspec(2, 3, width_ratios=[1.0, 1.0, 0.035], height_ratios=[1, 0.12])
 
 # ---- (a) error decomposition
 ax = fig.add_subplot(gs[0, 0])
@@ -98,7 +98,7 @@ span = xmax - xmin
 ax.set_xlim(xmin - 0.05 * span, xmax + 0.06 * span)
 ax.set_ylim(-0.55, len(rows) - 0.45)
 style(ax)
-ax.set_title("(A)", loc="left", fontweight="bold", fontsize=9, pad=3)
+ax.set_title("(A) Error decomposition", loc="center", fontweight="bold", fontsize=9, pad=3)
 
 # ---- (b) SHAP beeswarm
 ax2 = fig.add_subplot(gs[0, 1])
@@ -121,7 +121,7 @@ ax2.set_xlim(smin - 0.04 * (smax - smin), smax + 0.04 * (smax - smin))
 ax2.set_ylim(-0.55, len(order) - 0.45)
 style(ax2)
 ax2.tick_params(axis="y", labelsize=6.9, pad=2)
-ax2.set_title("(B)", loc="left", fontweight="bold", fontsize=9, pad=3)
+ax2.set_title("(B) Drivers of tile area error", loc="center", fontweight="bold", fontsize=9, pad=3)
 
 cax = fig.add_subplot(gs[0, 2])
 cb = fig.colorbar(sc, cax=cax, ticks=[0, 1])

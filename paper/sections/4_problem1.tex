@@ -1,9 +1,9 @@
 \section[Problem 1]{Problem 1: Area-Oriented Recognition of Newly Inundated Area}
 \label{sec:q1}
 
-\subsection{Independent Samples by Spatially Blocked Cross-Validation}
+\subsection{Evaluation Protocol, Recognizers and Metrics}
 
-Evaluation has to use ``independent samples''. Neighboring tiles share one flood and one field pattern; a random split of tiles, let alone of pixels, would put near-copies of a test tile into training. The 1000 tiles lie on a regular grid of $199\times42$ tile positions. We group them into 67 blocks of $5\times5$ positions (Assumption~1) and assign the blocks to five folds by a greedy stratified rule that balances tile count and flood area. For outer fold $k=0,\dots,4$,
+\textbf{Independent samples.} Evaluation has to use ``independent samples''. Neighboring tiles share one flood and one field pattern; a random split of tiles, let alone of pixels, would put near-copies of a test tile into training. The 1000 tiles lie on a regular grid of $199\times42$ tile positions. We group them into 67 blocks of $5\times5$ positions (Assumption~1) and assign the blocks to five folds by a greedy stratified rule that balances tile count and flood area. For outer fold $k=0,\dots,4$,
 \begin{equation}
 \begin{split}
 \mathcal T^{test}_k&=\mathcal F_k,\\
@@ -14,9 +14,7 @@ Evaluation has to use ``independent samples''. Neighboring tiles share one flood
 \end{equation}
 where $\mathcal F_k$ is the set of tiles in fold $k$ and $g_t$ the grid position of tile $t$. The calibration fold is used for every choice that would otherwise peek at the test data (threshold, early stopping, isotonic map, conformal quantile), and the Chebyshev buffer of one tile removes the training tiles that touch a test or calibration tile. The resulting test folds hold 194, 200, 202, 202 and 202 tiles with flood shares 0.184--0.202, and 170--196 buffer tiles are dropped from each training set. Every tile is tested exactly once; all metrics below are pooled over the 1000 held-out tiles. This design follows the recommendation of blocked cross-validation for spatially structured data~\cite{roberts2017crossvalidation}.
 
-\subsection{Two Recognizers of Different Kinds}
-
-\textbf{Baseline A: physics two-stage rule.} Baseline A follows the classical route: estimate post-flood water from SAR, subtract pre-flood water from optics. Each tile is cut into 16 sub-blocks of $64\times64$ pixels, and an Otsu threshold $\tau_b$ on $\tilde z$ is accepted for a sub-block only when its two classes are clearly bimodal~\cite{martinis2009splitbased},
+\textbf{Two recognizers.} Baseline A is a physics two-stage rule; Baseline B is a LightGBM pixel classifier. Baseline A follows the classical route: estimate post-flood water from SAR, subtract pre-flood water from optics. Each tile is cut into 16 sub-blocks of $64\times64$ pixels, and an Otsu threshold $\tau_b$ on $\tilde z$ is accepted for a sub-block only when its two classes are clearly bimodal~\cite{martinis2009splitbased},
 \begin{equation}
 D_b=\frac{\sqrt2\,|\mu_1-\mu_2|}{\sqrt{s_1^2+s_2^2}}>2\quad\text{and}\quad \min(n_1,n_2)\ge0.1\,(n_1+n_2),
 \label{eq:ashman}
@@ -30,9 +28,7 @@ where $\mu_i,s_i,n_i$ are the class means, standard deviations and sizes (Ashman
 \end{equation}
 chosen on the calibration fold. Trees use 63 leaves, learning rate 0.05 and early stopping after 50 rounds on calibration pixels. Selected thresholds were 0.46, 0.58, 0.77, 0.40 and 0.59, with 390--1211 trees.
 
-\subsection{Pixel and Area Metrics}
-
-Pixel metrics (overall accuracy OA, precision, recall, F1, IoU and Cohen's $\kappa$) come from the pooled confusion matrix. Area metrics, which the problem emphasizes, use the tile error $e_t=\hat A_t-A_t$ with $A_t=\sum_{p\in t}a_py_p$:
+\textbf{Pixel and area metrics.} Pixel metrics (overall accuracy OA, precision, recall, F1, IoU and Cohen's $\kappa$) come from the pooled confusion matrix. Area metrics, which the problem emphasizes, use the tile error $e_t=\hat A_t-A_t$ with $A_t=\sum_{p\in t}a_py_p$:
 \begin{equation}
 \begin{split}
 \Delta A&=\sum_te_t,\qquad
@@ -157,7 +153,7 @@ Each held-out tile carries label-free descriptors (raw SAR mean and standard dev
 
 \begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q1_error_drivers.pdf}
+  \includegraphics[width=0.84\textwidth,keepaspectratio]{../figures/fig_q1_error_drivers.pdf}
   \caption{Error structure of the Problem 1 model}
   \label{fig:q1_error_drivers}
 \end{figure}
@@ -166,4 +162,4 @@ Panel (B) ranks them by mean $|\mathrm{SHAP}|$: raw SAR standard deviation first
 
 Holding out a whole cluster is harder: training on three and testing on the fourth lowers pooled IoU from 0.598 to 0.508 and F1 from 0.749 to 0.674, with a cluster RAE of $+26\%$ on the 512-tile cluster and $+15\%$ on the 450-tile one; an unseen region thus costs 0.09 IoU and adds a positive area bias, which Problem~3 faces in Guangxi.
 
-These analyses define what Problem~2 must fix: under LightGBM, 397 tiles have $A_t\ge0.05$\,km$^2$ and $|\mathrm{RAE}_t|>0.5$, the ``hard set''\cite{doubao2026,deepseek2026,qwen2026}. Dark dry surfaces (tree, built-up) and fragmented or vegetated flood dominate, and both need spatial context and the optical land state; the positive total bias that pixel-wise training leaves uncontrolled is the dominant error measure.
+These analyses define what Problem~2 must fix: under LightGBM, 397 tiles have $A_t\ge0.05$\,km$^2$ and $|\mathrm{RAE}_t|>0.5$, the ``hard set''. Dark dry surfaces (tree, built-up) and fragmented or vegetated flood dominate, and both need spatial context and the optical land state; the positive total bias that pixel-wise training leaves uncontrolled is the dominant error measure.

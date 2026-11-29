@@ -12,18 +12,18 @@ d_j=\frac{q\,H\,P_j}{1000}\ \ [\mathrm t],\qquad q=3.5\ \mathrm{kg\,person^{-1}\
 \end{equation}
 and the priority of the unit is its disaster index, $w_j=\max(S_j,0.001)$. The floor keeps the lowest-ranked affected unit in the objective. Affected units with at least one flooded person form 164 demand units with a total demand of 146.46\,t.
 
-\subsection{Flood-Cut Network and Admissible Assignments}
+\subsection{Flood-Cut Network and Bi-objective MILP}
 
 OSM roads are snapped at 1\,m into a directed graph (one-way tags respected) with edge time equal to length over a class speed reduced for emergency driving (80\,km/h on motorways down to 15\,km/h on tracks). Every edge that touches the 16 July raster $F$ under the 20\,m buffer rule is deleted. 117.4\,km of road disappear. The flooded-population centroid of each unit is connected to the nearest node of the cut graph by an access leg of at most 5\,km at 15\,km/h. Candidate depots are the 16 town nodes, the city node and the schools, merged within 300\,m to 21 candidates. A candidate is excluded if it lies within 100\,m of $F$ or more than 1\,km from the cut graph, which leaves 20. The travel time $t_{ij}$ is the depot access time plus the Dijkstra time on the cut graph plus the demand access time, infinite if no path exists, and the admissible pairs are
 \begin{equation}
 \mathcal A=\{(i,j):\ t_{ij}\le T_{max}\},\qquad T_{max}=120\ \mathrm{min}.
 \label{eq:admissible}
 \end{equation}
-This gives 1189 admissible pairs. For 57 demand units no candidate is admissible: the flood has cut every road path to them within two hours. The 75 units that Problem~4 leaves without a dry route include these 57; the rest carry no flooded people or still sit inside a depot's 120-minute budget. In this way the image result enters the optimization twice, through the deleted roads and depots and through $d_j$ and $w_j$.
+This gives 1,189 admissible pairs. For 57 demand units no candidate is admissible: the flood has cut every road path to them within two hours. The 75 units that Problem~4 leaves without a dry route include these 57; the rest carry no flooded people or still sit inside a depot's 120-minute budget. In this way the image result enters the optimization twice, through the deleted roads and depots and through $d_j$ and $w_j$.
 
-\subsection{A Bi-objective Location--Allocation MILP}
+The construction is direct: the flood mask deletes road edges, and a depot-unit pair is tested with the depot access leg, the remaining path on the cut graph and the demand access leg. In the 16 July data, 21 candidate depots leave 20, 1,189 pairs fall within the 120-minute limit, and 107 of the 164 demand units retain a road path while 57 do not.
 
-\textbf{Decision variables.} Opening a depot is a yes-or-no decision, so the depot variable is binary:
+\textbf{Bi-objective location--allocation MILP.} Opening a depot is a yes-or-no decision, so the depot variable is binary:
 \begin{equation}
 \eta_i=\begin{cases}1, & \text{candidate depot } i \text{ is activated on the decision day},\\ 0, & \text{otherwise},\end{cases}\qquad i\in\mathcal I,\ |\mathcal I|=20 .
 \label{eq:eta}
@@ -59,10 +59,11 @@ Demand is balanced between deliveries and unmet need, so no shortfall hides. Ton
 
 The lexicographic solve opens six depots; Fig.~\ref{fig:q5_route_alloc} maps them and Table~\ref{tab:q5_plans} lists their shipments under both plans.
 
-\begin{figure}[H]
+\begin{figure}[!ht]
   \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q5_route_alloc.pdf}
-  \caption{Recommended relief plan}
+  \figheading{Road-Only Relief Plan}
+  \includegraphics[width=0.84\textwidth,keepaspectratio]{../figures/fig_q5_route_alloc.pdf}
+  \caption{Recommended road-only relief plan and activated depots}
   \label{fig:q5_route_alloc}
 \end{figure}
 
@@ -151,12 +152,24 @@ and \(f_1\) is unchanged. The water extension adds 51 continuous shipments and t
 
 The two-mode solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2,749 of 2,880 minutes (95.5\%). The objective rises from 13.05 to 38.92\,min because it divides by total demand: 3,650 more people are served and 38.4\,t move at 40--145\,min on water; delivered-weighted, the two-mode plan is 54.0\,min against 30.35\,min by road, so the gain is coverage, not speed. Luancheng and Hengzhou High School replace Taoxu and Yunbiao; only the former sit on connected water, and Hengzhou runs at its 60\,t cap.
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\textwidth,keepaspectratio]{../figures/fig_q5_water_plan.pdf}
-  \caption{\small Q5 two-mode water plan: 17 boat-connected and 40 residual units.}
-  \label{fig:q5_water}
-\end{figure}
+\begin{table}[H]
+\centering
+\caption{Coverage ladder on 16 July}
+\label{tab:q5_water}
+\small
+\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\dimexpr\linewidth-4.6pt\relax}{@{}l*{5}{>{\centering\arraybackslash}X}@{}}
+\toprule
+Plan & Road & Boat & Total & Share & Residual \\
+\midrule
+Road only & 7,316 & 0 & 7,316 & 52.4\% & 6,632 \\
+Two-mode & 7,316 & 3,650 & 10,966 & 78.6\% & 2,982 \\
+\bottomrule
+\end{tabularx}
+
+\vspace{1pt}
+{\footnotesize 17 boat and 40 pond units; two 2\,t craft suffice.}
+\end{table}
 
 Two craft already cover every connected unit. A third or fourth adds no coverage and leaves \(f_2\) at 38.92\,min because \(f_2\) carries no queueing term. Re-optimizing with four opens Hengzhou and Pinglang and reaches 10,970, but \(f_2\) rises to 54.37\,min: four extra people cost 15.5\,min. We keep two craft; connectivity, not fleet size, is the lever. All five two-mode plans pass the independent audit, including the C16 connected-body and C17 fleet checks.
 
@@ -192,18 +205,19 @@ Inputs can also move under a frozen plan---six depots fixed, shipments re-optimi
 \caption{Frozen plan under demand and network uncertainty, 600 scenarios}
 \label{tab:q5_cvar}
 \small
-\begin{tabular}{lrrrr}
+\renewcommand{\arraystretch}{0.86}
+\begin{tabularx}{\dimexpr\linewidth-4.6pt\relax}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}*{4}{>{\centering\arraybackslash}X}@{}}
 \toprule
 Scenario family & $f_1$ mean & $f_1$ CVaR$_{95}$ & Served mean & Served $p_{05}$ \\
 \midrule
 Demand, $\sigma=0.2$ & 0.570 & 0.615 & 7316 & 7316 \\
-Network, half of the reopened pairs cut & 0.604 & 0.650 & 6787 & 6345 \\
+Network, half pairs cut & 0.604 & 0.650 & 6787 & 6345 \\
 Both & 0.605 & 0.658 & 6795 & 6468 \\
 \midrule
 All 600 & 0.593 & 0.651 & 6966 & 6468 \\
-Stress, every reopened pair cut & 0.670 & -- & 5846 & -- \\
+Stress, all pairs cut & 0.670 & -- & 5846 & -- \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Cutting each of the 625 reopened pairs with probability 0.5 gives mean $f_1=0.604$ and a 5\% quantile of 6,345 served; over 600 scenarios $\mathrm{CVaR}_{95}=0.651$, so in 95\% of futures the plan loses at most eight points of coverage and in 63\% stays below 0.60. The 0.5 is measured: the two passes share half their depots (Jaccard 0.50) and 34.3\% of admissible pairs, the upper end of what the imagery supports. Cutting every reopened pair serves 5,846 at $f_1=0.670$, 20\% fewer, and the plan stays feasible.
@@ -212,4 +226,4 @@ Panel (B): $f_1^*$ falls from 0.5728 at $K=3$ to 0.5699 at $K=8$, and delivery t
 
 Equity adds a floor $\sum_i x_{ij}\ge q\,d_j$ on units with an admissible pair, scanning $q$ from 0 to 1 in 0.2 steps. At the base budget, six depots and 360\,t against 146.46\,t of demand, nothing moves: $f_1=0.570$, $f_2=13.05$, reachable unmet zero, same six depots. The 57 shortfall units have no admissible pair, a gap no road rule closes. The floor binds only when the budget is cut: at $K=3$ the base plan leaves 0.29\% reachable demand unmet ($f_1=0.573$, $f_2=22.24$, 7,237 served) and $q=0.2$ is infeasible. Sites, not tonnage, limit it: 360\,t covers demand with slack, but three depots cannot span the 120-minute catchment.
 
-All 19 saved plans (recommended, 4 July, recourse, knee, 15 front points) were rechecked from raw inputs with fresh shortest paths: demand balances within $10^{-6}$\,t, no depot exceeds capacity or ships while closed, no plan opens more than six depots, every shipment stays within 120\,min and avoids $F$, no open depot lies within 100\,m of new inundation, and demands match Problem~4\cite{doubao2026,deepseek2026,qwen2026}.
+All 19 saved plans (recommended, 4 July, recourse, knee, 15 front points) were rechecked from raw inputs with fresh shortest paths: demand balances within $10^{-6}$\,t, no depot exceeds capacity or ships while closed, no plan opens more than six depots, every shipment stays within 120\,min and avoids $F$, no open depot lies within 100\,m of new inundation, and demands match Problem~4.

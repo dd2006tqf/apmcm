@@ -34,6 +34,7 @@ cols = [tuple(grid[hc[k]][ec[k]]) if aff[k] else (1, 1, 1) for k in range(len(u)
 top = u.sort_values('rank').head(5)
 fig = plt.figure(figsize=(6.6, 4.2), layout='constrained')
 set_paper_placement(fig, width_fraction=0.98)
+fig.get_layout_engine().set(rect=(0.0, 0.0, 1.0, 0.92))
 gs = fig.add_gridspec(2, 2, width_ratios=[1, 0.36], height_ratios=[0.9, 1])
 ax = fig.add_subplot(gs[:, 0])
 u.plot(ax=ax, color=cols, edgecolor=C['neutral_light'], linewidth=0.25)
@@ -46,7 +47,7 @@ for n, (_, r) in enumerate(top.iterrows(), 1):
                 arrowprops=dict(arrowstyle='-', color=C['neutral_black'], lw=0.6))
 ax.set_aspect('equal')
 ax.set_xlabel('Easting, UTM 49N (km)'); ax.set_ylabel('Northing (km)')
-panel(ax, 'a')
+
 
 k = fig.add_subplot(gs[0, 1])
 for i in range(3):
@@ -58,7 +59,7 @@ k.set_yticks([0, 1, 2, 3], ['0', f'{hq[0]:.2f}', f'{hq[1]:.2f}', f'{u.H1.max():.
 k.set_xlabel('Flooded population $E_1$')
 k.set_ylabel('New area $H_1$ (km$^2$)')
 k.xaxis.set_minor_locator(plt.NullLocator()); k.yaxis.set_minor_locator(plt.NullLocator())
-panel(k, 'b')
+
 t = fig.add_subplot(gs[1, 1]); t.set_axis_off()
 lines = [f"{n}  {py(r['name'])} ({py(r['zone'])})" if r['name'] != r['zone'] else f"{n}  {py(r['name'])}"
          for n, (_, r) in enumerate(top.iterrows(), 1)]
@@ -66,4 +67,8 @@ t.text(0.0, 1.0, 'Top-5 units by $S_j$', fontweight='bold', va='top', transform=
 for i, (_, r) in enumerate(top.iterrows()):
     t.text(0.0, 0.80 - i * 0.16, f"{i + 1}  {py(r['name'])}: {r['S']:.3f}", va='top', transform=t.transAxes)
 t.text(0.0, 0.80 - 5 * 0.16, 'White: unit not affected', va='top', transform=t.transAxes, color=C['neutral_dark'])
+fig.canvas.draw()
+pA = ax.get_position(); pK = k.get_position()
+fig.text(pA.x0 + pA.width / 2, 0.965, '(A) Hazard-exposure map', ha='center', va='top', fontsize=8.5, fontweight='bold')
+fig.text(pK.x0 + pK.width / 2, 0.965, '(B) Bivariate key', ha='center', va='top', fontsize=8.5, fontweight='bold')
 finish(fig, 'fig_q4_risk_map')

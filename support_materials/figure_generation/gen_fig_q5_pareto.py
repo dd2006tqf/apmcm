@@ -77,8 +77,8 @@ kn = q5["knee_index"]
 rec = q5["plan_0716"]
 rc = q5["recourse_0704_to_0716"]
 
-fig = plt.figure(figsize=(6.6, 3.65))
-gs = fig.add_gridspec(1, 2, width_ratios=[0.95, 1.12], wspace=0.26)
+fig = plt.figure(figsize=(6.6, 3.9))
+gs = fig.add_gridspec(1, 2, width_ratios=[1, 1], wspace=0.24)
 
 # ------------------------------------------------------------------ panel a
 ax = fig.add_subplot(gs[0, 0])
@@ -106,12 +106,11 @@ ax.set_xlabel(r"Weighted unmet share $f_1$")
 ax.set_ylabel(r"Weighted delivery time $f_2$ (min)")
 ax.spines[["top", "right"]].set_visible(False)
 ax.tick_params(axis="both", pad=2.5)
-ax.text(-0.14, 1.02, "(A)", transform=ax.transAxes, fontsize=9.2,
-        fontweight="bold", va="bottom", ha="left")
+ax.set_title('(A) Pareto front', loc='center', fontweight='bold', pad=2)
 
-# shared legend above the panels
+# shared legend below the panels
 handles, labels = ax.get_legend_handles_labels()
-fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.53, 0.985),
+fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.53, 0.0),
            ncol=2, frameon=False, handletextpad=0.7, columnspacing=1.8,
            labelspacing=0.55, borderaxespad=0.0)
 
@@ -161,8 +160,7 @@ ax2.set_xlabel(r"$\Delta f_1^*$ relative to adopted plan")
 ax2.tick_params(axis="y", length=0, pad=4)
 ax2.tick_params(axis="x", pad=2)
 ax2.spines[["top", "right"]].set_visible(False)
-ax2.text(-0.24, 1.02, "(B)", transform=ax2.transAxes, fontsize=9.2,
-         fontweight="bold", va="bottom", ha="left")
+ax2.set_title('(B) Sensitivity analysis', loc='center', fontweight='bold', pad=2)
 ax2.legend(
     handles=[Patch(facecolor=RED, edgecolor="none", alpha=0.92),
              Patch(facecolor=BLUE, edgecolor="none", alpha=0.92)],
@@ -171,7 +169,7 @@ ax2.legend(
     handlelength=1.1, handletextpad=0.45, borderaxespad=0.1,
 )
 
-fig.subplots_adjust(left=0.095, right=0.985, bottom=0.16, top=0.82)
+fig.subplots_adjust(left=0.095, right=0.985, bottom=0.225, top=0.88)
 
 fig.savefig(OUT_PDF, dpi=300)
 fig.savefig(OUT_PNG, dpi=300)

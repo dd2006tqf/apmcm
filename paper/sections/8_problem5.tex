@@ -149,7 +149,7 @@ f_2=\frac{\sum_{(i,j)\in\mathcal A}w_jt_{ij}x_{ij}+\sum_{(k,j)\in\mathcal W}w_j\
 \end{equation}
 and \(f_1\) is unchanged. The water extension adds 51 continuous shipments and the balance, capacity and fleet rows; the same lexicographic HiGHS solve returns optimal with zero gap.
 
-The two-mode solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2,749 of 2,880 minutes (95.5\%). The rise from 13.05 to 38.92\,min is composition, not slowdown: 3,650 more people are served and 38.4\,t move at 40--145\,min on water. Luancheng and Hengzhou High School replace Taoxu and Yunbiao; only the former sit on connected water, and Hengzhou runs at its 60\,t cap.
+The two-mode solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2,749 of 2,880 minutes (95.5\%). The objective rises from 13.05 to 38.92\,min because it divides by total demand: 3,650 more people are served and 38.4\,t move at 40--145\,min on water; delivered-weighted, the two-mode plan is 54.0\,min against 30.35\,min by road, so the gain is coverage, not speed. Luancheng and Hengzhou High School replace Taoxu and Yunbiao; only the former sit on connected water, and Hengzhou runs at its 60\,t cap.
 
 \begin{figure}[H]
   \centering

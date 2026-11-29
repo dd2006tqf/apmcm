@@ -25,6 +25,7 @@ python support_materials/figure_generation/gen_fig_q5_cvar_dist.py
 | `gen_fig_q2_grading.py` | `figures/fig_q2_grading.pdf` |
 | `gen_fig_q2_model_compare.py` | `figures/fig_q2_model_compare.pdf` |
 | `gen_fig_q3_newflood_map.py` | `figures/fig_q3_newflood_map.pdf` |
+| `gen_fig_q3_peak_stage_nature.py` | `figures/fig_q3_peak_stage_nature.pdf`, `.png`, `.svg`, `.tiff` |
 | `gen_fig_q3_terrain.py` | `figures/fig_q3_terrain.pdf` |
 | `gen_fig_q3_threshold_surface.py` | `figures/fig_q3_threshold_surface.pdf` |
 | `gen_fig_q4_grid1km.py` | `figures/fig_q4_grid1km.pdf` |
@@ -43,6 +44,7 @@ python support_materials/figure_generation/gen_fig_q5_cvar_dist.py
 - `gen_fig_q1_landcover.py` — 土地覆盖分层图
 - `gen_fig_q4_exposure3d.py` — 暴露度三维示意
 - `gen_fig_q5_equity.py` — 服务下限可行性网格
+- `gen_fig_q5_water_mode.py` — 连通水体双模式候选图（`fig_q5_water_mode.pdf`）
 - `gen_fig_option1.py`, `gen_fig_option2.py` — 场景图候选方案
 - `gen_fig_scenario_ai.py`, `gen_fig_scene_five.py`, `gen_fig_scene_shared_v2.py` — 场景图候选版
 - `gen_fig_studyarea.py` — 研究区底图候选
@@ -52,7 +54,7 @@ python support_materials/figure_generation/gen_fig_q5_cvar_dist.py
 
 - `figures/problem_*.json`：各图直接读取的汇总结果
 - `output/`：Q1–Q5 原始结果、模型权重与栅格
-- `experiments/results/`：补充实验 JSON（e10、e13、e15、e18 等）
+- `experiments/results/`：补充实验 JSON（e10、e13、e15、e18、e19、e21 等；Q3 峰值图读 `e19_q3_peak_scenario.json`）
 - `_tmp/v2/grid1km.npz`：Q4 公里网格中间量
 - `user_data/`：`gen_fig_data_samples.py` 与场景图脚本需要的公开数据/官方影像
 

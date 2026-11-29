@@ -1,0 +1,610 @@
+{
+ "water_components": 19157,
+ "largest_km2": 141.438,
+ "cut_off_units": 57,
+ "units_by_component": [
+  {
+   "pop": 2342.524841336778,
+   "km2": 141.438,
+   "units": 10
+  },
+  {
+   "pop": 1311.4186118304106,
+   "km2": 39.7069,
+   "units": 7
+  },
+  {
+   "pop": 835.834202246719,
+   "km2": 0.0004,
+   "units": 1
+  },
+  {
+   "pop": 353.37399164204425,
+   "km2": 0.0045,
+   "units": 1
+  },
+  {
+   "pop": 334.00809583091666,
+   "km2": 0.0109,
+   "units": 1
+  },
+  {
+   "pop": 133.80307403149573,
+   "km2": 0.0018,
+   "units": 1
+  },
+  {
+   "pop": 129.32866856352064,
+   "km2": 0.0146,
+   "units": 1
+  },
+  {
+   "pop": 118.40364037739242,
+   "km2": 0.0002,
+   "units": 1
+  },
+  {
+   "pop": 118.30664651890301,
+   "km2": 3.2796,
+   "units": 1
+  },
+  {
+   "pop": 84.13185377613875,
+   "km2": 0.0182,
+   "units": 1
+  },
+  {
+   "pop": 82.0215998472826,
+   "km2": 0.1705,
+   "units": 1
+  },
+  {
+   "pop": 79.82162483612387,
+   "km2": 0.2169,
+   "units": 1
+  }
+ ],
+ "units_on_largest_component": 2342.524841336778,
+ "smallest_comp_used_km2": 0.0001,
+ "units_on_tiny_water": 2686.1409306234727,
+ "depot_water_distance_km": [
+  [
+   "\u6a2a\u5dde\u5e02",
+   0.0
+  ],
+  [
+   "\u4e91\u8868\u9547",
+   0.0
+  ],
+  [
+   "\u5357\u4e61\u9547",
+   0.0
+  ],
+  [
+   "\u9ad8\u6751\u5c0f\u5b66",
+   31.622776601683793
+  ],
+  [
+   "\u6a2a\u5dde\u5e02\u7b2c\u4e8c\u521d\u7ea7\u4e2d\u5b66",
+   41.23105625617661
+  ],
+  [
+   "\u5e73\u6717\u9547",
+   63.245553203367585
+  ],
+  [
+   "\u516d\u666f\u9547",
+   90.0
+  ],
+  [
+   "\u9547\u9f99\u4e61",
+   100.0
+  ],
+  [
+   "\u83b2\u5858\u9547",
+   114.0175425099138
+  ],
+  [
+   "\u5ce6\u57ce\u9547",
+   120.0
+  ],
+  [
+   "\u77f3\u5858\u9547",
+   140.0
+  ],
+  [
+   "\u6821\u6905\u9547",
+   155.24174696260025
+  ],
+  [
+   "\u5e73\u9a6c\u9547",
+   190.26297590440447
+  ],
+  [
+   "\u9676\u5729\u9547",
+   210.23796041628637
+  ],
+  [
+   "\u90a3\u9633\u9547",
+   220.0
+  ],
+  [
+   "school_1",
+   316.22776601683796
+  ],
+  [
+   "\u767e\u5408\u9547",
+   330.15148038438355
+  ],
+  [
+   "\u6a2a\u5dde\u5e02\u9ad8\u7ea7\u4e2d\u5b66",
+   396.6106403010388
+  ],
+  [
+   "\u9a6c\u5c71\u9547",
+   440.1136216933077
+  ],
+  [
+   "\u6a2a\u5dde\u9547",
+   493.3558553417604
+  ]
+ ],
+ "per_unit": [
+  {
+   "uid": 14,
+   "comp_id": 5881,
+   "comp_km2": 0.024,
+   "via": "centroid_in_water",
+   "pop": 15.879543528250817,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 17,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 174.96227000461906,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 19,
+   "comp_id": 4985,
+   "comp_km2": 0.0074,
+   "via": "centroid_in_water",
+   "pop": 23.99632034530664,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 25,
+   "comp_id": 4574,
+   "comp_km2": 0.0166,
+   "via": "centroid_in_water",
+   "pop": 7.024628689332871,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 26,
+   "comp_id": 5394,
+   "comp_km2": 0.0044,
+   "via": "nearest_pixel",
+   "pop": 11.222949235785821,
+   "dist_m": 70.71067811865476
+  },
+  {
+   "uid": 29,
+   "comp_id": 6635,
+   "comp_km2": 0.0086,
+   "via": "nearest_pixel",
+   "pop": 42.694593300460674,
+   "dist_m": 100.0
+  },
+  {
+   "uid": 35,
+   "comp_id": 3846,
+   "comp_km2": 0.0088,
+   "via": "centroid_in_water",
+   "pop": 24.114189625200893,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 38,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 82.37941339102107,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 40,
+   "comp_id": 5102,
+   "comp_km2": 0.0101,
+   "via": "centroid_in_water",
+   "pop": 3.4477607514914057,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 51,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 577.0407750120642,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 53,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 158.89073148140102,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 57,
+   "comp_id": 5866,
+   "comp_km2": 0.0097,
+   "via": "centroid_in_water",
+   "pop": 6.77344985834953,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 62,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 309.59820479433233,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 63,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 316.1059805506326,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 66,
+   "comp_id": 4798,
+   "comp_km2": 0.0177,
+   "via": "centroid_in_water",
+   "pop": 41.222747206479035,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 73,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 19.623090504860095,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 78,
+   "comp_id": 9545,
+   "comp_km2": 0.3632,
+   "via": "nearest_pixel",
+   "pop": 12.185269165347469,
+   "dist_m": 44.721359549995796
+  },
+  {
+   "uid": 90,
+   "comp_id": 18091,
+   "comp_km2": 0.0136,
+   "via": "centroid_in_water",
+   "pop": 1.7934370212674497,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 92,
+   "comp_id": 7008,
+   "comp_km2": 0.2169,
+   "via": "centroid_in_water",
+   "pop": 79.82162483612387,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 123,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 21.295231315404504,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 125,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 73.04996251935894,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 141,
+   "comp_id": 7775,
+   "comp_km2": 0.0091,
+   "via": "centroid_in_water",
+   "pop": 3.5603593149795247,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 152,
+   "comp_id": 10097,
+   "comp_km2": 0.009,
+   "via": "centroid_in_water",
+   "pop": 14.139718415411732,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 159,
+   "comp_id": 4916,
+   "comp_km2": 0.005,
+   "via": "centroid_in_water",
+   "pop": 43.73146958612038,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 167,
+   "comp_id": 4974,
+   "comp_km2": 0.045,
+   "via": "centroid_in_water",
+   "pop": 1.9281437340543235,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 186,
+   "comp_id": 5286,
+   "comp_km2": 0.0051,
+   "via": "centroid_in_water",
+   "pop": 8.451494409614778,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 213,
+   "comp_id": 4125,
+   "comp_km2": 0.0315,
+   "via": "centroid_in_water",
+   "pop": 79.06501430347737,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 218,
+   "comp_id": 1601,
+   "comp_km2": 0.0329,
+   "via": "centroid_in_water",
+   "pop": 10.5178185011167,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 221,
+   "comp_id": 4661,
+   "comp_km2": 0.0026,
+   "via": "nearest_pixel",
+   "pop": 7.625320147255181,
+   "dist_m": 50.0
+  },
+  {
+   "uid": 225,
+   "comp_id": 3502,
+   "comp_km2": 0.1705,
+   "via": "nearest_pixel",
+   "pop": 82.0215998472826,
+   "dist_m": 20.0
+  },
+  {
+   "uid": 227,
+   "comp_id": 2468,
+   "comp_km2": 3.2796,
+   "via": "nearest_pixel",
+   "pop": 118.30664651890301,
+   "dist_m": 80.62257748298549
+  },
+  {
+   "uid": 228,
+   "comp_id": 4657,
+   "comp_km2": 0.0071,
+   "via": "centroid_in_water",
+   "pop": 4.138920762688892,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 243,
+   "comp_id": 10773,
+   "comp_km2": 0.027,
+   "via": "centroid_in_water",
+   "pop": 20.671038640140807,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 276,
+   "comp_id": 11129,
+   "comp_km2": 0.0022,
+   "via": "nearest_pixel",
+   "pop": 48.187896269915534,
+   "dist_m": 142.12670403551894
+  },
+  {
+   "uid": 280,
+   "comp_id": 7356,
+   "comp_km2": 0.0146,
+   "via": "nearest_pixel",
+   "pop": 129.32866856352064,
+   "dist_m": 140.356688476182
+  },
+  {
+   "uid": 281,
+   "comp_id": 5354,
+   "comp_km2": 0.0002,
+   "via": "nearest_pixel",
+   "pop": 118.40364037739242,
+   "dist_m": 40.0
+  },
+  {
+   "uid": 283,
+   "comp_id": 3734,
+   "comp_km2": 0.0494,
+   "via": "centroid_in_water",
+   "pop": 14.893446802689956,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 286,
+   "comp_id": 5414,
+   "comp_km2": 39.7069,
+   "via": "centroid_in_water",
+   "pop": 110.59868781262247,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 293,
+   "comp_id": 6766,
+   "comp_km2": 0.0004,
+   "via": "nearest_pixel",
+   "pop": 835.834202246719,
+   "dist_m": 319.53090617340916
+  },
+  {
+   "uid": 296,
+   "comp_id": 2666,
+   "comp_km2": 0.0723,
+   "via": "centroid_in_water",
+   "pop": 37.276427252874235,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 303,
+   "comp_id": 2780,
+   "comp_km2": 0.0182,
+   "via": "nearest_pixel",
+   "pop": 84.13185377613875,
+   "dist_m": 200.9975124224178
+  },
+  {
+   "uid": 306,
+   "comp_id": 2775,
+   "comp_km2": 0.0018,
+   "via": "nearest_pixel",
+   "pop": 133.80307403149573,
+   "dist_m": 78.10249675906654
+  },
+  {
+   "uid": 308,
+   "comp_id": 3123,
+   "comp_km2": 0.0239,
+   "via": "centroid_in_water",
+   "pop": 66.34193826838623,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 330,
+   "comp_id": 5414,
+   "comp_km2": 39.7069,
+   "via": "centroid_in_water",
+   "pop": 416.65815850008744,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 331,
+   "comp_id": 8839,
+   "comp_km2": 0.0109,
+   "via": "nearest_pixel",
+   "pop": 334.00809583091666,
+   "dist_m": 110.45361017187261
+  },
+  {
+   "uid": 332,
+   "comp_id": 5414,
+   "comp_km2": 39.7069,
+   "via": "centroid_in_water",
+   "pop": 218.67207182220108,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 333,
+   "comp_id": 5050,
+   "comp_km2": 0.0001,
+   "via": "nearest_pixel",
+   "pop": 65.0752872817512,
+   "dist_m": 313.8470965295043
+  },
+  {
+   "uid": 342,
+   "comp_id": 3359,
+   "comp_km2": 141.438,
+   "via": "centroid_in_water",
+   "pop": 609.5791817630843,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 343,
+   "comp_id": 7129,
+   "comp_km2": 0.0045,
+   "via": "nearest_pixel",
+   "pop": 353.37399164204425,
+   "dist_m": 298.328677803526
+  },
+  {
+   "uid": 345,
+   "comp_id": 8333,
+   "comp_km2": 0.005,
+   "via": "nearest_pixel",
+   "pop": 34.60733992560542,
+   "dist_m": 30.0
+  },
+  {
+   "uid": 346,
+   "comp_id": 5414,
+   "comp_km2": 39.7069,
+   "via": "centroid_in_water",
+   "pop": 137.20616365823852,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 347,
+   "comp_id": 5414,
+   "comp_km2": 39.7069,
+   "via": "centroid_in_water",
+   "pop": 36.7241634689728,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 348,
+   "comp_id": 8985,
+   "comp_km2": 0.0069,
+   "via": "centroid_in_water",
+   "pop": 14.61826763688841,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 350,
+   "comp_id": 8470,
+   "comp_km2": 0.0017,
+   "via": "nearest_pixel",
+   "pop": 34.3106806668995,
+   "dist_m": 120.41594578792295
+  },
+  {
+   "uid": 352,
+   "comp_id": 5414,
+   "comp_km2": 39.7069,
+   "via": "centroid_in_water",
+   "pop": 25.56717543190363,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 353,
+   "comp_id": 5414,
+   "comp_km2": 39.7069,
+   "via": "centroid_in_water",
+   "pop": 365.99219113638446,
+   "dist_m": 0.0
+  },
+  {
+   "uid": 372,
+   "comp_id": 15969,
+   "comp_km2": 0.0074,
+   "via": "centroid_in_water",
+   "pop": 9.947202673449528,
+   "dist_m": 0.0
+  }
+ ]
+}

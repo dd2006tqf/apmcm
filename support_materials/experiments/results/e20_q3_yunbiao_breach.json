@@ -1,0 +1,64 @@
+{
+ "meta": {
+  "breach": "Liulan reservoir, 2026-07-06 morning, overtopping of a homogeneous earth dam",
+  "breach_width_m": 110.0,
+  "weir_coefficient": 1.7,
+  "channel_width_m": 40.0,
+  "channel_slope": 0.0019,
+  "manning_n": 0.035,
+  "reservoir": {
+   "total_Mm3": 93.19,
+   "flood_control_Mm3": 25.26,
+   "effective_Mm3": 66.0,
+   "catchment_km2": 195
+  }
+ },
+ "scenario": [
+  {
+   "head_m": 2.0,
+   "Q_m3s": 529,
+   "depth_m": 4.13,
+   "stage_m": 55.85,
+   "A_new_km2": 16.41,
+   "share": 0.0787
+  },
+  {
+   "head_m": 2.5,
+   "Q_m3s": 739,
+   "depth_m": 5.04,
+   "stage_m": 56.77,
+   "A_new_km2": 17.65,
+   "share": 0.0847
+  },
+  {
+   "head_m": 3.0,
+   "Q_m3s": 972,
+   "depth_m": 5.94,
+   "stage_m": 57.66,
+   "A_new_km2": 18.9,
+   "share": 0.0907
+  }
+ ],
+ "nominal": {
+  "head_m": 2.5,
+  "Q_m3s": 739,
+  "depth_m": 5.04,
+  "stage_m": 56.77,
+  "A_new_km2": 17.65,
+  "share": 0.0847
+ },
+ "observed": {
+  "2026-07-04": {
+   "A_km2": 2.85,
+   "share": 0.0137
+  },
+  "2026-07-16": {
+   "A_km2": 3.4,
+   "share": 0.0163
+  }
+ },
+ "static_volume_at_nominal_Mm3": 123.3,
+ "release_Mm3": 40.0,
+ "volume_consistent_depth_m": 2.27,
+ "note": "Observed passes bracket the breach: 4 July precedes it, 16 July is 10 days after."
+}

@@ -2,12 +2,19 @@
 
 本目录是 2026 APMCM Problem A 论文的支撑材料归档，包含五问求解主程序、补充实验脚本、全部绘图脚本，以及横州自收集数据。官方 Problem A Dataset 1/2 已移出仓库，放在 `E:\华数数据\official_data_a\`，不再随支撑材料提交。仓库根目录的 `code/`、`experiments/` 是工作副本；本目录中的同名目录是提交快照（仅把路径锚点指向仓库根目录），内容与工作副本一致。数据目录是 `user_data/a题数据汇总/公开数据` 的镜像，采用硬链接避免重复占用磁盘；模型权重、栅格中间结果和运行缓存不重复打包。
 
+## 2026-11-29 更新
+
+- **Q5 水陆双模式 MILP（A17）**：`code/problem5.py` 增加连通水体、装船点、船队与水量平衡约束；`code/q5_audit.py` 增加 C16/C17 水路审计；结果见 `experiments/results/q5_water_results.json` 与 `e22`–`e26`。
+- **Q3 峰值情景**：新增 `experiments/e19_q3_peak_scenario.py`、`e20_q3_yunbiao_breach.py`，结果 `e19`/`e20`/`e21`；200 MB 包附带 `peak_scenario_hengzhou.tif`、`peak_composite_hengzhou.tif`。
+- **更新图件**：`figure_generation/gen_fig_q5_water.py` 生成 `fig_q5_water_plan.pdf`；`gen_fig_q5_water_mode.py` 生成连通水体候选图；`gen_fig_q5_pareto.py` 更新 Pareto 前沿；新增 `gen_fig_q3_peak_stage_nature.py` 生成峰值水位—面积曲线。
+- `code/config.py` 增至 A1–A17；`code/README.md`、`experiments/README.md`、`figure_generation/README.md` 已同步更新。
+
 ## 目录
 
 ```
 support_materials/
 ├── code/                 五问求解主程序（problem1–problem5、main.py、config.py 等）
-├── experiments/          论文补充实验与敏感性分析（e1–e18）
+├── experiments/          论文补充实验与敏感性分析（e1–e26）
 ├── figure_generation/    全部 Figure 生成脚本与绘图公共模块
 ├── data/                 横州自收集数据（39 个文件，约 2.2 GB）
 └── README.md
@@ -20,17 +27,17 @@ support_materials/
 | 文件 | 作用 |
 |---|---|
 | `main.py` | 一键入口：Q1 → Q2 → Q3 → Q4 → Q5 → 汇总 → 约束审计 |
-| `config.py` | 路径、随机种子、假设开关 A1–A16 |
+| `config.py` | 路径、随机种子、假设开关 A1–A17 |
 | `problem1.py` | Q1 预处理、Otsu 基线、LightGBM、分层误差、SHAP、LOCO |
 | `problem2.py` | Q2 双分支门控 U-Net、消融 M0–M6、面积校准、GMM 分级、蒙特卡洛等级概率 |
 | `problem3.py` | Q3 Sentinel-1 配准、W0/F/W1、面积与守卫、迁移检验、敏感性网格 |
 | `problem4.py` | Q4 评价单元、九项指标、熵权–CRITIC–AHP–TOPSIS、排序稳健性 |
-| `problem5.py` | Q5 选址–分配 MILP、Pareto 前沿、信息价值、敏感性求解 |
+| `problem5.py` | Q5 选址–分配 MILP、Pareto 前沿、信息价值、敏感性求解；水陆双模式与连通水体约束 |
 | `network.py` | OSM 断道网络与 Dijkstra |
-| `q5_audit.py`, `constraint_audit.py` | Q5 方案与约束的独立审计 |
+| `q5_audit.py`, `constraint_audit.py` | Q5 路网与水路方案、约束审计（C10–C17） |
 | `summarize.py` | 汇总各问结果 JSON |
 
-`experiments/` 保存论文表 5–表 12 与图 12、图 13、图 25 等所依赖的补充实验脚本，包括 MMU 公平性、面积校准、CVaR、服务下限、截距检验等。每个脚本头部注明输入、输出和口径。
+`experiments/` 保存论文表 5–表 12 与图 12、图 13、图 25 等所依赖的补充实验脚本，包括 MMU 公平性、面积校准、CVaR、服务下限、截距检验、Q3 峰值情景（e19–e21）与 Q5 水陆双模式（e22–e26）。每个脚本头部注明输入、输出和口径。
 
 运行方式（在仓库根目录）：
 
@@ -75,7 +82,7 @@ python support_materials/code/main.py --only 1 2
 
 ## 绘图代码
 
-全部 `gen_fig_*.py`、`_figcommon.py` 与本地 `_utils/` 已从 `figures/` 移入 `figure_generation/`。`figures/` 现在只保留论文实际使用的 PDF/PNG 资产，不再混放脚本。
+全部 `gen_fig_*.py`、`_figcommon.py` 与本地 `_utils/` 已从 `figures/` 移入 `figure_generation/`。`figures/` 现在只保留论文实际使用的 PDF/PNG 资产，不再混放脚本。`gen_fig_q5_water.py` 生成 Q5 水陆双模式图，`gen_fig_q5_water_mode.py` 生成连通水体候选图，`gen_fig_q3_peak_stage_nature.py` 生成 Q3 峰值水位—面积曲线。
 
 绘图脚本从**仓库根目录**运行，以保证相对路径 `figures/`、`output/`、`experiments/results/` 生效：
 
@@ -87,7 +94,7 @@ python support_materials/figure_generation/gen_fig_q5_cvar_dist.py
 
 ## 200 MB 提交版
 
-如果上传平台限制 200 MB，使用仓库根目录的 `support_materials_200mb/`（目录 189.0 MB，压缩后 `support_materials_200mb.zip` 179.6 MB）。该版本**不含官方数据**，只收横州核心层：Boundary、30 m DEM、WorldCover、OSM、横州 WorldPop、30 m Sentinel-1/2 派生版和 Q3 派生结果；原始 10 m Sentinel-1/2、全国 WorldPop、DEM 原始瓦片、Browser 重复导出不进入包内。数据来源见 `support_materials_200mb/README.md`，被省略文件见 `support_materials_200mb/data/DATA_LINKS.md`。
+如果上传平台限制 200 MB，使用仓库根目录的 `support_materials_200mb/`（目录约 192.3 MB，183.4 MiB，低于 200 MB）。该版本**不含官方数据**，只收横州核心层：Boundary、30 m DEM、WorldCover、OSM、横州 WorldPop、30 m Sentinel-1/2 派生版、Q3 派生结果与 Q3 峰值情景栅格；原始 10 m Sentinel-1/2、全国 WorldPop、DEM 原始瓦片、Browser 重复导出不进入包内。数据来源见 `support_materials_200mb/README.md`，被省略文件见 `support_materials_200mb/data/DATA_LINKS.md`。
 
 ## 说明
 

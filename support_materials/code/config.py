@@ -1,4 +1,4 @@
-"""Global configuration: paths, seeds and every assumption switch of MODELING_REPORT.md §1 (A1-A16).
+"""Global configuration: paths, seeds and every assumption switch of MODELING_REPORT.md §1 (A1-A17).
 
 Observed quantities are read from data; the constants below are the *assumed* parameters
 (each one is scanned in a sensitivity analysis, see problem3/problem5).
@@ -101,3 +101,14 @@ DEPOT_FLOOD_CLEAR_M = 100.0
 DEPOT_MERGE_M = 300.0
 FACILITY_EXPOSE_M = 500.0
 AFFECTED_MIN_KM2 = 0.005
+
+# ---------------- Q5 water mode (A17) ----------------
+N_BOAT = 2                     # craft in the two-mode plan
+Q_BOAT_T = 2.0                 # payload per craft (t)
+BOAT_SHIFT_H = 8.0             # operating hours per day
+BOAT_SPEED_KMH = 15.0          # river speed
+BOAT_DETOUR = 1.2              # straight-line -> channel detour
+BOAT_LOAD_MIN = 30.0           # loading/unloading per one-way trip (min)
+MIN_NAV_KM2 = 0.1              # connected water body a 2 t craft can enter (km2)
+DEPOT_WATER_MAX_M = 250.0      # depot must sit this close to water to load a craft
+BOAT_GRID = (2, 4, 6)          # fleet sizes in the fixed-depot trade-off

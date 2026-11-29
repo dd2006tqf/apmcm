@@ -1,7 +1,4 @@
 """Figure: 1 km exposure layer for Problem 4 (new inundation vs flooded population)."""
-import sys
-sys.path.insert(0, r"C:\Users\40461\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\nature-figure\scripts")
-
 import numpy as np
 import matplotlib as mpl
 import matplotlib.pyplot as plt

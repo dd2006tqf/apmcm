@@ -1,4 +1,4 @@
-# experiments — improvement round v1
+# experiments — 支撑实验与敏感性分析
 
 Branch `test/improvements-v1`（基于 `main@572ef93`，不改 main）。所有脚本只读 `output/` 与 `user_data/`，写 `experiments/results/`。
 
@@ -18,25 +18,39 @@ Branch `test/improvements-v1`（基于 `main@572ef93`，不改 main）。所有�
 | `e12_mmu_table_metrics.py` | Q1/Q2 raw 与 50 px MMU 的完整表格指标（OA/F1/kappa/MAE/median） |
 | `e13_q1_mmu_grid.py` | Q1 基线 A / LightGBM 的 MMU 扫描（论文图） |
 | `e14_m2_area_calibration.py` | M2 逐折 isotonic + tau_A 面积校准，与 M2+MMU / M6 对比 |
+| `e15_q5_cvar.py` | Q5 600 情景 CVaR 与重开配对抽样 |
+| `e16_q5_equity.py` | Q5 服务下限/公平性单点检查 |
+| `e17_q3_intercept.py` | Q3 目标域截距与 22% prevalence 的物理定价 |
+| `e18_q5_equity_grid.py` | Q5 公平性网格与 Pareto 权衡 |
+| `e19_q3_peak_scenario.py` | Q3 56.0 m 峰值水位—面积曲线、峰值淹没栅格 |
+| `e20_q3_yunbiao_breach.py` | Q3 六蓝/云表溃口堰流与局部水深情景 |
+| `e22_q5_multi.py` | Q5 水/食物/医疗包三商品 MILP |
+| `e23_q5_boat_access.py` | Q5 船只可达单元与装船点核查 |
+| `e24_q5_waterway.py` | Q5 连通水体、航道与双模式方案 |
+| `e25_water_audit.py` | Q5 双模式方案的水路连通与船队审计 |
+
+`e21_q3_composite_peak.json` 与 `e26_q5_water_connected.json` 是峰值合成分解、连通水体修正的结果快照；生产路径分别见 `e19`/`e20` 与 `problem5.py` + `q5_audit.py`。
 
 运行：
 
 ```powershell
-C:\Users\40461\miniconda3\python.exe experiments\e1_q1_uncertainty.py
-C:\Users\40461\miniconda3\python.exe experiments\e2_q5_baselines.py
-C:\Users\40461\miniconda3\python.exe experiments\e3_q3_label_free.py
-C:\Users\40461\miniconda3\python.exe experiments\e4_dual_grading.py
-C:\Users\40461\miniconda3\python.exe experiments\e5_q2_rae_ci.py
-C:\Users\40461\miniconda3\python.exe experiments\e6_data_card.py
-C:\Users\40461\miniconda3\python.exe experiments\e7_capacity.py
-C:\Users\40461\miniconda3\python.exe experiments\e8_q1_postprocess.py
-C:\Users\40461\miniconda3\python.exe experiments\e9_q2_mask_combos.py
-C:\Users\40461\miniconda3\python.exe experiments\e10_mmu_fairness.py
-C:\Users\40461\miniconda3\python.exe experiments\e11_postprocess_bootstrap.py
-C:\Users\40461\miniconda3\python.exe experiments\e12_mmu_table_metrics.py
-C:\Users\40461\miniconda3\python.exe experiments\e13_q1_mmu_grid.py
-C:\Users\40461\miniconda3\python.exe experiments\e14_m2_area_calibration.py
+python support_materials/experiments/e1_q1_uncertainty.py
+python support_materials/experiments/e2_q5_baselines.py
+python support_materials/experiments/e3_q3_label_free.py
+python support_materials/experiments/e4_dual_grading.py
+python support_materials/experiments/e5_q2_rae_ci.py
+python support_materials/experiments/e6_data_card.py
+python support_materials/experiments/e7_capacity.py
+python support_materials/experiments/e8_q1_postprocess.py
+python support_materials/experiments/e9_q2_mask_combos.py
+python support_materials/experiments/e10_mmu_fairness.py
+python support_materials/experiments/e11_postprocess_bootstrap.py
+python support_materials/experiments/e12_mmu_table_metrics.py
+python support_materials/experiments/e13_q1_mmu_grid.py
+python support_materials/experiments/e14_m2_area_calibration.py
 ```
+
+新增的 Q3/Q5 脚本同样从仓库根目录运行，例如 `python support_materials/experiments/e19_q3_peak_scenario.py`、`python support_materials/experiments/e25_water_audit.py`。
 
 依赖：本机 `pulp 3.3.0` 需要 `highspy` 才能用 HiGHS（`pip install highspy`）；仓库依赖未改。`problem5` 的导入链会拉起 `problem1` 的 `lightgbm`，`e2` 在缺包时用空模块 stub，不影响求解。
 

@@ -14,13 +14,6 @@ from matplotlib.colors import ListedColormap
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-# Nature-figure render-time alignment gate (multi-panel). The skill scripts
-# live outside the paper repo; import them explicitly.
-SKILL_SCRIPTS = r"C:\Users\40461\AppData\Local\Doubao\User Data\Default\.doubao\agent_mode\workspace\.user_skills\nature-figure\scripts"
-if SKILL_SCRIPTS not in sys.path:
-    sys.path.insert(0, SKILL_SCRIPTS)
-from audit_panel_alignment import require_matplotlib_panel_alignment
-
 plt.rcParams.update({
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],

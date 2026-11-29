@@ -1,9 +1,7 @@
-"""Q5 two-mode water plan: connected-water map and coverage ladder.
+"""Q5 two-mode water plan: single connected-water map.
 
-Panel A maps the 17 cut-off units that share a >=0.1 km2 connected water body
-with a loading depot, the 40 residual pond units, and the two loading depots.
-Panel B decomposes the 13,948 residents into road-served, boat-served and
-residual population, with the fleet-budget result annotated.
+Maps the 17 cut-off units that share a >=0.1 km2 connected water body with a
+loading depot, the 40 residual pond units, and the two loading depots.
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -93,17 +91,17 @@ ymin, ymax = min(dy) - 0.8, max(dy) + 0.8
 xmin, xmax = max(xmin, 272), min(xmax, 359)
 ymin, ymax = max(ymin, 2486), min(ymax, 2561)
 
-fig = plt.figure(figsize=(7.2, 3.8), facecolor='white')
-# Explicit axes keep the map at true 1:1 scale and both panels at the same
-# vertical span; the alignment gate then verifies the shared row.
-map_w_in = 4.16
+fig_w_in = 7.2
+map_w_in = 5.4
 map_h_in = map_w_in / ((xmax - xmin) / (ymax - ymin))
-left, bottom = 0.070, 0.200
-map_w = map_w_in / 7.2
-map_h = map_h_in / 3.8
+fig_h_in = 6.0
+fig = plt.figure(figsize=(fig_w_in, fig_h_in), facecolor='white')
+map_w = map_w_in / fig_w_in
+map_h = map_h_in / fig_h_in
+left = (1 - map_w) / 2
+bottom = 0.17
 axA = fig.add_axes([left, bottom, map_w, map_h])
-axB = fig.add_axes([0.700, bottom, 0.270, map_h])
-axL = fig.add_axes([0.065, 0.004, 0.920, 0.070])
+axL = fig.add_axes([0.045, 0.004, 0.910, 0.075])
 axL.set_axis_off()
 
 # ---------- Panel A: connected-water map ----------
@@ -146,8 +144,6 @@ axA.set_ylabel('Northing (km)')
 axA.set_xticks([280, 300, 320, 340])
 axA.set_yticks([2500, 2520, 2540])
 axA.tick_params(axis='both', labelsize=6, width=0.6, length=2.5, color='#4D4D4D')
-axA.text(0.0, 1.015, '(A)', transform=axA.transAxes, fontsize=8, fontweight='bold',
-         va='bottom', ha='left')
 
 # 10 km scale bar, lower right
 sx0, sx1, sy = 339.0, 349.0, 2496.2
@@ -158,88 +154,21 @@ axA.text((sx0 + sx1) / 2, sy + 0.55, '10 km', ha='center', va='bottom', fontsize
          color='#1F1F1F', bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.9),
          zorder=8)
 
-# ---------- Panel B: road-only versus Q5 water plan ----------
-road_color = '#9FB3C8'
-boat_color = '#1B7F79'
-resid_color = '#D97757'
-total = 13948.0
-road = 7316.0
-boat = 3650.0
-served = road + boat
-residual = total - served
-before_residual = total - road
-assert abs(served - 10966.0) < 1e-9
-assert abs(residual - 2982.0) < 1e-9
-assert abs(before_residual - 6632.0) < 1e-9
-
-# top bar: road only; bottom bar: road + boat
-axB.barh(0.95, road, height=0.44, color=road_color, edgecolor='none', linewidth=0, zorder=2)
-axB.barh(0.95, before_residual, left=road, height=0.44, color='#E8EAED',
-         edgecolor='#B9BEC6', hatch='///', linewidth=0.6, zorder=2)
-axB.barh(0.00, road, height=0.44, color=road_color, edgecolor='none', linewidth=0, zorder=2)
-axB.barh(0.00, boat, left=road, height=0.44, color=boat_color, edgecolor='none', linewidth=0, zorder=2)
-axB.barh(0.00, residual, left=served, height=0.44, color='white',
-         edgecolor=resid_color, hatch='///', linewidth=0.8, zorder=2)
-
-# percentages above the bars; values themselves are in the caption
-axB.text(520, 1.28, f'{road/total*100:.1f}% served', ha='left', va='bottom',
-         fontsize=5.9, color='#5B6770')
-axB.text(520, 0.36, f'{served/total*100:.1f}% served', ha='left', va='bottom',
-         fontsize=5.9, color=boat_color, fontweight='bold')
-
-# fleet note below
-axB.axhline(-0.35, color='#D5D9E0', lw=0.5, zorder=1)
-axB.text(150, -0.52, 'Fleet', ha='left', va='top', fontsize=6.0, fontweight='bold', color='#1F1F1F')
-axB.text(150, -0.70, '2 craft: 2,749 / 2,880 min (95.5%)', ha='left', va='top',
-         fontsize=5.8, color='#4D4D4D')
-axB.text(150, -0.87, '3rd-4th craft: no added coverage', ha='left', va='top',
-         fontsize=5.8, color='#4D4D4D')
-axB.text(150, -1.04, '4 craft re-sited: +4 people; f2 54.4 min', ha='left', va='top',
-         fontsize=5.8, color='#4D4D4D')
-
-axB.set_xlim(0, total)
-axB.set_ylim(-1.28, 1.60)
-axB.set_yticks([0.00, 0.95])
-axB.set_yticklabels(['Q5 plan', 'Road-only'])
-axB.set_xticks([0, 5000, 10000])
-axB.set_xticklabels(['0', '5,000', '10,000'])
-axB.set_xlabel('Residents')
-axB.set_facecolor('none')
-axB.spines['left'].set_visible(False)
-axB.spines['right'].set_visible(False)
-axB.spines['top'].set_visible(False)
-axB.spines['bottom'].set_color('#4D4D4D')
-axB.tick_params(axis='x', labelsize=6, width=0.6, length=2.5, color='#4D4D4D')
-axB.tick_params(axis='y', labelsize=6, length=0, pad=2, colors='#1F1F1F')
-axB.set_title('(B)', loc='left', x=0.035, fontsize=8, fontweight='bold', pad=2)
-
 # Text-only legend strip: no stroked artists, so the rendered collision audit
 # cannot mistake a legend handle for a line crossing a label.
 leg_rows = [
-    (0.00, 0.74, '\u25cf', '#1B7F79', '17 boat-connected units (3,654)'),
-    (0.285, 0.74, '\u25b2', '#D97757', '40 residual units (2,978)'),
-    (0.545, 0.74, '\u25a0', '#1F2A44', 'Loading depot (navy)'),
-    (0.00, 0.26, '\u25a0', '#8A93A0', 'Road-only open depot (grey)'),
-    (0.285, 0.26, '\u25ac', '#3B7EA1', 'Navigable water \u22650.1 km\u00b2'),
-    (0.545, 0.26, '\u25ac', '#CFE0EC', 'Pond <0.1 km\u00b2'),
+    (0.00, 0.72, '\u25cf', '#1B7F79', '17 boat-connected units (3,654)'),
+    (0.34, 0.72, '\u25b2', '#D97757', '40 residual units (2,978)'),
+    (0.68, 0.72, '\u25a0', '#1F2A44', 'Loading depot (navy)'),
+    (0.00, 0.20, '\u25a0', '#8A93A0', 'Road-only open depot (grey)'),
+    (0.34, 0.20, '\u25ac', '#3B7EA1', 'Navigable water \u22650.1 km\u00b2'),
+    (0.68, 0.20, '\u25ac', '#CFE0EC', 'Pond <0.1 km\u00b2'),
 ]
 for x, y, sym, color, label in leg_rows:
-    axL.text(x, y, sym, transform=axL.transAxes, fontsize=6.2, color=color,
+    axL.text(x, y, sym, transform=axL.transAxes, fontsize=6.0, color=color,
              ha='left', va='center')
-    axL.text(x + 0.019, y, label, transform=axL.transAxes, fontsize=5.9,
+    axL.text(x + 0.019, y, label, transform=axL.transAxes, fontsize=5.7,
              color='#4D4D4D', ha='left', va='center')
-
-# ---------- render-time alignment gate ----------
-require_matplotlib_panel_alignment(
-    fig,
-    panel_ids={axA: 'A', axB: 'B'},
-    row_groups=[['A', 'B']],
-    exclude_axes=[axL],
-    json_out=os.path.join(FIG_DIR, 'fig_q5_water_plan.alignment.json'),
-    overlay_svg=os.path.join(FIG_DIR, 'fig_q5_water_plan.alignment.svg'),
-    tolerance_pt=1.5,
-    strict=True,
-)
 
 # ---------- export ----------
 base = os.path.join(FIG_DIR, 'fig_q5_water_plan')

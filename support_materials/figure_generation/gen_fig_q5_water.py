@@ -158,51 +158,60 @@ axA.text((sx0 + sx1) / 2, sy + 0.55, '10 km', ha='center', va='bottom', fontsize
          color='#1F1F1F', bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.9),
          zorder=8)
 
-# ---------- Panel B: coverage ladder ----------
+# ---------- Panel B: road-only versus Q5 water plan ----------
+road_color = '#9FB3C8'
+boat_color = '#1B7F79'
+resid_color = '#D97757'
 total = 13948.0
-segments = [
-    ('Road', 7316.0, '#9FB3C8', '#3C5A72'),
-    ('Boat', 3654.0, '#1B7F79', '#1B7F79'),
-    ('Residual', 2978.0, '#D97757', '#B5533B'),
-]
-left = 0
-for name, val, color, textcolor in segments:
-    axB.barh(0.55, val, left=left, height=0.38, color=color, edgecolor='none', zorder=2)
-    left += val
-# segment labels: road and boat above the bar, residual below to avoid overlap
-axB.text(0, 0.92, f'Road-served\n{7316:,.0f} ({7316/total*100:.1f}%)', ha='left', va='bottom',
-         fontsize=6.3, color='#3C5A72', fontweight='bold')
-axB.text(7316, 0.92, f'Boat-connected\n{3654:,.0f} ({3654/total*100:.1f}%)', ha='left', va='bottom',
-         fontsize=6.3, color='#1B7F79', fontweight='bold')
-axB.text(total, 0.22, f'Residual\n{2978:,.0f} ({2978/total*100:.1f}%)', ha='right', va='top',
-         fontsize=6.3, color='#B5533B', fontweight='bold')
-axB.text(0, 1.36, f'{total:,.0f} residents', ha='left', va='bottom', fontsize=6.2,
-         color='#4D4D4D')
-axB.text(total, 1.36, f'{10966.29/total*100:.1f}% served', ha='right', va='bottom',
-         fontsize=6.2, color='#1F1F1F', fontweight='bold')
+road = 7316.0
+boat = 3650.0
+served = road + boat
+residual = total - served
+before_residual = total - road
+assert abs(served - 10966.0) < 1e-9
+assert abs(residual - 2982.0) < 1e-9
+assert abs(before_residual - 6632.0) < 1e-9
 
-# fleet note below the bar
-axB.axhline(-0.08, color='#D5D9E0', lw=0.5, zorder=1)
-axB.text(0, -0.28, 'Fleet', ha='left', va='top', fontsize=6.2, fontweight='bold', color='#1F1F1F')
-axB.text(0, -0.50, '2 craft: 2,749 / 2,880 min (95.5%)', ha='left', va='top', fontsize=6.0,
-         color='#4D4D4D')
-axB.text(0, -0.70, '3rd-4th craft: no added coverage', ha='left', va='top', fontsize=6.0,
-         color='#4D4D4D')
-axB.text(0, -0.90, '4 craft re-sited: +4 people; f2 54.4 min', ha='left', va='top', fontsize=6.0,
-         color='#4D4D4D')
+# top bar: road only; bottom bar: road + boat
+axB.barh(0.95, road, height=0.44, color=road_color, edgecolor='none', linewidth=0, zorder=2)
+axB.barh(0.95, before_residual, left=road, height=0.44, color='#E8EAED',
+         edgecolor='#B9BEC6', hatch='///', linewidth=0.6, zorder=2)
+axB.barh(0.00, road, height=0.44, color=road_color, edgecolor='none', linewidth=0, zorder=2)
+axB.barh(0.00, boat, left=road, height=0.44, color=boat_color, edgecolor='none', linewidth=0, zorder=2)
+axB.barh(0.00, residual, left=served, height=0.44, color='white',
+         edgecolor=resid_color, hatch='///', linewidth=0.8, zorder=2)
+
+# percentages above the bars; values themselves are in the caption
+axB.text(520, 1.28, f'{road/total*100:.1f}% served', ha='left', va='bottom',
+         fontsize=5.9, color='#5B6770')
+axB.text(520, 0.36, f'{served/total*100:.1f}% served', ha='left', va='bottom',
+         fontsize=5.9, color=boat_color, fontweight='bold')
+
+# fleet note below
+axB.axhline(-0.35, color='#D5D9E0', lw=0.5, zorder=1)
+axB.text(150, -0.52, 'Fleet', ha='left', va='top', fontsize=6.0, fontweight='bold', color='#1F1F1F')
+axB.text(150, -0.70, '2 craft: 2,749 / 2,880 min (95.5%)', ha='left', va='top',
+         fontsize=5.8, color='#4D4D4D')
+axB.text(150, -0.87, '3rd-4th craft: no added coverage', ha='left', va='top',
+         fontsize=5.8, color='#4D4D4D')
+axB.text(150, -1.04, '4 craft re-sited: +4 people; f2 54.4 min', ha='left', va='top',
+         fontsize=5.8, color='#4D4D4D')
 
 axB.set_xlim(0, total)
-axB.set_ylim(-1.12, 1.55)
-axB.set_yticks([])
+axB.set_ylim(-1.28, 1.60)
+axB.set_yticks([0.00, 0.95])
+axB.set_yticklabels(['Q5 plan', 'Road-only'])
 axB.set_xticks([0, 5000, 10000])
 axB.set_xticklabels(['0', '5,000', '10,000'])
 axB.set_xlabel('Residents')
+axB.set_facecolor('none')
 axB.spines['left'].set_visible(False)
 axB.spines['right'].set_visible(False)
 axB.spines['top'].set_visible(False)
 axB.spines['bottom'].set_color('#4D4D4D')
 axB.tick_params(axis='x', labelsize=6, width=0.6, length=2.5, color='#4D4D4D')
-axB.set_title('(B)', loc='left', fontsize=8, fontweight='bold', pad=2)
+axB.tick_params(axis='y', labelsize=6, length=0, pad=2, colors='#1F1F1F')
+axB.set_title('(B)', loc='left', x=0.035, fontsize=8, fontweight='bold', pad=2)
 
 # Text-only legend strip: no stroked artists, so the rendered collision audit
 # cannot mistake a legend handle for a line crossing a label.

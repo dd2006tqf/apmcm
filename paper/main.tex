@@ -70,25 +70,25 @@ Probabilistic Intensity Grading and Flood-Cut Relief Allocation in Hengzhou\par}
 
 \begin{abstract}
 \zihao{5}
-\noindent\hspace*{2em}Flood relief needs to know where new water stands, whom it reaches and which roads it cuts. This paper reads new inundation $F=W_1\setminus W_0$ from pre-flood optical and post-flood SAR and carries it through five stages, from recognition to relief allocation in Hengzhou.
+\noindent\hspace*{2em}A flood is first read as a difference: the land before the water, the water under the cloud, and the gap between them. Most maps stop at that mask, and most relief plans stop at the road network; this paper carries it through area, grade, impact and plan, from training tiles to the July 2026 Hengzhou flood. The chain reaches \textbf{0.797 IoU at $+0.9\%$ area error} at the fusion stage and \textbf{78.6\% coverage} at the plan stage.
 
-The recognizer of Problem~1 learns the one distinction that matters, new water against water that was already there. A \textbf{LightGBM} classifier runs on rank-normalized, Lee-filtered SAR features, and spatially blocked five-fold validation gives IoU \textbf{0.618} at \textbf{$-0.2\%$} area error under a 50 px mapping unit. The error sits on bare ground, which adds a net 6.54\,km$^2$, against $+9.2\%$ raw and $+134\%$ for split-Otsu.
+Problem~1 fixes what ``new'' means. On 1,000 triplets, a \textbf{LightGBM} classifier on rank-normalized SAR features reaches \textbf{IoU 0.618 and F1 0.764} after the 50\,px mapping-unit correction, with the area error at \textbf{$-0.2\%$}, against a baseline that overestimates by 134\%. The remaining errors are tree, cropland and wetland---the target of Problem~2's optical branch.
 
-Problem~2's \textbf{dual-branch gated SAR--optical U-Net} lifts in-domain IoU to \textbf{0.797} at $+0.9\%$ area error and more than doubles hard-tile IoU to 0.648; a calibrated variant holds $+1.45\%$ without optical input. Its calibrated variant is graded by a \textbf{Gaussian mixture} on the logit flood share, with cuts at 5.9\%, 53.0\% and 96.9\%, and \textbf{Monte Carlo} grading places 86.2\% of units in the right class against 54.3\% for LightGBM.
+Problem~2 combines the two views. A \textbf{dual-branch gated U-Net} fuses SAR, optical bands and pre-existing water; it lifts IoU from 0.618 to \textbf{0.797} and F1 to \textbf{0.887} at \textbf{$+0.9\%$} area error, and on the hard tiles that Problem~1 misses it raises IoU from 0.266 to 0.648. A \textbf{Gaussian mixture} cuts the logit flood share into four grades; deterministic grading puts \textbf{86.2\%} of calibration tiles in the right class.
 
-Problem~3 freezes the model and co-registers three Sentinel-1 passes after a 5.4--6.2\,km correction. The guards fix new inundation at \textbf{26.90\,km$^2$} on 16 July, 0.78\% of the city and a grade of general. Neither pass reaches the peak, so a DEM stage--area curve and the 56.0\,m red-warning stage rebuild it: 118.7\,km$^2$ on the floodplain the two reservoirs feed plus 6.6\,km$^2$ at the Liulan breach, a composite \textbf{125.3\,km$^2$}, or 4.66 times what the satellite saw.
+Problem~3 transfers the map to Hengzhou, where the Liulan and Yunbiao reservoirs failed on 6 July. After co-registration, the 27 June pass anchors the pre-existing water; physics guards keep only dark, low water outside it. On 16 July, \textbf{26.90\,km$^2$} of land that was dry on 27 June is newly inundated---\textbf{0.78\%} of the city---and 79.4\,km$^2$ of the pre-existing water has receded, so 26.90 is event-attributable, not the total water. The passes miss the peak; a DEM stage--area curve and the 56.0\,m red-warning stage reconstruct it at \textbf{125.3\,km$^2$}, 4.66 times the satellite area.
 
-Problem~4 scores 393 Voronoi catchments of 370 villages, 16 towns and the city node on nine overlay indicators, combined by \textbf{entropy--CRITIC--AHP} weights and \textbf{TOPSIS}: \textbf{13,954} people and 117\,km of road are flooded, and 75 units lose every dry route. Shitang leads the 17 zones at 0.787, then Maling and Luancheng at 0.760 and 0.740, and median Spearman stays \textbf{0.987} under weight perturbation.
+Problem~4 turns the map into people and roads. The city is divided into Voronoi catchments; nine overlay indicators are weighted by \textbf{entropy--CRITIC--AHP} and ranked by \textbf{TOPSIS}. The flood is a corridor: \textbf{13,948} people and 117\,km of road are affected, 75 catchments lose every dry route, and Shitang, Maling and Luancheng are the top three.
 
-Problem~5 solves a \textbf{location--allocation MILP} on the flood-cut network: a road-only plan with six depots and 360\,t of capacity against 146.46\,t of demand reaches \textbf{7316} of 13,948 people. The other 6632 are cut off within 320\,m of water, but only 21 stand on bodies a craft can enter, and only 17 of those connect to a depot; a two-mode re-solve, with \textbf{two} 2\,t boats loaded at Luancheng and Hengzhou High School, lifts coverage to \textbf{78.6\%}, and the last \textbf{2978} sit on ponds or isolated bodies no boat reaches. The province moved 88 boats that day, so the question is how many were enough, not whether boats work. Across 600 scenarios CVaR$_{95}$ is 0.651.
+Problem~5 turns the cut network into a plan. A \textbf{location--allocation MILP} with six depots serves \textbf{52.4\%} of the 13,948 people by road; two 2\,t boats at Luancheng and Hengzhou High School lift coverage to \textbf{78.6\%}, while the last 2,978 need a third mode.
 
-Sensitivity tests on the terrain guard, the probability threshold and the water definition leave the observed grade and the unit ranking unchanged, and the plan feasible\cite{deepseek2026,qwen2026,doubao2026}.
+The contribution is the chain: each stage's error sets the next stage's target, so the plan inherits a measured---not assumed---area. A letter to the Hengzhou Emergency Management Bureau closes the paper.
 
 \keywords{newly inundated area; SAR--optical gated fusion; area-preserving calibration; Gaussian-mixture intensity grading; location--allocation MILP}
 \end{abstract}
 
 \newpage
-{\fontsize{9.5}{10.6}\selectfont\lineskiplimit=-\maxdimen\setlength{\baselineskip}{10.6pt}%
+{\fontsize{9.3}{10.2}\selectfont\lineskiplimit=-\maxdimen\setlength{\baselineskip}{10.2pt}%
 \pdfbookmark[1]{\contentsname}{toc}%
 {\centering\raisebox{4pt}[0pt][0pt]{\fontsize{15}{18}\selectfont\bfseries\contentsname}\par}%
 \vspace{2pt}%
@@ -107,36 +107,7 @@ Sensitivity tests on the terrain guard, the probability threshold and the water 
 \input{sections/7_problem4}
 \input{sections/8_problem5}
 % === Letter to the emergency authority (Problem 5) ===
-\section[Letter of Recommendations]{Letter of Recommendations to the Hengzhou Emergency Management Bureau}
-\label{sec:letter}
-
-\noindent To: Emergency Management Bureau of Hengzhou City, Guangxi\\
-From: APMCM Team apmcm26300025\\
-Date: 29 November 2026\\
-Subject: Using satellite flood maps for relief allocation in Hengzhou
-
-\medskip
-
-Dear Director,
-
-We analyzed the flood around 6 July 2026 in Hengzhou with radar satellite images and public geographic data, and used the results to plan where relief supplies should go\cite{deepseek2026,qwen2026,doubao2026}.
-
-Two radar passes bracket the event. On 4 July, 24.5\,km$^2$ of land that had been dry on 27 June stood under water; on 16 July, 26.9\,km$^2$. That is under one percent of the city, and against the intensity scale we calibrated on labeled flood images it is a ``general'' flood. The percentage is misleading. The water lies in the Yu River valley, where the people and the roads are: about 13,950 residents on flooded ground, 117\,km of road cut, and 75 settlement catchments with no dry route to an unflooded town center or school. Shitang, Maling, Luancheng, Yunbiao, Xiaoyi and Nayang are the worst-hit townships; at village level the catchments of Maling town, Wangzhai, Xinxing, Yangjiang and Xinzhang rank highest.
-
-Monitoring should be radar-first. Optical satellites were blind during the event: no cloud-free scene existed in June, and the nearest one, from 31 May, could not be used. Radar sees through cloud, yet no pass fell between 4 and 16 July, so the peak went unobserved. Two things would help. Request additional radar acquisitions through the emergency satellite tasking channels as soon as a flood warning is issued, and keep one recent dry-season or pre-flood radar image of the whole city on file as the reference for change detection. Before any image is used, check its geolocation against known rivers: ours were displaced by 5.4--6.2\,km and would have produced a wrong map without correction.
-
-Every new pass should trigger a recomputation of the flood map, the catchment ranking and the relief plan; once the data are prepared this takes minutes. A plan made on 4 July and executed on 16 July leaves 3.9 percentage points more priority-weighted need unmet than one re-made with the 16 July image, or, at equal coverage, delivers 5.5 minutes slower on average. Ten days separate the two passes, and half of the depots chosen on 4 July are no longer the best choice; 677 usable depot-to-village connections were lost while 625 new ones opened, and only six of the ten highest-ranked catchments are shared between the two dates. Update after every pass during an event, and publish the map with each update.
-
-For 16 July, with boats available, we recommend the two-mode plan: open Luancheng (about 47\,t of supplies over three days), Liujing (0.1\,t), Shitang (5.6\,t), the Gaocun school (2.0\,t), Zhenlong (0.7\,t) and Hengzhou High School (60\,t), with boats loading at Luancheng and Hengzhou High School and road deliveries routed around flooded roads. It serves 10,966 people (78.6\%) within two hours of driving or a short boat leg. If no boats are available, the road-only plan opens Taoxu (40\,t) and Yunbiao (29\,t) instead and serves 7316 (52.4\%). The remaining 2978 live almost entirely in the 40 affected catchments that neither a road vehicle nor a boat can reach within two hours. More stock or more trucks would not help them: raising depot capacity by half, adding 50\% more trucks or extending the delivery limit to four hours left the unserved share almost unchanged. Of those 57 catchments, 21 stand on water wide enough for a 2\,t craft, but only 17 connect to a depot; two 2\,t craft are enough, raising coverage to 78.6 per cent, and a third or fourth adds no coverage. The last 2978 sit on ponds and isolated bodies no boat enters; they need helicopter drop or high-clearance vehicles, with supplies pre-positioned before the next flood. Where speed matters more than coverage, for example for medicines, a plan that serves about 5200 people with an average delivery time of 4.8 minutes instead of 13 is available.
-
-Four conditions hold the plan together. Radar data must arrive within a day of acquisition; a few dozen field checks (flood or no flood) should be collected after each event to recalibrate the image model; the Bureau should hold an up-to-date list of township health centers, schools and shelters with their stock and access roads; and the population figures, now from 2020, should be replaced by the current household register. Town centers stood in for facilities here because public data list only five. The relief norm of 3.5\,kg per person per day and the depot capacities are planning values the Bureau should set from its own standards; the plan proved insensitive to both.
-
-As for scope: the method suits river floods on plains and valley floors that radar can observe, such as the Yu River corridor. It is less reliable for flash floods in steep terrain, for floods that rise and fall between two passes, and for water under dense tree canopy or between tall buildings, where radar shadow mimics water and water can hide. On test images the model estimated total flooded area within 1.5\%; for a single small area the error can reach several tens of percent, and in Hengzhou the area moves by up to a factor of two with terrain filters. The intensity grade, the ranking of the most affected areas and the finding that road isolation limits relief held in every check we ran, and those are the results we recommend for decisions.
-
-\medskip
-
-\noindent Yours sincerely,\\
-APMCM Team apmcm26300025
+\input{sections/9_letter}
 \input{sections/10_evaluation}
 
 % === References ===

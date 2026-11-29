@@ -57,7 +57,7 @@ Demand is balanced between deliveries and unmet need, so no shortfall hides. Ton
 
 \subsection{Recommended Relief Plan for 16 July}\label{sec:q5_plan}
 
-The lexicographic solve opens six depots; Fig.~\ref{fig:q5_route_alloc} maps them and Table~\ref{tab:q5_plan} lists their shipments.
+The lexicographic solve opens six depots; Fig.~\ref{fig:q5_route_alloc} maps them and Table~\ref{tab:q5_plans} lists their shipments under both plans.
 
 \begin{figure}[H]
   \centering
@@ -70,23 +70,28 @@ Taoxu and Yunbiao supply 89\% of the tonnage into the central and eastern flood 
 
 \begin{table}[H]
 \centering
-\caption{Open depots of the recommended plan}
-\label{tab:q5_plan}
+\caption{Shipments of the road-only and two-mode plans on 16 July}
+\label{tab:q5_plans}
 {\small\renewcommand{\arraystretch}{0.86}
-\begin{tabularx}{\dimexpr\linewidth-4.6pt\relax}{l*{3}{>{\centering\arraybackslash}X}}
+\begin{tabularx}{\dimexpr\linewidth-4.6pt\relax}{lll*{4}{>{\centering\arraybackslash}X}}
 \toprule
-Depot & Type & Capacity (t) & Shipped (t) \\
+Depot & Type & Open in & Road-only (t) & 2-mode road (t) & Boat (t) & 2-mode total (t) \\
 \midrule
-Taoxu & town & 60 & 39.59 \\
-Yunbiao & town & 60 & 28.82 \\
-Shitang & town & 60 & 5.65 \\
-Gaocun & school & 60 & 1.97 \\
-Zhenlong & town & 60 & 0.66 \\
-Liujing & town & 60 & 0.13 \\
+Taoxu & town & Road & 39.59 & -- & -- & -- \\
+Yunbiao & town & Road & 28.82 & -- & -- & -- \\
+Luancheng & town & Two-mode & -- & 22.14 & 24.60 & 46.74 \\
+Liujing & town & Both & 0.13 & 0.13 & 0 & 0.13 \\
+Shitang & town & Both & 5.65 & 5.65 & 0 & 5.65 \\
+Zhenlong & town & Both & 0.66 & 0.66 & 0 & 0.66 \\
+Gaocun school & school & Both & 1.97 & 1.97 & 0 & 1.97 \\
+Hengzhou High School & school & Two-mode & -- & 46.23 & 13.77 & 60.00 \\
 \midrule
-Total & & 360 & 76.82 \\
+Total & & & 76.82 & 76.78 & 38.37 & 115.15 \\
 \bottomrule
 \end{tabularx}}
+
+\vspace{2pt}
+{\footnotesize Each open depot has 60\,t capacity; six depots are open in either plan. Dashes mark a depot not activated in that plan.}
 \end{table}
 
 The plan reaches $f_1^*=0.570$ and $f_2=13.05$\,min. It ships 76.82 of the 146.46\,t demanded and serves 7316 of the 13,948 people in the demand units.
@@ -117,9 +122,9 @@ The map is not a refinement of the answer; it is what makes the answer feasible.
 
 \subsection{A Second Mode: Water}\label{sec:q5_water}
 
-On the day itself the response was already waterborne: Guangxi put 88 boats on the water, with 186 fire engines and one rescue helicopter alongside\cite{gxzf2026rescue}. The model of Section~\ref{sec:q5_plan}, however, saw only roads. This section gives it the mode the event actually used, and asks how much that mode buys.
+The response was already waterborne: Guangxi put 88 boats, 186 fire engines and one rescue helicopter on the water\cite{gxzf2026rescue}. The road model saw only roads; this section adds the mode the event used and measures what it buys.
 
-Its unmet 6632 people are not remote: all 57 cut-off units lie within 320\,m of standing water, median 0\,m. Distance, however, is not navigability. Grouping \(W_0\cup F\) into connected bodies, 21 of the 57 stand on a body of at least 0.1\,km$^2$; 17 of those share a body with a candidate depot, while the other four, carrying 292 people, sit on isolated bodies no depot can reach. The remaining 36 units, carrying 2686 people, touch only ponds and ditches narrower than a craft. The water mode therefore has 17 reachable units (3654 people, 38.4\,t) and 40 residual units (2978 people, 31.3\,t); six candidates can load a 2\,t craft, giving 51 feasible depot--unit pairs.
+The 6,632 unmet people are not remote: all 57 cut-off units lie within 320\,m of standing water (median 0\,m), but distance is not navigability. On bodies of at least 0.1\,km$^2$, 21 units are boat-accessible; 17 share a body with a candidate depot, while four isolated units carry 292 people. The other 36 units, carrying 2,686 people, touch only ponds and ditches too narrow for a craft. The water mode thus reaches 17 units (3,654 people, 38.4\,t) and leaves 40 residual units (2,978 people, 31.3\,t); six depots can load a 2\,t craft, giving 51 pairs.
 
 The mode enters the same MILP rather than being asserted afterwards. Shipments \(s_{kj}\) may leave depot \(k\) by water for unit \(j\), draw on the same depot tonnage \(C_i\eta_i\), and are bounded by a separate fleet-minute budget:
 \begin{equation}
@@ -144,54 +149,26 @@ f_2=\frac{\sum_{(i,j)\in\mathcal A}w_jt_{ij}x_{ij}+\sum_{(k,j)\in\mathcal W}w_j\
 \end{equation}
 and \(f_1\) is unchanged. The water extension adds 51 continuous shipments and the balance, capacity and fleet rows; the same lexicographic HiGHS solve returns optimal with zero gap.
 
-The two-mode lexicographic solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2749 of 2880 minutes, 95.5\% of their budget. The rise from 13.05 to 38.92\,min is a composition effect, not a slowdown: the two-mode plan serves 3,650 more people, and 38.4\,t of that tonnage moves at 40--145\,min on water; \(f_2\) is a tonnage-weighted average over the larger served set. The water mode changes the depot set: Luancheng and Hengzhou High School replace Taoxu and Yunbiao, because only the former sit on a connected body a craft can enter; Hengzhou High School runs at its 60\,t cap.
+The two-mode solve opens Luancheng, Liujing, Shitang, Zhenlong, the Gaocun school and Hengzhou High School; boats load at Luancheng and Hengzhou High School. It ships 115.15\,t (76.78 by road, 38.37 by water) and serves 10,966 of 13,948 (78.6\%), with \(f_1=0.279\) and \(f_2=38.92\)\,min. The two boats use 2,749 of 2,880 minutes (95.5\%). The rise from 13.05 to 38.92\,min is composition, not slowdown: 3,650 more people are served and 38.4\,t move at 40--145\,min on water. Luancheng and Hengzhou High School replace Taoxu and Yunbiao; only the former sit on connected water, and Hengzhou runs at its 60\,t cap.
 
-\begin{table}[H]
-\centering
-\caption{Two-mode plan for 16 July: road and boat shipments}
-\label{tab:q5_water}
-{\small\renewcommand{\arraystretch}{0.86}
-\begin{tabularx}{\dimexpr\linewidth-4.6pt\relax}{l*{4}{>{\centering\arraybackslash}X}}
-\toprule
-Depot & Road (t) & Boat (t) & Total (t) & Capacity (t) \\
-\midrule
-Luancheng & 22.14 & 24.60 & 46.74 & 60 \\
-Liujing & 0.13 & 0 & 0.13 & 60 \\
-Shitang & 5.65 & 0 & 5.65 & 60 \\
-Zhenlong & 0.66 & 0 & 0.66 & 60 \\
-Gaocun school & 1.97 & 0 & 1.97 & 60 \\
-Hengzhou High School & 46.23 & 13.77 & 60.00 & 60 \\
-\midrule
-Total & 76.78 & 38.37 & 115.15 & 360 \\
-\bottomrule
-\end{tabularx}}
-\end{table}
-
-\begin{figure}[!ht]
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth,keepaspectratio]{../figures/fig_q5_water_plan.pdf}
   \caption{\small Q5 two-mode water plan: 17 boat-connected and 40 residual units.}
   \label{fig:q5_water}
 \end{figure}
 
-Two craft already cover every connected unit. A third or fourth with the same depots adds no coverage and leaves \(f_2\) at 38.92\,min, because \(f_2\) weights tonnage and carries no queueing term. Re-optimizing with four opens Hengzhou and Pinglang instead and reaches 10,970, but \(f_2\) rises to 54.37\,min: the extra craft buy four people at 15.5\,min of average time. We therefore keep two craft. Fleet size is not the lever; connectivity is. All five two-mode plans (the two-boat plan, the four-boat re-optimization and the fixed-depot 2/4/6 grid) pass the independent audit, including C16 connected-body and C17 boat-fleet checks.
+Two craft already cover every connected unit. A third or fourth adds no coverage and leaves \(f_2\) at 38.92\,min because \(f_2\) carries no queueing term. Re-optimizing with four opens Hengzhou and Pinglang and reaches 10,970, but \(f_2\) rises to 54.37\,min: four extra people cost 15.5\,min. We keep two craft; connectivity, not fleet size, is the lever. All five two-mode plans pass the independent audit, including the C16 connected-body and C17 fleet checks.
 
-The residual is stated rather than hidden. Of the 2,982 people outside the two-mode plan, 2,978 sit on the 40 pond or isolated units; they are exactly what the letter asks to be served by helicopter drop or high-clearance vehicle. The ladder is 7,316 by road, 10,966 by road and two boats, and 2,982 that need a third mode entirely. The mask gives surface extent, not depth or channel maintenance; the 0.1\,km$^2$ and connected-body rules are screening conditions, not a hydrographic survey, and a launch still needs a field check of depth and access.
+Of the 2,982 people outside the two-mode plan, 2,978 sit on the 40 pond or isolated units that require helicopter drop or high-clearance vehicles. The ladder is 7,316 by road, 10,966 by road plus two boats, and 2,982 requiring a third mode. The mask gives surface extent, not depth or channel maintenance; the 0.1\,km$^2$ and connected-body rules are screening conditions, and a launch needs a field check of depth and access.
 
 \subsection{Trade-off, Value of Information and Sensitivity}
 
-Two questions remain: is the plan a reasonable coverage--speed compromise, and does a later satellite pass change it? Fig.~\ref{fig:q5_pareto} answers both on the road-only model, which remains the fallback when no craft are available; the two-mode plan of Section~\ref{sec:q5_water} is a coverage add-on and is not part of this front. The front uses the $\varepsilon$-constraint sweep and 30 one-at-a-time exact re-solves.
+Fig.~\ref{fig:q5_pareto} answers the coverage--speed trade-off and the value of a later pass on the road-only model, the fallback without craft; the two-mode plan is a coverage add-on outside this front. The front uses an $\varepsilon$-constraint sweep and 30 one-at-a-time exact re-solves.
 
-\begin{figure}[!ht]
-  \centering
-  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q5_pareto.pdf}
-  \caption{Pareto front and sensitivity of $f_1^*$ (road-only model)}
-  \label{fig:q5_pareto}
-\end{figure}
+Panel (A) runs from $(0.570,13.05\ \mathrm{min})$ with 7,316 served to $(1,0)$. Its knee at $k=3$ gives $f_1=0.662$, $f_2=4.79$\,min and 5,195 served: 9 points more unmet need buys a 63\% cut in delivery time. We keep the coverage-first plan and report the knee as the speed alternative, for instance for medical supplies.
 
-Panel (A) runs from the road-only plan $(0.570,13.05\ \mathrm{min})$, 7316 people served, to $(1,0)$ with nothing delivered. Its knee lies at $k=3$ ($f_1=0.662$, $f_2=4.79$\,min, 5195 served): 9 points more unmet need buys a 63\% cut in delivery time. As the problem stresses urgent need, we keep the coverage-first plan and report the knee as the alternative when speed matters, for instance for medical supplies.
-
-Two solves measure the update. On the 4 July inputs the plan opens six different depots and reaches $f_1=0.477$; keeping those depots but re-optimizing shipments against the 16 July cut network gives $f_1=0.609$, $f_2=12.43$\,min and 6775 served. The value of information is
+Two solves measure the update. On the 4 July inputs the plan opens six different depots and reaches $f_1=0.477$; keeping those depots but re-optimizing shipments against the 16 July cut \mbox{network} gives $f_1=0.609$, $f_2=12.43$\,min and 6775 served. The value of information is
 \begin{equation}
 \begin{split}
 \mathrm{VoI}_1&=f_1^{04\to16}-f_1^{*,16}=0.609-0.570=0.039,\\
@@ -199,7 +176,14 @@ Two solves measure the update. On the 4 July inputs the plan opens six different
 \end{split}
 \label{eq:voi}
 \end{equation}
-Re-planning with the 16 July image lowers the weighted unmet share by 3.9 points, or delivers 5.54\,min faster at equal coverage; read as two stages, 4 July first and 16 July the recourse. The tail sits in the depot set: the two open sets share half their members (Jaccard 0.50), demand changes by $-3.57$\,t, and 677 pairs are lost while 625 are gained. That is what the next satellite pass is worth.
+Re-planning lowers the weighted unmet share by 3.9 points, or delivers 5.54\,min faster at equal coverage. The tail is in the depot set: the two open sets share half their members (Jaccard 0.50), demand changes by $-3.57$\,t, and 677 pairs are lost while 625 are gained. That is what the next pass is worth.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=0.90\textwidth,keepaspectratio]{../figures/fig_q5_pareto.pdf}
+  \caption{Pareto front and sensitivity of $f_1^*$ (road-only model)}
+  \label{fig:q5_pareto}
+\end{figure}
 
 Inputs can also move under a frozen plan---six depots fixed, shipments re-optimized---across 600 scenarios that perturb demand and the network; Table~\ref{tab:q5_cvar} reports the family statistics.
 
@@ -222,10 +206,10 @@ Stress, every reopened pair cut & 0.670 & -- & 5846 & -- \\
 \end{tabular}
 \end{table}
 
-Cutting each of the 625 pairs that reopened after 4 July with probability 0.5 moves the mean to $f_1=0.604$, with a 5\% quantile of 6345 served; over all 600 scenarios $\mathrm{CVaR}_{95}=0.651$, so in 95\% of futures the plan loses at most eight points of coverage and in 63\% stays below 0.60. The 0.5 is measured rather than assumed: the two passes share half their depots (Jaccard 0.50) and 34.3\% of their admissible pairs, so half sits at the upper end of what the imagery itself supports. With every reopened pair cut, 5846 are served at $f_1=0.670$, 20\% fewer, and the plan never becomes infeasible.
+Cutting each of the 625 reopened pairs with probability 0.5 gives mean $f_1=0.604$ and a 5\% quantile of 6,345 served; over 600 scenarios $\mathrm{CVaR}_{95}=0.651$, so in 95\% of futures the plan loses at most eight points of coverage and in 63\% stays below 0.60. The 0.5 is measured: the two passes share half their depots (Jaccard 0.50) and 34.3\% of admissible pairs, the upper end of what the imagery supports. Cutting every reopened pair serves 5,846 at $f_1=0.670$, 20\% fewer, and the plan stays feasible.
 
-Panel (B) shows the response to assumed resources: $f_1^*$ falls from 0.5728 at $K=3$ to 0.5699 at $K=8$, and delivery time from about 22 to 9.32\,min; capacity, fleet size and the relief norm move $f_1^*$ by at most 0.0003, the time limit only at 60\,min (0.5768), and a speed factor of 0.6 gives 0.5705. Only the road buffer moves it further (0.564 without, 0.650 at 50\,m, as more roads are cut). Schools alone as facility proxies open four depots, $f_1^*=0.611$, $f_2=21.08$\,min. The plan is robust to the logistics parameters we had to assume and sensitive to the flood extent on the roads, which the remote-sensing chain measures.
+Panel (B): $f_1^*$ falls from 0.5728 at $K=3$ to 0.5699 at $K=8$, and delivery time from about 22 to 9.32\,min; capacity, fleet and relief norm move $f_1^*$ by at most 0.0003, the time limit only at 60\,min (0.5768), and a speed factor of 0.6 gives 0.5705. Only the road buffer moves it further (0.564 without, 0.650 at 50\,m). Schools alone open four depots, with $f_1^*=0.611$ and $f_2=21.08$\,min. The plan is robust to logistics assumptions and sensitive to road flooding, which the remote-sensing chain measures.
 
-Equity is checked by adding a floor $\sum_i x_{ij}\ge q\,d_j$ on every unit with an admissible pair and scanning $q$ from 0 to 1 in steps of 0.2. At the base budget, six depots and 360\,t against 146.46\,t of demand, nothing moves: $f_1=0.570$, $f_2=13.05$, the reachable unmet share stays zero at every $q$, and the same six depots open. The 57 units carrying the whole shortfall have no admissible pair, a gap no road allocation rule closes. The floor binds only when the budget is cut: at $K=3$ the base plan leaves 0.29\% of reachable demand unmet ($f_1=0.573$, $f_2=22.24$, 7237 served) and $q=0.2$ is infeasible. Sites, not tonnage, limit the floor: 360\,t covers 146.46\,t with slack, but three depots cannot span the 120-minute catchment.
+Equity adds a floor $\sum_i x_{ij}\ge q\,d_j$ on units with an admissible pair, scanning $q$ from 0 to 1 in 0.2 steps. At the base budget, six depots and 360\,t against 146.46\,t of demand, nothing moves: $f_1=0.570$, $f_2=13.05$, reachable unmet zero, same six depots. The 57 shortfall units have no admissible pair, a gap no road rule closes. The floor binds only when the budget is cut: at $K=3$ the base plan leaves 0.29\% reachable demand unmet ($f_1=0.573$, $f_2=22.24$, 7,237 served) and $q=0.2$ is infeasible. Sites, not tonnage, limit it: 360\,t covers demand with slack, but three depots cannot span the 120-minute catchment.
 
-All 19 saved plans (recommended, 4 July, recourse, knee and the 15 front points) were rechecked from raw inputs with freshly computed shortest paths: demand balances close to within $10^{-6}$\,t, no depot exceeds capacity or ships while closed, no plan opens more than six depots, every shipment stays within 120\,min and avoids $F$, no open depot lies within 100\,m of new inundation, and recomputed demands equal the Problem~4 values\cite{deepseek2026,qwen2026,doubao2026}.
+All 19 saved plans (recommended, 4 July, recourse, knee, 15 front points) were rechecked from raw inputs with fresh shortest paths: demand balances within $10^{-6}$\,t, no depot exceeds capacity or ships while closed, no plan opens more than six depots, every shipment stays within 120\,min and avoids $F$, no open depot lies within 100\,m of new inundation, and demands match Problem~4\cite{deepseek2026,qwen2026,doubao2026}.

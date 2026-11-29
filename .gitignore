@@ -34,3 +34,19 @@ support_materials_200mb.zip
 
 # 4) 支撑材料打包件（约 2.4 GB，与 support_materials/data 重复，GitHub 单文件上限亦不允许）
 support_materials.zip
+
+# 5) 论文历史渲染、图表 QA 裁剪与旧版备份（仅本地保留，不入库）
+paper/main_abs.pdf
+paper/main_new.pdf
+paper/main_toc.pdf
+paper/_q5_page.png
+figures/_flip_*.png
+figures/_view_*.png
+figures/fig_q5_water_mode.*
+figures/fig_q5_water_mode_preview.png
+figures/fig_q5_water_mode_flows.csv
+figures/fig_q5_water_mode_units.csv
+figures/fig_q5_water_plan_600.png
+figures_backup_2023/
+results/e26_q5_water_connected.json
+support_materials/figure_generation/gen_fig_q5_water_mode.py

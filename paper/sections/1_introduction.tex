@@ -13,7 +13,7 @@ Fig.~\ref{fig:scenario} fixes the scene these five questions share: a channel on
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.86\textwidth,keepaspectratio]{../figures/fig_scenario.pdf}
-  \caption{Schematic flood-inundation scenario}
+  \caption{Schematic flood-inundation scenario (not to scale; AI-assisted panels \cite{doubao2026})}
   \label{fig:scenario}
 \end{figure}
 
@@ -43,4 +43,4 @@ Where the two data worlds meet is also drawn in Fig.~\ref{fig:roadmap}. Official
 
 SAR flood mapping still rests on thresholding: Martinis et al.~\cite{martinis2009splitbased} split bimodal blocks before Otsu, and operational Sentinel-1 chains add change detection against a reference scene~\cite{twele2016sentinel1}. U-Net segmentation trained on labeled chips~\cite{ronneberger2015unet,bonafilia2020sen1floods11} improves pixel accuracy but is scored by IoU, not by the area a disaster report quotes; terrain descriptors such as HAND~\cite{nobre2011hand} only remove implausible water on slopes, and relief logistics is posed separately as facility location and allocation~\cite{balcik2008facility}.
 
-Each choice below closes one of these gaps. The official labels encode new inundation, so the recognizer learns $F$ directly while Problem~3 still enforces $F\cap W_0=\emptyset$ with an independent $W_0$. Calibration targets the area, not the pixel: an isotonic map with an area-preserving threshold matches the expected area, and split-conformal intervals bound every tile. Grades follow a Gaussian mixture on the logit flood share, so a grade is a probability vector, not a label alone. The same raster enters the relief model twice, through the cut road graph and through unit demand and priority, so a second pass is worth the change in the optimal unmet share\cite{deepseek2026,qwen2026,doubao2026}.
+Each choice below closes one of these gaps\cite{doubao2026,deepseek2026,qwen2026}. The official labels encode new inundation, so the recognizer learns $F$ directly while Problem~3 still enforces $F\cap W_0=\emptyset$ with an independent $W_0$. Calibration targets the area, not the pixel: an isotonic map with an area-preserving threshold matches the expected area, and split-conformal intervals bound every tile. Grades follow a Gaussian mixture on the logit flood share, so a grade is a probability vector, not a label alone. The same raster enters the relief model twice, through the cut road graph and through unit demand and priority, so a second pass is worth the change in the optimal unmet share.

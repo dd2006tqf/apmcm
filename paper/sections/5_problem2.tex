@@ -133,7 +133,7 @@ Extremely strong & $\ge96.9\%$ & $\ge4.77$ & $\ge0.969$ & $\ge3333.5$ \\
 \end{tabular}
 \end{table}
 
-How stable are these thresholds? We refit \eqref{eq:gmm_bayes} on 1000 block-bootstrap resamples of the 67 blocks. The 90\% intervals are $[0.0075,0.079]$ for $\theta_1$, $[0.067,0.655]$ for $\theta_2$ and $[0.522,0.998]$ for $\theta_3$, and 71\% of the resamples give a valid ordered four-component solution. The middle threshold is the least determined. BIC is lowest for two components (4604.8 against 4629.5 for four); the data alone do not demand four modes. Four grades are required by the problem, and the mixture is the most data-faithful way to place them. Jenks natural breaks on $x_t$ give $(0.035,0.371,0.967)$, close to the mixture for $\theta_1$ and $\theta_3$. The reference grades of the 1000 tiles are 575 general, 283 relatively strong, 89 strong and 53 extremely strong.
+How stable are these thresholds? We refit \eqref{eq:gmm_bayes} on 1000 block-bootstrap resamples of the 67 blocks. The 90\% intervals are $[0.0075,0.079]$ for $\theta_1$, $[0.067,0.655]$ for $\theta_2$ and $[0.522,0.998]$ for $\theta_3$; 71\% of the resamples give a valid ordered four-component solution, and the middle threshold is the least determined. BIC favours two components, but four grades are required by the problem and the mixture remains the data-faithful placement; Jenks breaks on $x_t$ give $(0.035,0.371,0.967)$, close to the mixture for $\theta_1$ and $\theta_3$. The reference grades of the 1000 tiles are 575 general, 283 relatively strong, 89 strong and 53 extremely strong.
 
 \subsection{How Area Errors Move the Grades}
 

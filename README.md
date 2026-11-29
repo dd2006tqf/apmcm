@@ -11,8 +11,8 @@ paper/                论文 LaTeX 源码与成品
   appendix/A_code.tex 软件清单 + 五问核心代码（附录 A）
   references.bib      文献元数据（17 条）
   references.tex      成文参考文献（29 条，严格按 APMCM 三种格式：图书 [M]、期刊 [J]、网络资源无标识 + URL + 访问日期）
-  main.pdf            论文成品（43 页，正文 32 页）
-  AI工具使用详情.pdf   按赛事第 7 条要求单独提交的 AI 使用说明（2 页）
+  main.pdf            论文成品（44 页，正文 42 页）
+  Aapmcm26300025ai.pdf 按赛事第 7 条要求单独提交的 AI 使用说明（2 页；同内容副本 AI工具使用详情.pdf）
   ai_usage_detail.tex 该说明的源码
   apmcmthesis.cls/.cfg 官方模板
 code/                 Python 求解代码（详见 code/README.md）
@@ -66,7 +66,7 @@ xelatex main.tex && xelatex main.tex && xelatex main.tex
 
 参考文献已改为 `references.tex` 里的手工条目（不再走 BibTeX，无需 `bibtex main`）；`main.bbl` 不再参与编译。
 
-环境：TeX Live / MiKTeX（XeLaTeX + ctex + 模板自带 `apmcmthesis.cls`）。结果为 43 页（正文 32 页）、0 错误、0 未定义引用。单独说明：`xelatex ai_usage_detail.tex` 两遍，成品交付名用 `AI工具使用详情.pdf`。
+环境：TeX Live / MiKTeX（XeLaTeX + ctex + 模板自带 `apmcmthesis.cls`）。结果为 44 页（正文 42 页）、0 错误、0 未定义引用。单独说明：`xelatex ai_usage_detail.tex` 两遍，成品交付名用 `Aapmcm26300025ai.pdf`（同内容副本 `AI工具使用详情.pdf`）。
 
 ## 5. 论文数字与结果文件的对应
 
@@ -93,5 +93,6 @@ xelatex main.tex && xelatex main.tex && xelatex main.tex
 ## 8. 支撑材料
 
 `support_materials/` 是论文提交用材料归档，包含 `code/` 求解主程序、`experiments/` 补充实验与结果、`figure_generation/` 全部绘图脚本与非 Python 图源，以及 `data/` 中的横州自收集数据（39 个文件，约 2.2 GB）。官方附件已移出仓库。`figures/` 保留终稿 PDF/PNG 与可追溯候选资产；脚本与图源已移入 `support_materials/figure_generation/`。数据目录不纳入 Git，提交时请整体压缩/拷贝；完整归档约 2.2 GB，未保留 200 MB 轻量包。详细索引见 `support_materials/README.md`，终稿图号见 `support_materials/FINAL_FIGURE_MAP.md`。
+
 
 

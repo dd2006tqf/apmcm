@@ -11,7 +11,7 @@ python support_materials/figure_generation/gen_fig_q5_route_alloc.py
 
 `_figcommon.py` 负责 Nature 风格、路径和常用面板函数；`_utils/plot_utils.py` 是随脚本打包的最小绘图工具，避免依赖仓库外的同名模块。
 
-## 终稿图件（43 页版）
+## 终稿图件（44 页版）
 
 | 图号 | 论文图件 | 生成方式 |
 |---|---|---|
@@ -70,3 +70,4 @@ Q5 终稿有 **Fig. 20 道路方案图** 和 **Fig. 21 Pareto 前沿**；此前�
 - `user_data/`：`gen_fig_data_samples.py` 与场景图脚本需要的公开数据/官方影像
 
 缺少上述数据时脚本会直接报 `FileNotFoundError`，不会用占位数据静默重绘。
+

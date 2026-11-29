@@ -60,3 +60,4 @@ python support_materials/figure_generation/gen_fig_q5_route_alloc.py
 ```
 
 The final paper itself is built from `paper/main.tex`; the figure numbers above are stable only for the 44-page version described in `README.md`.
+

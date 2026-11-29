@@ -3,7 +3,7 @@
 
 \subsection{Evaluation Protocol, Recognizers and Metrics}
 
-\textbf{Independent samples.} Evaluation has to use ``independent samples''. Neighboring tiles share one flood and one field pattern; a random split of tiles, let alone of pixels, would put near-copies of a test tile into training. The 1000 tiles lie on a regular grid of $199\times42$ tile positions. We group them into 67 blocks of $5\times5$ positions (Assumption~1) and assign the blocks to five folds by a greedy stratified rule that balances tile count and flood area. For outer fold $k=0,\dots,4$,
+\textbf{Independent samples.} Evaluation has to use ``independent samples''. Neighboring tiles share one flood and one field pattern; a random split of tiles, let alone of pixels, would put near-copies of a test tile into training. The 1000 tiles lie on a regular grid of $199\times42$ tile positions. We group them into 67 blocks of $5\times5$ positions (Assumption~1) and assign the blocks to five folds by a greedy stratified rule that balances tile count and flood area~\cite{deepseek2026}. For outer fold $k=0,\dots,4$,
 \begin{equation}
 \begin{split}
 \mathcal T^{test}_k&=\mathcal F_k,\\

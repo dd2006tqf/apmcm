@@ -2,8 +2,9 @@
 
 本目录是 2026 APMCM Problem A 论文的支撑材料归档，包含五问求解主程序、补充实验脚本、全部绘图脚本与图源，以及横州自收集数据。官方 Problem A Dataset 1/2 已移出仓库，放在 `E:\华数数据\official_data_a\`，不再随支撑材料提交。仓库根目录的 `code/`、`experiments/` 是工作副本；本目录中的同名目录是提交快照（仅把路径锚点指向仓库根目录），内容与工作副本一致。数据目录是 `user_data/a题数据汇总/公开数据` 的镜像，采用硬链接避免重复占用磁盘；模型权重、栅格中间结果和运行缓存不重复打包。
 
-## 2026-11-29 更新
+## 2026-11-30 更新
 
+- **AI 使用说明定稿**：`paper/Aapmcm26300025ai.pdf`（2 页，同内容副本 `AI工具使用详情.pdf`），按队伍确认改为 DeepSeek 负责语言润色、Doubao/Qwen 负责代码调试；正文第 2--8、10 节选句加 DeepSeek 上标，参考文献按首引顺序重排。
 - **终稿同步**：按 **44 页终稿**（`paper/Aapmcm26300025.pdf`）重排图号与图件清单；Q5 不放洪泛切断示意图或 3D 数据图，终稿 Fig. 20 为道路方案图、Fig. 21 为 Pareto 前沿。21 张正文图的逐项映射见 **`FINAL_FIGURE_MAP.md`**。
 - **Q5 水陆双模式 MILP（A17）**：`code/problem5.py` 增加连通水体、装船点、船队与水量平衡约束；`code/q5_audit.py` 增加 C16/C17 水路审计；结果见 `experiments/results/q5_water_results.json` 与 `e22`–`e26`。
 - **Q3 峰值情景**：新增 `experiments/e19_q3_peak_scenario.py`、`e20_q3_yunbiao_breach.py`，结果 `e19`/`e20`/`e21`。
@@ -18,8 +19,9 @@ support_materials/
 ├── experiments/          论文补充实验与敏感性分析（e1–e26）
 ├── figure_generation/    全部 Figure 生成脚本、公共模块与非 Python 图源
 │   └── nonpython_sources/ 图 2/10 的 HTML 源、图 5 的 TikZ 源
-├── FINAL_FIGURE_MAP.md   43 页终稿的 21 张图逐项对照
+├── FINAL_FIGURE_MAP.md   44 页终稿的 21 张图逐项对照
 ├── SUBMISSION_CHECKLIST.md  提交前核对清单（页数、哈希、包内容）
+├── Aapmcm26300025ai.pdf  AI 使用说明（2 页；同内容副本 AI工具使用详情.pdf）
 ├── data/                 横州自收集数据（42 个文件，约 2.2 GB）
 └── README.md
 ```
@@ -105,3 +107,4 @@ python support_materials/figure_generation/gen_fig_q5_route_alloc.py
 - 图 2（技术路线）和图 10（双分支网络）由 `figure_generation/nonpython_sources/` 中的 HTML 源导出，图 5（集合逻辑）由其中的 TikZ 源生成；它们不属于 Python 绘图脚本。终稿图号与图源以 `FINAL_FIGURE_MAP.md` 为准。
 - `figure_generation/_utils/plot_utils.py` 是随脚本打包的最小绘图工具集，保证在干净环境中可直接导入；不再依赖仓库外的 `_utils`。
 - 支撑材料只包含横州自收集数据（约 2.2 GB）；官方数据在 `E:\华数数据\official_data_a`。模型权重、概率栅格和 `_tmp/` 缓存不重复打包，可由代码重新生成。
+
